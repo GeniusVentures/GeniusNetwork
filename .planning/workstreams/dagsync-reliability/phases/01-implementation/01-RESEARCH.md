@@ -621,11 +621,14 @@ Not applicable — no external ecosystem adoption this phase (zero new dependenc
 
 **If this table is empty of HIGH-risk assumptions:** correct — no load-bearing claim in this research is unverified; all A-items are planner-refinable discretion calls.
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Rollup emission site and cadence constant** — worker loop (500 ms tick, steady-clock 60 s gate) vs. the rebroadcast thread. What we know: both threads exist and run periodically; the worker already owns the job accounting. Recommendation: worker loop, 60 s default, injected-clock read; planner finalizes.
+   *(RESOLVED — plan 01-03, Task 2: worker loop; `kSyncHealthRollupInterval{60}` gates the existing 500 ms worker tick; the clock is read via `GraphsyncDAGSyncer::GetSteadyClockNow` (the injected clock), reached through a null-guarded `std::dynamic_pointer_cast<GraphsyncDAGSyncer>(dagSyncer_)` because `dagSyncer_` is the abstract `DAGSyncer` (crdt_datastore.hpp:657); `last_rollup_` initializes at construction, so the first rollup fires at construction + 60 s, never on the first tick.)*
 2. **Whether `GetRoute`'s first-entry semantics have any remaining consumer after Pattern 2** — the attribution role disappears; `MoveRoutePeerToFront` + arrival-order consumers remain. What we know: `GetRoute` is called only from `BlockReceivedCallback:701` (replaced) and conceptually by nothing else [VERIFIED: grep, single call site]. Recommendation: leave `GetRoute` in place (dead after the change) or remove it in the same diff — planner decides per the refactor-first rule (removal is a separate behavior-preserving commit).
+   *(RESOLVED — kept in place this phase, plans 01-02/01-03: `GetRoute`/`GetRouteKeys` bodies stay unchanged (plan 02 pins the first-entry getter bodies as unchanged); removal is deferred to a future behavior-preserving cleanup commit per the refactor-first rule, never mixed into the attribution diff.)*
 3. **Fleet-test dails-to-dead-peer bound value** — SC says "bounded dial count"; the concrete bound (e.g. ≤2 within the test window at flat-override backoff) depends on the chosen override value. Recommendation: assert ≤ the ladder-expected count under the RAII-guarded override, and assert the snapshot's `backoff_attempts` grows rather than resetting (the SC#2 "escalates uninterrupted" real-swarm echo).
+   *(RESOLVED — plan 01-04, Task 2: the bound is the ladder-expected count — the number of ladder releases inside the convergence window under the RAII-guarded flat 100 ms backoff override — documented as a source comment in `EndToEndConvergenceBoundedDials`; the test additionally asserts `backoff_attempts` grows rather than resets.)*
 
 ## Environment Availability
 
