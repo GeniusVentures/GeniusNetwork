@@ -109,6 +109,7 @@
 | You decide | Agent discretion at planning. | |
 
 **User's choice:** In-process fleet
+**Notes:** Post-session amendment (2026-12-11, same day): user recalled a loopback config and directed "just do what other tests do." Verified against the codebase: the established GossipPubSub test pattern is `Start(0, {}, "0.0.0.0", {"127.0.0.1"})` — wildcard bind, OS-assigned port, advertised 127.0.0.1 so pubsub broadcasts carry routable PeerInfo; dials go via `GetInterfaceAddress()` which resolves to real non-loopback LAN addresses (loopback is filtered out of interface enumeration), so libp2p's default loopback-dial rejection never applies. The remembered config is `libp2p::injector::useAllowLoopbackDial()` — real, but used only by thirdparty's raw-host bounds test, not by any GossipPubSub-based test. D-09 in CONTEXT.md amended to lock the established pattern; see CONTEXT.md for the full rationale.
 
 ## Todo cross-reference
 

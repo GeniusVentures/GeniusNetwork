@@ -30,7 +30,7 @@ SuperGenius-only change surface: `thirdparty/` untouched, submodule pins untouch
   - Logic-level scenarios (ladder escalation, ordering, unfetchability guard, zombie late-delivery) run as unit tests via a new injectable graphsync seam/fake plus the injected clock — a 10s→30min ladder cannot be wall-clock tested, and the zombie case needs deterministic late delivery, not real 20s+ delays.
   - Real-swarm scenarios (failover credit, child routes, end-to-end) run in an in-process multi-node fleet test.
 - **D-08:** Undialability is constructed via fabricated routes — dead peer = fabricated PeerId/address route entries; never dialable, deterministic, zero infrastructure. Never port collisions.
-- **D-09:** Multi-node tests use the in-process fleet topology: real LAN interfaces + OS-assigned ports, following the proven `pubsub_counts` recipe (this libp2p rejects loopback dials by default; binding real interfaces sidesteps it).
+- **D-09:** Multi-node tests follow the established GossipPubSub test pattern verbatim (user directive 2026-12-11: "just do what other tests do"): each node runs `pubsub->Start(0, {}, "0.0.0.0", {"127.0.0.1"})` — wildcard bind, OS-assigned port. The advertised `127.0.0.1` keeps pubsub broadcasts carrying a routable PeerInfo (wildcard-only listeners yield no addresses, so announcements would silently drop — the erase-suite address-advertisement lesson, `pubsub_broadcaster_ext.cpp` "No addresses found"). Inter-node dials go via `GetInterfaceAddress()`, which resolves the wildcard listener to real non-loopback LAN addresses (`TcpListener::enumerateNetworkInterfaces` skips loopback on Windows and Unix) — so the libp2p default loopback-dial rejection never applies. The opt-out config `libp2p::injector::useAllowLoopbackDial()` exists in this fork (`network_injector.hpp:275`) but is used only by thirdparty's raw-host `gossip_pubsub_bounds_test` — no GossipPubSub-based test uses it, and thirdparty is outside this milestone's change surface. Known side effect embraced: announcement PeerInfo carries both 127.0.0.1 and the real LAN address, so a fetcher's route list can include 127.0.0.1 — dialing it fails fast (immediate rejection, not a timeout) and the failover loop moves on, exercising the failover path for free.
 
 ### the agent's Discretion
 - Exact decay formula and parameters (research defaults: decay toward ~1%, heal-in-minutes at fleet scale) — planner refines from research.
@@ -67,7 +67,8 @@ None folded — the single matched todo was reviewed and left pending (see Defer
 
 ### Test assets
 - `SuperGenius/test/src/crdt/crdt_custom_dagsyncer.cpp` / `.hpp` — existing `DAGSyncer` test double (bypasses `GraphsyncDAGSyncer` entirely — the new unit seam is a new asset to build)
-- `SuperGenius/test/src/pubsub_counts/pubsub_counts.cpp` — proven in-process fleet recipe: real LAN interfaces, OS-assigned ports, pnet/gater patterns
+- `SuperGenius/test/src/crdt/globaldb_erase_test.cpp` + `crdt_erase_test.cpp` — the closest existing analogs: full GossipPubSub + graphsync + GlobalDB/CrdtDatastore nodes in one process, `Start(0, {}, "0.0.0.0", {"127.0.0.1"})` per node, `AddPeers`/`connectedness` connection wait, documented teardown order — the pattern D-09 adopts (see also `account_messenger_test.cpp`, `tx_pruner_test.cpp`, `multi_node_finality_fault_*`)
+- `SuperGenius/test/src/pubsub_counts/pubsub_counts.cpp` — older form of the in-process fleet recipe (pnet/gater patterns)
 
 </canonical_refs>
 
@@ -76,7 +77,8 @@ None folded — the single matched todo was reviewed and left pending (see Defer
 
 ### Reusable Assets
 - `crdt_custom_dagsyncer` double — keeps `crdt_datastore` tests independent of `GraphsyncDAGSyncer`; unaffected by this phase (verified in research)
-- `pubsub_counts` fleet recipe — in-process multi-node pattern with real LAN binding and OS-assigned ports; D-09 adopts it directly
+- Established GossipPubSub fleet pattern (the newer, richer form of the `pubsub_counts` recipe) — `account_messenger_test.cpp`, `tx_pruner_test.cpp`, `globaldb_erase_test.cpp`, `crdt_erase_test.cpp`, `multi_node_finality_fault_*`, `crdt_datastore_test.cpp`: per-node `GossipPubSub(keyPair)` + `Start(0, {}, "0.0.0.0", {"127.0.0.1"})`, connect via `AddPeers({other->GetInterfaceAddress()})` + `connectedness()` wait (10s), OS-assigned ports; includes the address-advertisement requirement for pubsub broadcasts and documented teardown order (workers drain and release subscriptions before pubsubs stop). D-09 adopts this pattern directly
+- `useAllowLoopbackDial()` injector option (`thirdparty/libp2p/include/libp2p/injector/network_injector.hpp:275`) — exists but unused by GossipPubSub tests; reference only, do not depend on it
 - `SetBlacklistBackoffTimeoutForTest` override seam — the only existing way to compress ladder timing for tests; must be RAII-guarded when the file is first touched (roadmap constraint)
 - Standard GTest registration; test binaries land in `SuperGenius/build/Windows/Debug/test_bin/Debug/`
 
