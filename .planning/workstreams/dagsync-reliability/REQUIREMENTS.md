@@ -10,7 +10,7 @@ Evidence base: two-day production investigation (client `sgnslog2.log` + fullnod
 
 Design constraint (operator directive): undialable providers are EXPECTED as the network grows. The sync layer must tolerate them. No firewall/topology changes.
 
-Build constraint (operator note): `thirdparty/` is currently built from the coldstorage line (`dev_db_storage` @ `8f0e194`, which carries the moltenvk fix `da17826` and a develop merge `3e11cb5`); this milestone develops against develop branches; the vendored ipfs-lite-cpp `BlockCallback` signature change must land on the coldstorage-built line and be link-proven BEFORE develop-side SuperGenius work.
+Build constraint (operator directive, revised 2026-12-11): **SuperGenius-only change surface — no thirdparty modification.** All work lands on the SuperGenius `dev_prioritizeroute` branch (already cut from `develop` by the operator). `thirdparty/` stays as currently built (coldstorage line `dev_db_storage`; compatible with develop-side SuperGenius, with the known exception that moltenvk-linking build legs may need adjustments carried from the coldstorage branch). Submodule pins are NOT part of this milestone — the operator rotates branches routinely, so no branch ceremony is baked into the plan. Design consequence: attribution uses per-request bookkeeping in SuperGenius (arm a CID→serving-peer map on successful `RequestNode`; the vendored layer's one-in-flight-request-per-CID guard makes late deliveries attributable) rather than a vendored `BlockCallback` signature extension. Known fragilities to engineer around (from research): unsolicited blocks have no request context (store without credit), and stale map entries must be torn down with their requests.
 
 Research: `.planning/research/*-dagsync-reliability-2026-12-11.md` (STACK / FEATURES / ARCHITECTURE / PITFALLS / SUMMARY).
 
@@ -18,10 +18,10 @@ Research: `.planning/research/*-dagsync-reliability-2026-12-11.md` (STACK / FEAT
 
 Requirements for milestone v2.4. Each maps to roadmap phases.
 
-### Vendored Plumbing
+### Attribution Carry
 
-- [ ] **VEND-01**: The graphsync block-delivery callback carries the serving peer's `PeerId` to its consumer (peer-aware `BlockCallback` signature extension in the vendored ipfs-lite-cpp layer; no wire-format change)
-- [ ] **VEND-02**: The peer-aware callback lands on a thirdparty branch cut from the currently-built coldstorage line (`dev_db_storage`), with the ipfs-lite-cpp submodule bumped, thirdparty rebuilt, and a link proof against develop-side SuperGenius captured before any dagsyncer source change
+- [ ] **VEND-01**: A successful `RequestNode` arms a per-CID serving-peer map so a delivered block is attributable to the peer whose in-flight request it answered (late zombie-request deliveries included — the vendored layer's one-in-flight-per-CID guard makes the mapping unambiguous)
+- [ ] **VEND-02**: Unattributable blocks are handled safely — unsolicited blocks (no request context) are stored without credit and without route mutation, and stale map entries are torn down with their requests so credit never lands on a recycled entry
 
 ### Provider Attribution
 
@@ -58,6 +58,7 @@ Explicitly excluded. Documented to prevent scope creep.
 
 | Feature | Reason |
 |---------|--------|
+| Vendored ipfs-lite-cpp `BlockCallback` signature extension (research Option A) | Operator directive: SuperGenius-only change surface this milestone (no thirdparty rebuild); Option A remains documented in research as a future carry upgrade if the map proves insufficient |
 | Opening staging firewall ports (41729/42181/42795/43118) | Operator directive: the network design must tolerate undialable nodes — tolerance, not topology change |
 | Full gossipsub-style peer scoring (P1–P7 penalty system) | Anti-feature per research: spec's own tuning guidance is "TBD"; mis-tuning silently degrades sync |
 | Permanent peer bans / route erasure on failure | Prior bug class in this codebase: erasing the only route turned a temporary backoff into an unfetchable CID |
@@ -71,22 +72,22 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| VEND-01 | TBD | Pending |
-| VEND-02 | TBD | Pending |
-| ATTR-01 | TBD | Pending |
-| ATTR-02 | TBD | Pending |
-| ATTR-03 | TBD | Pending |
-| REL-01 | TBD | Pending |
-| REL-02 | TBD | Pending |
-| OBS-01 | TBD | Pending |
-| OBS-02 | TBD | Pending |
-| VAL-01 | TBD | Pending |
+| VEND-01 | Phase 1 | Pending |
+| VEND-02 | Phase 1 | Pending |
+| ATTR-01 | Phase 1 | Pending |
+| ATTR-02 | Phase 1 | Pending |
+| ATTR-03 | Phase 1 | Pending |
+| REL-01 | Phase 1 | Pending |
+| REL-02 | Phase 1 | Pending |
+| OBS-01 | Phase 1 | Pending |
+| OBS-02 | Phase 1 | Pending |
+| VAL-01 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 10 total
-- Mapped to phases: 0
-- Unmapped: 10 ⚠️ (roadmap creation pending)
+- Mapped to phases: 10
+- Unmapped: 0 ✓ (roadmap revised 2026-12-11 — 3 phases, full coverage; Phase 2 is a verification/hardening phase carrying no new requirements — it exercises Phase 1's deliverables; VAL-01 is satisfied in Phase 3 by live validation: the real GeniusFunding app against the staging fleet replaces/augments the synthetic E2E fleet test)
 
 ---
 *Requirements defined: 2026-12-11*
-*Last updated: 2026-12-11 after initial definition*
+*Last updated: 2026-12-11 — traceability re-mapped during v2.4 roadmap revision (3 phases)*
