@@ -39,13 +39,13 @@ The milestone is three phases - implementation, testing & hardening, live valida
 
 Plans:
 **Wave 1** *(attribution foundation — everything later consumes it)*
-- [ ] 01-PLAN-01 — Tracer: attribution carry (per-CID serving-peer map, arm/pre-check/teardown), serving-peer credit fix, child routes to the server, per-peer verification counters atomic with the fix, and the FakeGraphsync/ManualClock/BlacklistBackoffGuard unit seam
-**Wave 2** *(depends on 01-PLAN-01)*
-- [ ] 01-PLAN-02 — Evidence-based reliability stats (lazy decay-on-read, neutral-mid score, idle retention) and advisory-only route ordering with the unfetchability guard
-**Wave 3** *(depends on 01-PLAN-02)*
-- [ ] 01-PLAN-03 — Job-level no-route observability: distinct failure reasons, give-up terminal state, pure sync-health snapshot, WARN rollup on the injected-clock cadence
-**Wave 4** *(depends on 01-PLAN-03 — shares the crdt test CMakeLists)*
-- [ ] 01-PLAN-04 — GlobalDB::GetDagSyncer accessor plus the multi-node fleet test (fabricated undialable routes per D-08, erase-suite recipe per D-09): real-swarm failover credit, child routes, end-to-end convergence with bounded dials
+- [ ] 01-01-PLAN — Tracer: attribution carry (per-CID serving-peer map, arm/pre-check/teardown), serving-peer credit fix, child routes to the server, per-peer verification counters atomic with the fix, and the FakeGraphsync/ManualClock/BlacklistBackoffGuard unit seam
+**Wave 2** *(depends on 01-01-PLAN)*
+- [ ] 01-02-PLAN — Evidence-based reliability stats (lazy decay-on-read, neutral-mid score, idle retention) and advisory-only route ordering with the unfetchability guard
+**Wave 3** *(depends on 01-02-PLAN)*
+- [ ] 01-03-PLAN — Job-level no-route observability: distinct failure reasons, give-up terminal state, pure sync-health snapshot, WARN rollup on the injected-clock cadence
+**Wave 4** *(depends on 01-03-PLAN — shares the crdt test CMakeLists)*
+- [ ] 01-04-PLAN — GlobalDB::GetDagSyncer accessor plus the multi-node fleet test (fabricated undialable routes per D-08, erase-suite recipe per D-09): real-swarm failover credit, child routes, end-to-end convergence with bounded dials
 
 **Task-ordering constraints** (preserved inside this phase as task ordering, not phases):
 - **Attribution carry first**: the per-CID serving-peer map and its safety rules (arm-on-success, unsolicited-store-without-credit, stale-entry teardown) land before any credit/route mutation reads from it
