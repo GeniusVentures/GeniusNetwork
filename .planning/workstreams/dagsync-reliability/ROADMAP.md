@@ -38,14 +38,14 @@ The milestone is three phases - implementation, testing & hardening, live valida
   4. Route candidates are ordered by demonstrated reliability before the failover loop — in a route list ordered [dead, alive], the live peer is tried before any dial to the dead peer — while ordering stays advisory-only: the sole-route regression test passes with ordering, connection-blacklisting, and CID-suppression all active (a CID whose sole route is a blacklisted/suppressed peer is still fetched once backoff releases); the existing three-tier blame taxonomy is intact and the cross-layer timing invariants hold under the ordered loop (4s CID-suppression < 5s root-retry base; 20s budget < 120s graphsync sweep; RS_TIMEOUT never connection-blacklists) — pinned by regression tests
   5. Per-peer dial attempts/failures, blocks-served, and no-route resets are visible in a sync session's logs, so attribution correctness is measurable without manual log forensics; and a root nobody advertised fails at job level with a reason distinct from a root whose providers all proved dead — the failure reason is retained in job accounting and queryable, a root given up after max retries lands in an explicit terminal state distinguishable from still-retrying with a monotonic counter and an aggregate sync-health surface, and health reads are pure snapshot reads (polling the health surface never mutates blacklist/backoff state)
 
-**Plans**: 6 plans total — 4 executed, 2 gap-closure pending (CR-01..CR-04)
+**Plans**: 5/6 plans executed total — 4 executed, 2 gap-closure pending (CR-01..CR-04)
 
 Plans:
 - [x] 01-01-PLAN.md
 - [x] 01-02-PLAN.md
 - [x] 01-03-PLAN.md
 - [x] 01-04-PLAN.md
-- [ ] 01-05-PLAN.md (gap closure)
+- [x] 01-05-PLAN.md (gap closure)
 - [ ] 01-06-PLAN.md (gap closure)
 
 **Wave 1** *(attribution foundation — everything later consumes it)*
@@ -107,6 +107,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Implementation | 4/6 | In Progress |  |
+| 1. Implementation | 5/6 | In Progress|  |
 | 2. Testing & Integration Hardening | 0/TBD | Not started | - |
 | 3. Live Validation | 0/TBD | Not started | - |

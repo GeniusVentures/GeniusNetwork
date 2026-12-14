@@ -6,16 +6,16 @@ current_phase: 1
 current_phase_name: Implementation
 current_plan: 4
 status: executing
-stopped_at: "Phase 1 executed and verified: 4/4 plans, 22/27 truths verified, gaps_found on 4 open critical review findings (CR-01..CR-04) - awaiting user decision on gap closure"
-last_updated: "2026-12-14T23:00:45.312Z"
+stopped_at: Gap plan 01-05 complete (CR-01 + CR-04 closed, 4 SuperGenius commits, 24/24 fixture green); ready to dispatch 01-06
+last_updated: "2026-12-14T23:50:12.536Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 1 execution started
-state_head: d9dd86ba422e7b3f5f0d3ce3edbed6df1f65062b
+state_head: 41e5fd15c8165d7ba1aafac4d857494b0ee85655
 progress:
   total_phases: 3
   completed_phases: 0
   total_plans: 6
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # Project State
@@ -34,10 +34,10 @@ Last activity: 2026-12-11 — Phase 1 execution started
 
 ## Session Continuity
 
-**Last session:** 2026-12-14T21:56:05.428Z
+**Last session:** 2026-12-14T23:50:12.508Z
 
-**Stopped At:** Phase 1 executed and verified: 4/4 plans, 22/27 truths verified, gaps_found on 4 open critical review findings (CR-01..CR-04) - awaiting user decision on gap closure
-**Resume File:** .planning/workstreams/dagsync-reliability/phases/01-implementation/01-VERIFICATION.md
+**Stopped At:** Gap plan 01-05 complete (CR-01 + CR-04 closed, 4 SuperGenius commits, 24/24 fixture green); ready to dispatch 01-06
+**Resume File:** .planning/workstreams/dagsync-reliability/phases/01-implementation/01-06-PLAN.md
 
 ## Performance Metrics
 
@@ -47,6 +47,7 @@ Last activity: 2026-12-11 — Phase 1 execution started
 | Phase 1 P01-02 | 20min | - tasks | - files |
 | Phase 1 P01-03 | 20min | - tasks | - files |
 | Phase 1 P01-04 | 50min | - tasks | - files |
+| Phase 1 P01-05 | 24min | - tasks | - files |
 
 ## Decisions
 
@@ -64,3 +65,5 @@ Last activity: 2026-12-11 — Phase 1 execution started
 - [Phase 1]: Fleet-found Rule 1 fix: vendored graphsync client processes responses before data (SUCCESS terminal notify arrives BEFORE the announced block), so success terminals keep the attribution entry armed; failure terminals keep immediate teardown - teardown gate is isTerminal(code) and code != RS_FULL_CONTENT
 - [Phase 1]: Exactly-once serve counting is a two-sided gate: BlockReceivedCallback tears down generation-matched right after its credit, and the loop-side COMPLETED credit requires the block actually in hand - valid for this deployment one-block-per-request pattern
 - [Phase 1]: Fleet route-list ordering is staged deterministically (publisher seeds while joiner offline, fabricated dead route first, live route via explicit announcement) - never raced
+- [Phase 1]: CR-01 fix: the armed attribution entry is the admission proof, not the blacklist state at delivery time - removing the callback-side re-check cannot re-open credit farming (unsolicited rule untouched, T-01-01 defense holds)
+- [Phase 1]: CR-04 fix: getNode sorts over ONE GetPeerStatsSnapshot copy with ONE steady_now read - capture-less value comparator restores strict weak ordering by construction
