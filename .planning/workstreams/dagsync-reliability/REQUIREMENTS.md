@@ -36,8 +36,8 @@ Requirements for milestone v2.4. Each maps to roadmap phases.
 
 ### Sync Observability
 
-- [ ] **OBS-01**: A node's per-peer dial/served/no-route counters are visible in logs in the same phase as the attribution fix — the fix's effect must be measurable without manual log forensics (dial cadence to dead peers demonstrably drops to ladder shape)
-- [ ] **OBS-02**: A no-route root failure surfaces at job level with a distinct, aggregated reason (distinguishable from all-peers-exhausted), so a stalled sync is visible from its accounting
+- [x] **OBS-01**: A node's per-peer dial/served/no-route counters are visible in logs in the same phase as the attribution fix — the fix's effect must be measurable without manual log forensics (dial cadence to dead peers demonstrably drops to ladder shape)
+- [x] **OBS-02**: A no-route root failure surfaces at job level with a distinct, aggregated reason (distinguishable from all-peers-exhausted), so a stalled sync is visible from its accounting
 
 ### Validation
 
@@ -79,8 +79,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ATTR-03 | Phase 1 | Pending |
 | REL-01 | Phase 1 | Complete |
 | REL-02 | Phase 1 | Pending |
-| OBS-01 | Phase 1 | Pending |
-| OBS-02 | Phase 1 | Pending |
+| OBS-01 | Phase 1 | Complete |
+| OBS-02 | Phase 1 | Complete |
 | VAL-01 | Phase 3 | Pending |
 
 **Coverage:**

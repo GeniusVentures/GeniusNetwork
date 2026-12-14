@@ -38,19 +38,19 @@ The milestone is three phases - implementation, testing & hardening, live valida
   4. Route candidates are ordered by demonstrated reliability before the failover loop — in a route list ordered [dead, alive], the live peer is tried before any dial to the dead peer — while ordering stays advisory-only: the sole-route regression test passes with ordering, connection-blacklisting, and CID-suppression all active (a CID whose sole route is a blacklisted/suppressed peer is still fetched once backoff releases); the existing three-tier blame taxonomy is intact and the cross-layer timing invariants hold under the ordered loop (4s CID-suppression < 5s root-retry base; 20s budget < 120s graphsync sweep; RS_TIMEOUT never connection-blacklists) — pinned by regression tests
   5. Per-peer dial attempts/failures, blocks-served, and no-route resets are visible in a sync session's logs, so attribution correctness is measurable without manual log forensics; and a root nobody advertised fails at job level with a reason distinct from a root whose providers all proved dead — the failure reason is retained in job accounting and queryable, a root given up after max retries lands in an explicit terminal state distinguishable from still-retrying with a monotonic counter and an aggregate sync-health surface, and health reads are pure snapshot reads (polling the health surface never mutates blacklist/backoff state)
 
-**Plans**: 2/4 plans executed
+**Plans**: 3/4 plans executed
 
 Plans:
 - [x] 01-01-PLAN.md
 - [x] 01-02-PLAN.md
-- [ ] 01-03-PLAN.md
+- [x] 01-03-PLAN.md
 - [ ] 01-04-PLAN.md
 
 **Wave 1** *(attribution foundation — everything later consumes it)*
 - [x] 01-01-PLAN — Tracer: attribution carry (per-CID serving-peer map, arm/pre-check/teardown), serving-peer credit fix, child routes to the server, per-peer verification counters atomic with the fix, and the FakeGraphsync/ManualClock/BlacklistBackoffGuard unit seam
 
 **Wave 2** *(depends on 01-01-PLAN)*
-- [ ] 01-02-PLAN — Evidence-based reliability stats (lazy decay-on-read, neutral-mid score, idle retention) and advisory-only route ordering with the unfetchability guard
+- [x] 01-02-PLAN — Evidence-based reliability stats (lazy decay-on-read, neutral-mid score, idle retention) and advisory-only route ordering with the unfetchability guard
 
 **Wave 3** *(depends on 01-02-PLAN)*
 - [ ] 01-03-PLAN — Job-level no-route observability: distinct failure reasons, give-up terminal state, pure sync-health snapshot, WARN rollup on the injected-clock cadence
@@ -101,6 +101,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Implementation | 2/4 | In Progress|  |
+| 1. Implementation | 3/4 | In Progress|  |
 | 2. Testing & Integration Hardening | 0/TBD | Not started | - |
 | 3. Live Validation | 0/TBD | Not started | - |

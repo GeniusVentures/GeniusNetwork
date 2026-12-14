@@ -4,18 +4,18 @@ milestone: v2.4
 milestone_name: DAG Sync Reliability with Undialable Peers
 current_phase: 1
 current_phase_name: Implementation
-current_plan: 3
+current_plan: 4
 status: executing
-stopped_at: Plan 01-02 reliability stats + advisory ordering complete (4 SuperGenius commits, 20/20 unit tests, regression green); ready to dispatch 01-03
-last_updated: "2026-12-14T19:30:04.388Z"
+stopped_at: Plan 01-03 job-level observability complete (4 SuperGenius commits, 22+5 tests green, regression green); ready to dispatch 01-04
+last_updated: "2026-12-14T20:06:56.059Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 1 execution started
-state_head: 3156c0487df49a765eda4729f742c08fc6c414e5
+state_head: 3caf58f6fc342f43d4caef23a28f572c5674c270
 progress:
   total_phases: 3
   completed_phases: 0
   total_plans: 4
-  completed_plans: 2
+  completed_plans: 3
 ---
 
 # Project State
@@ -23,21 +23,21 @@ progress:
 ## Current Position
 
 Phase: 1 (Implementation) — EXECUTING
-Plan: 3 of 4
+Plan: 4 of 4
 Status: Ready to execute
 Last activity: 2026-12-11 — Phase 1 execution started
 
 ## Progress
 
 **Phases Complete:** 0 / 3
-**Current Plan:** 3
+**Current Plan:** 4
 
 ## Session Continuity
 
-**Last session:** 2026-12-14T19:30:04.360Z
+**Last session:** 2026-12-14T20:06:56.032Z
 
-**Stopped At:** Plan 01-02 reliability stats + advisory ordering complete (4 SuperGenius commits, 20/20 unit tests, regression green); ready to dispatch 01-03
-**Resume File:** .planning/workstreams/dagsync-reliability/phases/01-implementation/01-03-PLAN.md
+**Stopped At:** Plan 01-03 job-level observability complete (4 SuperGenius commits, 22+5 tests green, regression green); ready to dispatch 01-04
+**Resume File:** .planning/workstreams/dagsync-reliability/phases/01-implementation\01-04-PLAN.md
 
 ## Performance Metrics
 
@@ -45,6 +45,7 @@ Last activity: 2026-12-11 — Phase 1 execution started
 |------|----------|-------|-------|
 | Phase 1 P01-01 | 35min | - tasks | - files |
 | Phase 1 P01-02 | 20min | - tasks | - files |
+| Phase 1 P01-03 | 20min | - tasks | - files |
 
 ## Decisions
 
@@ -56,3 +57,6 @@ Last activity: 2026-12-11 — Phase 1 execution started
 - [Phase 1]: Failure-then-serve seeding uses the loop-side COMPLETED credit (setRequestState, no terminal notify): the io-thread credit site gates on IsOnBlackList but the loop-side path does not, giving the true SC#3 ordering with zero real-time waits
 - [Phase 1]: Blacklist-release pacing in ordering tests rides the getNode wait loop 100 ms CV polls - no sleep_for anywhere in the new plan 01-02 tests
 - [Phase 1]: Sole-route unfetchability guard asserts dial_failures==1 but not blocks_served: the fetch succeeding is the guard point; asserting blocks_served would couple the test to io-credit gate behavior
+- [Phase 1]: No-route detection rides GetRouteKeys own failure contract (fails only when zero route entries existed), so the loop terminal after a non-empty route_keys walk is ALL_ROUTES_EXHAUSTED unconditionally - stronger than the skip-counter heuristic
+- [Phase 1]: MarkJobFailedLocked overwrites the record error only when the passed reason is non-empty - a mid-processing failure increments attempts without clobbering a previously captured reason
+- [Phase 1]: Datastore-to-dagsyncer access uses null-guarded dynamic_pointer_cast downcasts (not base-interface virtuals) - CustomDagSyncer fixtures skip the rollup gate with zero observable effect
