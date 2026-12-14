@@ -25,14 +25,14 @@ Requirements for milestone v2.4. Each maps to roadmap phases.
 
 ### Provider Attribution
 
-- [ ] **ATTR-01**: A node credits the peer that actually served a block — `RecordSuccessfulConnection` and `ClearCIDFailure` target the serving peer, never a route-list guess
-- [ ] **ATTR-02**: A dead provider's blacklist state escalates uninterrupted under failover — no fabricated `ever_connected`, so the dial cadence to a never-reachable peer follows the 10s→30min ladder instead of the 30s-cap treadmill
-- [ ] **ATTR-03**: Child-route propagation after a served block routes unfetched links to the actual serving peer (subtree fetchability no longer depends on publisher dialability)
+- [x] **ATTR-01**: A node credits the peer that actually served a block — `RecordSuccessfulConnection` and `ClearCIDFailure` target the serving peer, never a route-list guess
+- [x] **ATTR-02**: A dead provider's blacklist state escalates uninterrupted under failover — no fabricated `ever_connected`, so the dial cadence to a never-reachable peer follows the 10s→30min ladder instead of the 30s-cap treadmill
+- [x] **ATTR-03**: Child-route propagation after a served block routes unfetched links to the actual serving peer (subtree fetchability no longer depends on publisher dialability)
 
 ### Reliability Ordering
 
 - [x] **REL-01**: The syncer maintains per-peer reliability statistics in a new table (own mutex, decayed counters, fed only by verified serve/fail events — never by route-list guesses)
-- [ ] **REL-02**: A node orders route candidates by demonstrated reliability before fetching — advisory-only, so ordering never combines with blacklist/suppression to make a CID unfetchable
+- [x] **REL-02**: A node orders route candidates by demonstrated reliability before fetching — advisory-only, so ordering never combines with blacklist/suppression to make a CID unfetchable
 
 ### Sync Observability
 
@@ -74,11 +74,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | VEND-01 | Phase 1 | Complete |
 | VEND-02 | Phase 1 | Complete |
-| ATTR-01 | Phase 1 | Pending |
-| ATTR-02 | Phase 1 | Pending |
-| ATTR-03 | Phase 1 | Pending |
+| ATTR-01 | Phase 1 | Complete |
+| ATTR-02 | Phase 1 | Complete |
+| ATTR-03 | Phase 1 | Complete |
 | REL-01 | Phase 1 | Complete |
-| REL-02 | Phase 1 | Pending |
+| REL-02 | Phase 1 | Complete |
 | OBS-01 | Phase 1 | Complete |
 | OBS-02 | Phase 1 | Complete |
 | VAL-01 | Phase 3 | Pending |

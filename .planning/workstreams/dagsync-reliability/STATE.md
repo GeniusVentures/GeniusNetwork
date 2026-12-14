@@ -5,17 +5,17 @@ milestone_name: DAG Sync Reliability with Undialable Peers
 current_phase: 1
 current_phase_name: Implementation
 current_plan: 4
-status: executing
-stopped_at: Plan 01-03 job-level observability complete (4 SuperGenius commits, 22+5 tests green, regression green); ready to dispatch 01-04
-last_updated: "2026-12-14T20:06:56.059Z"
+status: verifying
+stopped_at: All 4 plans of phase 1 complete (13 SuperGenius commits, all suites green); phase ready for verification
+last_updated: "2026-12-14T21:18:34.939Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 1 execution started
-state_head: 3caf58f6fc342f43d4caef23a28f572c5674c270
+state_head: 9caa1f2800adaeb6b04c83a027cec454ce0cf0e5
 progress:
   total_phases: 3
   completed_phases: 0
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
 ---
 
 # Project State
@@ -24,7 +24,7 @@ progress:
 
 Phase: 1 (Implementation) — EXECUTING
 Plan: 4 of 4
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-11 — Phase 1 execution started
 
 ## Progress
@@ -34,10 +34,10 @@ Last activity: 2026-12-11 — Phase 1 execution started
 
 ## Session Continuity
 
-**Last session:** 2026-12-14T20:06:56.032Z
+**Last session:** 2026-12-14T21:18:34.914Z
 
-**Stopped At:** Plan 01-03 job-level observability complete (4 SuperGenius commits, 22+5 tests green, regression green); ready to dispatch 01-04
-**Resume File:** .planning/workstreams/dagsync-reliability/phases/01-implementation\01-04-PLAN.md
+**Stopped At:** All 4 plans of phase 1 complete (13 SuperGenius commits, all suites green); phase ready for verification
+**Resume File:** .planning/workstreams/dagsync-reliability/phases/01-implementation/01-VERIFICATION.md
 
 ## Performance Metrics
 
@@ -46,6 +46,7 @@ Last activity: 2026-12-11 — Phase 1 execution started
 | Phase 1 P01-01 | 35min | - tasks | - files |
 | Phase 1 P01-02 | 20min | - tasks | - files |
 | Phase 1 P01-03 | 20min | - tasks | - files |
+| Phase 1 P01-04 | 50min | - tasks | - files |
 
 ## Decisions
 
@@ -60,3 +61,6 @@ Last activity: 2026-12-11 — Phase 1 execution started
 - [Phase 1]: No-route detection rides GetRouteKeys own failure contract (fails only when zero route entries existed), so the loop terminal after a non-empty route_keys walk is ALL_ROUTES_EXHAUSTED unconditionally - stronger than the skip-counter heuristic
 - [Phase 1]: MarkJobFailedLocked overwrites the record error only when the passed reason is non-empty - a mid-processing failure increments attempts without clobbering a previously captured reason
 - [Phase 1]: Datastore-to-dagsyncer access uses null-guarded dynamic_pointer_cast downcasts (not base-interface virtuals) - CustomDagSyncer fixtures skip the rollup gate with zero observable effect
+- [Phase 1]: Fleet-found Rule 1 fix: vendored graphsync client processes responses before data (SUCCESS terminal notify arrives BEFORE the announced block), so success terminals keep the attribution entry armed; failure terminals keep immediate teardown - teardown gate is isTerminal(code) and code != RS_FULL_CONTENT
+- [Phase 1]: Exactly-once serve counting is a two-sided gate: BlockReceivedCallback tears down generation-matched right after its credit, and the loop-side COMPLETED credit requires the block actually in hand - valid for this deployment one-block-per-request pattern
+- [Phase 1]: Fleet route-list ordering is staged deterministically (publisher seeds while joiner offline, fabricated dead route first, live route via explicit announcement) - never raced
