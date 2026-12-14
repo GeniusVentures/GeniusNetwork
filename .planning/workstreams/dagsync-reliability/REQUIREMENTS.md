@@ -20,8 +20,8 @@ Requirements for milestone v2.4. Each maps to roadmap phases.
 
 ### Attribution Carry
 
-- [ ] **VEND-01**: A successful `RequestNode` arms a per-CID serving-peer map so a delivered block is attributable to the peer whose in-flight request it answered (late zombie-request deliveries included — the vendored layer's one-in-flight-per-CID guard makes the mapping unambiguous)
-- [ ] **VEND-02**: Unattributable blocks are handled safely — unsolicited blocks (no request context) are stored without credit and without route mutation, and stale map entries are torn down with their requests so credit never lands on a recycled entry
+- [x] **VEND-01**: A successful `RequestNode` arms a per-CID serving-peer map so a delivered block is attributable to the peer whose in-flight request it answered (late zombie-request deliveries included — the vendored layer's one-in-flight-per-CID guard makes the mapping unambiguous)
+- [x] **VEND-02**: Unattributable blocks are handled safely — unsolicited blocks (no request context) are stored without credit and without route mutation, and stale map entries are torn down with their requests so credit never lands on a recycled entry
 
 ### Provider Attribution
 
@@ -72,8 +72,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| VEND-01 | Phase 1 | Pending |
-| VEND-02 | Phase 1 | Pending |
+| VEND-01 | Phase 1 | Complete |
+| VEND-02 | Phase 1 | Complete |
 | ATTR-01 | Phase 1 | Pending |
 | ATTR-02 | Phase 1 | Pending |
 | ATTR-03 | Phase 1 | Pending |
