@@ -31,7 +31,7 @@ Requirements for milestone v2.4. Each maps to roadmap phases.
 
 ### Reliability Ordering
 
-- [ ] **REL-01**: The syncer maintains per-peer reliability statistics in a new table (own mutex, decayed counters, fed only by verified serve/fail events — never by route-list guesses)
+- [x] **REL-01**: The syncer maintains per-peer reliability statistics in a new table (own mutex, decayed counters, fed only by verified serve/fail events — never by route-list guesses)
 - [ ] **REL-02**: A node orders route candidates by demonstrated reliability before fetching — advisory-only, so ordering never combines with blacklist/suppression to make a CID unfetchable
 
 ### Sync Observability
@@ -77,7 +77,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ATTR-01 | Phase 1 | Pending |
 | ATTR-02 | Phase 1 | Pending |
 | ATTR-03 | Phase 1 | Pending |
-| REL-01 | Phase 1 | Pending |
+| REL-01 | Phase 1 | Complete |
 | REL-02 | Phase 1 | Pending |
 | OBS-01 | Phase 1 | Pending |
 | OBS-02 | Phase 1 | Pending |
