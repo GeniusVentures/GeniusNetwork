@@ -5,17 +5,17 @@ milestone_name: DAG Sync Reliability with Undialable Peers
 current_phase: 1
 current_phase_name: Implementation
 current_plan: 4
-status: executing
-stopped_at: Gap plan 01-05 complete (CR-01 + CR-04 closed, 4 SuperGenius commits, 24/24 fixture green); ready to dispatch 01-06
-last_updated: "2026-12-14T23:50:12.536Z"
+status: verifying
+stopped_at: All 6 plans of phase 1 complete (gap closure done, CR-01..CR-04 fixed); re-verification pending
+last_updated: "2026-12-15T00:21:13.156Z"
 last_activity: 2026-12-11
 last_activity_desc: Phase 1 execution started
-state_head: 41e5fd15c8165d7ba1aafac4d857494b0ee85655
+state_head: 8d05201e7af50e701365cafbb037b3271597dd01
 progress:
   total_phases: 3
   completed_phases: 0
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # Project State
@@ -24,7 +24,7 @@ progress:
 
 Phase: 1 (Implementation) — READY TO EXECUTE
 Plan: 4 of 4
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-12-11 — Phase 1 execution started
 
 ## Progress
@@ -34,10 +34,10 @@ Last activity: 2026-12-11 — Phase 1 execution started
 
 ## Session Continuity
 
-**Last session:** 2026-12-14T23:50:12.508Z
+**Last session:** 2026-12-15T00:21:13.128Z
 
-**Stopped At:** Gap plan 01-05 complete (CR-01 + CR-04 closed, 4 SuperGenius commits, 24/24 fixture green); ready to dispatch 01-06
-**Resume File:** .planning/workstreams/dagsync-reliability/phases/01-implementation/01-06-PLAN.md
+**Stopped At:** All 6 plans of phase 1 complete (gap closure done, CR-01..CR-04 fixed); re-verification pending
+**Resume File:** .planning/workstreams/dagsync-reliability/phases/01-implementation/01-VERIFICATION.md
 
 ## Performance Metrics
 
@@ -48,6 +48,7 @@ Last activity: 2026-12-11 — Phase 1 execution started
 | Phase 1 P01-03 | 20min | - tasks | - files |
 | Phase 1 P01-04 | 50min | - tasks | - files |
 | Phase 1 P01-05 | 24min | - tasks | - files |
+| Phase 1 P01-06 | 23min | - tasks | - files |
 
 ## Decisions
 
@@ -67,3 +68,5 @@ Last activity: 2026-12-11 — Phase 1 execution started
 - [Phase 1]: Fleet route-list ordering is staged deterministically (publisher seeds while joiner offline, fabricated dead route first, live route via explicit announcement) - never raced
 - [Phase 1]: CR-01 fix: the armed attribution entry is the admission proof, not the blacklist state at delivery time - removing the callback-side re-check cannot re-open credit farming (unsolicited rule untouched, T-01-01 defense holds)
 - [Phase 1]: CR-04 fix: getNode sorts over ONE GetPeerStatsSnapshot copy with ONE steady_now read - capture-less value comparator restores strict weak ordering by construction
+- [Phase 1]: CR-03 fix: the give-up transition owns its own cv notify (inside ScheduleFailedRootRetryLocked, after the counter bump) - every path to GIVEN_UP wakes its waiters; the notify line is the only change in that function
+- [Phase 1]: CR-02 fix: one condition widened (FAILED || GIVEN_UP) in the restart branch - given-up roots re-run the exact FAILED recovery sequence; given_up_total is cumulative and never resets
