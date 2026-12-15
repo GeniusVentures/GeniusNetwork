@@ -4,9 +4,10 @@ source: 01-REVIEW.md
 reviewed: 2026-12-14T16:40:49Z
 reviewer: codex/gpt-6.2-astra
 recorded: 2026-12-14
-status: open
-open: 16
-fixed: 0
+updated: 2026-12-14
+status: triaged
+open: 12
+fixed: 4
 skipped: 0
 deferred: 0
 severity:
@@ -17,14 +18,14 @@ severity:
 
 # Phase 01 Review Disposition
 
-One row per finding from `01-REVIEW.md` (verdict: CHANGES REQUIRED, 4 critical / 11 warning / 1 info after validation). No fixes have been applied yet; every finding defaults to `open`. Hand-triage: edit a Disposition cell to `fixed` / `skipped` / `deferred` and record the reason in the last column.
+One row per finding from `01-REVIEW.md` (verdict: CHANGES REQUIRED, 4 critical / 11 warning / 1 info after validation). The 4 critical findings were fixed via gap-closure plans 01-05/01-06 (2026-12-14); the 11 warnings and 1 info remain open for triage. Hand-triage: edit a Disposition cell to `fixed` / `skipped` / `deferred` and record the reason in the last column.
 
 | ID | Severity | Finding | Disposition | Reason / Notes |
 |----|----------|---------|-------------|----------------|
-| CR-01 | critical | Blacklist admission bump makes the delivery-time credit gate skip credit and child routes on the standard recovery path | open | Codex F-03, validated at source; unit tests route around it with 150 ms sleeps |
-| CR-02 | critical | A given-up root with a live LRU cache placeholder is unrecoverable by rebroadcast | open | Codex F-08, validated; HandleCIDBroadcast restart branch only handles FAILED |
-| CR-03 | critical | WaitForJob busy-spins holding dagWorkerMutex_ for up to 20 minutes on GIVEN_UP | open | Codex F-09, validated; wait loop covers PENDING/COMPLETED/FAILED only |
-| CR-04 | critical | Route-sort comparator is not a strict weak ordering (UB in std::stable_sort) | open | Codex F-11, validated; comparator re-reads mutable stats + clock per comparison |
+| CR-01 | critical | Blacklist admission bump makes the delivery-time credit gate skip credit and child routes on the standard recovery path | fixed | Gap plan 01-05 Task 1: single admission gate (armed entry = admission proof); RecoveryRetryDeliveryCreditsChildRoutes green, pre-delivery 150 ms sleeps removed |
+| CR-02 | critical | A given-up root with a live LRU cache placeholder is unrecoverable by rebroadcast | fixed | Gap plan 01-06 Task 2: restart branch widened to FAILED \|\| GIVEN_UP; GivenUpRootRecoversViaRebroadcast green, given_up_total preserved |
+| CR-03 | critical | WaitForJob busy-spins holding dagWorkerMutex_ for up to 20 minutes on GIVEN_UP | fixed | Gap plan 01-06 Task 1: cv notify on the give-up transition + GIVEN_UP handler; WaitForJobGivenUpFailsPromptly green (1.6 s) |
+| CR-04 | critical | Route-sort comparator is not a strict weak ordering (UB in std::stable_sort) | fixed | Gap plan 01-05 Task 2: snapshot-then-sort (one GetPeerStatsSnapshot + one steady_now read, capture-less comparator); OrderingSortConsumesSingleSnapshot green |
 | WR-01 | warning | Concurrent getNode for the same CID can orphan the accepted request's attribution | open | Codex F-04 downgraded; requires numWorkers > 1 (non-default) |
 | WR-02 | warning | Request-status slot is CID-keyed and not generation-guarded | open | Codex F-05 downgraded; async rejection notify makes it reachable, harms bounded |
 | WR-03 | warning | State-miss no-blame rescue cannot fire before the vendored async rejection notify | open | Codex F-06 downgraded; fake's synchronous notify masks it |
