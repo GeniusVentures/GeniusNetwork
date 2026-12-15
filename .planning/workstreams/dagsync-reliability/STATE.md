@@ -4,18 +4,18 @@ milestone: v2.4
 milestone_name: DAG Sync Reliability with Undialable Peers
 current_phase: 2
 current_phase_name: Testing & Integration Hardening
-current_plan: 3
+current_plan: 4
 status: executing
-stopped_at: "Wave 2: 02-02 complete; tag-build 49490546405 in flight, dispatching 02-03 continuation"
-last_updated: "2026-12-15T08:15:30.963Z"
+stopped_at: "Wave 3: 02-03 complete (SC#4 verdict recorded: all Apple legs link+install green, OSX 148/148 self-hosted); 02-04 (phase-end CI evidence loop) remains"
+last_updated: "2026-12-15T21:18:38.392Z"
 last_activity: 2026-12-14
 last_activity_desc: Phase 2 execution started
-state_head: da5ce43595faea2217b5fde9294e0482afa0983b
+state_head: 9a11c54d944e99d56f21b75fcdcdcba2ff2e86ff
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 10
-  completed_plans: 8
+  completed_plans: 9
 ---
 
 # Project State
@@ -23,21 +23,21 @@ progress:
 ## Current Position
 
 Phase: 2 (Testing & Integration Hardening) — EXECUTING
-Plan: 3 of 4
+Plan: 4 of 4
 Status: Ready to execute
 Last activity: 2026-12-14 — Phase 2 execution started
 
 ## Progress
 
 **Phases Complete:** 0 / 3
-**Current Plan:** 3
+**Current Plan:** 4
 
 ## Session Continuity
 
-**Last session:** 2026-12-15T08:15:19.853Z
+**Last session:** 2026-12-15T21:18:38.392Z
 
-**Stopped At:** Wave 2: 02-02 complete; tag-build 49490546405 in flight, dispatching 02-03 continuation
-**Resume File:** .planning/workstreams/dagsync-reliability/phases/02-testing-integration-hardening/02-03-PLAN.md
+**Stopped At:** Wave 3: 02-03 complete (SC#4 verdict recorded: all Apple legs link+install green, OSX 148/148 self-hosted); 02-04 (phase-end CI evidence loop) remains
+**Resume File:** .planning/workstreams/dagsync-reliability/phases/02-testing-integration-hardening/02-04-PLAN.md
 
 ## Performance Metrics
 
@@ -51,6 +51,7 @@ Last activity: 2026-12-14 — Phase 2 execution started
 | Phase 1 P01-06 | 23min | - tasks | - files |
 | Phase 2 P01 | 30min | - tasks | - files |
 | Phase 2 P02 | 17min | - tasks | - files |
+| Phase 2 P03 | 45min | - tasks | - files |
 
 ## Decisions
 
@@ -79,3 +80,8 @@ Last activity: 2026-12-14 — Phase 2 execution started
 - [Phase 2]: 02-02: R2 give-up driven by EIGHT ScheduleFailedRootRetryForTest calls after the real failure (the binding parenthetical counts ladder attempts; the real failure placed attempt 1; nine literal seam calls would re-arm a live 5 s retry and make retrying/given_up racy)
 - [Phase 2]: 02-02: derived job-scenario counters pinned - skipped_blacklist==0 (seam-driven ladder, no re-fetch observes the blacklisted peer), skipped_cid_suppression==0 (RS_CANNOT_CONNECT is connection-class), budget_exhausted==0, retrying==2/failed==2 (R1+R3 first ladder attempts armed; R2 erased at give-up)
 - [Phase 2]: 02-02: ChildRoutesRealSwarm live-peer counts exact by construction (single DAG worker serializes root jobs; cache-first getNode means each chain block dialed+served exactly once)
+- [Phase 2]: 02-03: SC#4 verdict rests on BOTH tag-build runs - hosted (49490546405, the probe-blind fallback) and self-hosted (49629884517, after operator commit 60a2cc16e pinned resolve-runners + FB_* fallbacks to self-hosted labels): all 12 Apple leg-instances configure->build->link->install green against test_coldstorage; OSX ctest 148/148 on both self-hosted legs (hosted one-per-leg failures are the multi-node P2P timeout family)
+- [Phase 2]: 02-03: the release-create 403 ('Resource not accessible by personal access token') classified operator-side infra with operator agreement (Apple legs judged by build+tests only); fix trail = GITHUB_TOKEN step-level migration: SuperGenius 475aa32bd + 02afc635f (verified pushed via read-only ls-remote), thirdparty bfcec3f + GeniusSDK 421293d (unpushed, operator-owned)
+- [Phase 2]: 02-03: Linux test failures classified D-11 pre-existing environmental families identical in both runs (dbus secure_storage 'org.freedesktop.secrets: Operation not permitted' under docker-default enforce; multi_node TIMEOUT_TRANSFER/TIMEOUT_MINT assertWaitForCondition timeouts; live CoinGecko 403) - not plausibly related to an Apple-only linking diff
+- [Phase 2]: 02-03: tag test_prioriteroute moved 850e5a14c -> 60a2cc16e between dispatches (run 1 checkout = the carried HEAD 850e5a14c; run 2 checkout = its workflow-only descendant 60a2cc16e) - both satisfy the plan's acceptance criterion
+- [Phase 2]: 02-03: iOS supplementary runtime smoke NOT performed (operator choice) - the link+install ceiling (build/iOS set(TESTING OFF), no automated iOS runtime lane) is the complete iOS answer; arm64-simulator legs built+linked+installed green in both runs, resolving the no-precedent caveat
