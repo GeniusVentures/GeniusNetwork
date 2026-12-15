@@ -1,0 +1,178 @@
+================================================================================
+Baseline capture: develop "Release Build CI" run 44603374199 - Windows+Release failing lane
+================================================================================
+Canonical pointer (full log): https://github.com/GeniusVentures/SuperGenius/actions/runs/44603374199
+Captured 2026-12-15 (read-only, D-12): gh run view 44603374199 --repo GeniusVentures/SuperGenius
+  --json jobs / --log-failed
+Trim per D-13: job conclusions, failing-suite gtest summaries, failing-test identities
+with assertion signatures, and the ctest "The following tests FAILED" block. The full
+step log (9,903 lines) is reachable at the run URL above (node-log artifacts retained
+14 days by the workflow's "Upload node logs" step).
+
+Run identity
+  workflow:    Release Build CI (cmake.yml)
+  event:       push (displayTitle: "Merge pull request #405 from
+               GeniusVentures/fix/trust-genesis-bootstrap")
+  headSha:     f2910281031a6cd2b4ebc3d264d44480f113b07e
+               <- the EXACT pre-milestone base commit dev_prioriteroute was cut from
+                  (D-11 anchor: this baseline evidence is at the pre-milestone tree)
+  headBranch:  develop
+  createdAt:   2026-11-19T19:55:47Z
+  conclusion:  failure (17 jobs; the ONLY failing job is build (Windows, Release))
+
+Per-job conclusions (gh run view 44603374199 --json jobs)
+  worker-tests .................................... success
+  resolve-runners ................................. success
+  build (OSX, Debug) .............................. success    <- RUN_TESTS lane (positive baseline)
+  build (OSX, Release) ............................ success    <- RUN_TESTS lane (positive baseline)
+  build (Linux, Debug, Linux-x86_64) .............. success    <- RUN_TESTS lane (positive baseline)
+  build (Linux, Release, Linux-x86_64) ............ success    <- RUN_TESTS lane (positive baseline)
+  build (Linux, Debug, Linux-aarch64) ............. success    <- RUN_TESTS lane (positive baseline)
+  build (Linux, Release, Linux-aarch64) ........... success    <- RUN_TESTS lane (positive baseline)
+  build (Windows, Release) ........................ FAILURE     <- the baseline failure lane (RUN_TESTS)
+  build (Windows, Debug) .......................... success    <- build-only lane (RUN_TESTS gate is false)
+  build (iOS, Debug/Release, OS64) ................ success    <- build-only (no iOS test lane exists)
+  build (iOS, Debug/Release, arm64-simulator) ..... success    <- build-only
+  build (Android, arm64-v8a/armeabi-v7a, D/R) ..... success    <- build-only (Android never runs tests)
+
+ctest final summary (Run tests step of build (Windows, Release))
+  97% tests passed, 4 tests failed out of 145
+  Total Test time (real) = 1678.49 sec
+
+  The following tests FAILED:
+          95 - crdt_test (Failed)
+         113 - price_manager_test (Failed)
+         115 - processing_subtask_queue_channel_pubsub_test (Failed)
+         123 - processing_datatypes_test (Failed)
+
+  Scoped-suite results on this lane (execution-time read-back):
+  124/145 Test  #95: crdt_test .......................................***Failed  159.17 sec
+  130/145 Test  #96: globaldb_integration_test .......................   Passed  220.25 sec
+  (graphsync_dagsyncer_test does NOT appear in this run's 145-test list: the ctest target
+   is milestone-added. test/src/graphsync/CMakeLists.txt at f29102810 registers only
+   pubsub_graphsync_test: "6/145 Test #101: pubsub_graphsync_test ... Passed 24.76 sec".
+   So no pre-milestone CI baseline exists for graphsync_dagsyncer_test; the milestone's
+   own local 34/34 (01-VERIFICATION.md) and 02-03's tag-build run 2 are its baselines.)
+
+--------------------------------------------------------------------------------
+Suite 1: crdt_test (Test #95) - ***Failed 159.17 sec - SCOPED SUITE - 1 of 52 cases
+--------------------------------------------------------------------------------
+  [==========] 52 tests from 11 test suites ran. (158367 ms total)
+  [  PASSED  ] 51 tests.
+  [  FAILED  ] 1 test, listed below:
+  [  FAILED  ] CrdtDatastoreTest.FinalHeadBroadcastFiltersUnseenAncestors
+
+  Assertion signature:
+  C:\actions-runner\_work\SuperGenius\SuperGenius\SuperGenius\test\src\crdt\crdt_datastore_test.cpp(783): error: Value of: waitForCondition( [&] { auto head_height = receiver.datastore->GetHeadHeight( final_cid, "topic" );
+    Actual: false
+  Expected: true
+  [  FAILED  ] CrdtDatastoreTest.FinalHeadBroadcastFiltersUnseenAncestors (23454 ms)
+
+  Class: waitForCondition timeout waiting for the receiver node's head height for
+  final_cid on "topic" - the multi-node head-broadcast wait family (compare 02-03's
+  sc4-build-legs-verdict.md: the same multi-node timeout family on hosted-OSX/Linux
+  tag-build lanes, "assertWaitForCondition timeouts on GeniusNode multi-node P2P waits").
+
+--------------------------------------------------------------------------------
+Suite 2: price_manager_test (Test #113) - 1 of 32 cases
+--------------------------------------------------------------------------------
+  [==========] 32 tests from 4 test suites ran. (11548 ms total)
+  [  PASSED  ] 31 tests.
+  [  FAILED  ] 1 test, listed below:
+  [  FAILED  ] LocalPriceManagerTest.NConcurrentRequestsCollapseIntoOneCall
+
+  Assertion signature:
+  C:\actions-runner\_work\SuperGenius\SuperGenius\SuperGenius\test\src\price_manager\price_manager_test.cpp(409): error: Value of: ok[1]
+    Actual: false
+  Expected: true
+  [  FAILED  ] LocalPriceManagerTest.NConcurrentRequestsCollapseIntoOneCall (1010 ms)
+
+  Class: concurrent-request collapse wait (ok[1] never became true within the wait) -
+  price/wait family, distinct from the CoinGecko HTTP-403 tier class documented in
+  sc4-build-legs-verdict.md for the Linux tag-build lanes.
+
+--------------------------------------------------------------------------------
+Suite 3: processing_subtask_queue_channel_pubsub_test (Test #115) - 1 of 6 cases
+--------------------------------------------------------------------------------
+  [==========] 6 tests from 1 test suite ran. (335101 ms total)
+  [  PASSED  ] 5 tests.
+  [  FAILED  ] 1 test, listed below:
+  [  FAILED  ] ProcessingSubTaskChannelPubSubTest.QueueChannelImpostorEnvelopeIgnored
+
+  Assertion signature:
+  C:\actions-runner\_work\SuperGenius\SuperGenius\SuperGenius\test\src\processing\processing_subtask_queue_channel_pubsub_test.cpp(548): error: Expected equality of these values:
+    1
+    requestedNodeIds2.count( "NODE_HONEST" )
+    Which is: 0
+  [  FAILED  ] ProcessingSubTaskChannelPubSubTest.QueueChannelImpostorEnvelopeIgnored (20824 ms)
+
+  Class: multi-node pubsub wait (the impostor-envelope acceptance never observed for
+  NODE_HONEST within the window).
+
+--------------------------------------------------------------------------------
+Suite 4: processing_datatypes_test (Test #123) - ***Failed 26.30 sec - 37 of 41 cases
+            (the GPU/Vulkan processing class)
+--------------------------------------------------------------------------------
+  3/145 Test #123: processing_datatypes_test .......................***Failed   26.30 sec
+  [==========] 41 tests from 1 test suite ran. (22998 ms total)
+  [  FAILED  ] 37 tests, listed below:
+
+  [  FAILED  ] ProcessingDatatypesTest.Texture3DProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.Texture1DValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.Texture1DProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.BoolValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.BoolProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.BufferValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.BufferProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.FloatValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.FloatProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.IntValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.IntProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.Mat2ValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.Mat2ProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.Mat3ValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.Mat3ProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.Mat4ValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.Mat4ProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.Vec2ValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.Vec2ProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.TensorValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.TensorProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.TextureCubeValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.TextureCubeProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.Vec3ValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.Vec3ProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.Vec4ValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.Vec4ProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.AudioValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.AudioProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.ImageValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.ImageProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.MlValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.MlProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.StringConformanceValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.StringConformanceProcessingTest
+  [  FAILED  ] ProcessingDatatypesTest.VolumeValidationTest
+  [  FAILED  ] ProcessingDatatypesTest.VolumeProcessingTest
+
+  Failure signature (repeated for every failing case - the MNN/GPU processing class):
+  unknown file: error: SEH exception with code 0xc0000094 thrown in the test body.
+  unknown file: error: C++ exception with description "resource deadlock would occur: resource deadlock would occur" thrown in the test body.
+
+  37 FAILED TESTS
+
+================================================================================
+Execution-time note (2026-12-15): 02-RESEARCH.md Q1 characterized this run's failure
+as "the failing tests are ProcessingDatatypesTest.* in processing_datatypes_test
+(GPU/Vulkan class), NOT any crdt/graphsync suite". The full read-back shows FOUR
+failing suites on this lane, including crdt_test (a SCOPED suite) with exactly one
+failed case (a waitForCondition multi-node timeout). The research's characterization
+was incomplete; this capture is the authoritative baseline for D-11 classification.
+
+Counter-evidence at the milestone state: 02-03's tag-build run 2 (49629884517, checkout
+60a2cc16e = same test-relevant source as final HEAD 02afc635f) ran the FULL ctest on
+Windows+Release green - 146/146, scoped suites crdt_test (52.98 s),
+globaldb_integration_test (117.85 s), graphsync_dagsyncer_test (36.91 s) all Passed
+(sc4-build-legs-verdict.md). The case that failed here at f29102810 passed there at
+the milestone state.
+================================================================================
