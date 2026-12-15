@@ -1,0 +1,219 @@
+# CI branch-matrix read-back: every RUN_TESTS lane's scoped suites (SC#1 evidence)
+
+**Plan:** 02-04 (Task 2 — the checkpoint's read-back, under the REVISED arbiter route)
+**Run:** 49629884517 — workflow "SuperGenius Tag Build" (`build-release-tags.yml`), event `workflow_dispatch`, dispatched from branch `dev_prioriteroute`, checkout tag `test_prioriteroute` resolved to **headSha `60a2cc16e9cd27700e0291e492f84111e70c51bb`**
+**URL (canonical pointer):** https://github.com/GeniusVentures/SuperGenius/actions/runs/49629884517 (run window 2026-12-15T19:39:32Z → 20:53:07Z; captured read-only 2026-12-15)
+**Dispatch inputs (the operator's own dispatch, recorded in 02-03):** `thirdparty_tag=test_coldstorage`, `zkllvm_tag=develop`, `run_tests=true`; all 16 build jobs ran on the self-hosted fleet (runner names per lane below; `resolve-runners` success — diagnostics-only probe, its log carries one PAT-403 line against the org endpoint, the known probe blindness, pinned-away by `60a2cc16e`).
+**Jobs JSON (whole, per D-13):** `evidence/ci-branch-run-jobs.json` (17 jobs with per-step conclusions — the per-step decomposition this triage rests on).
+**Trim policy (D-13):** this log keeps lane identity, the scoped-suite ctest lines, each lane's ctest summary and "The following tests FAILED" block, the failing-test identities with their classifying signature lines, and the exclusion banner; the run id + URL are the canonical pointer.
+
+---
+
+## OPERATOR DIRECTIVE — the REVISED arbiter route (recorded as a plan deviation)
+
+> "Release Build CI is not needed for this leg, a tag build is good enough. Release Build CI requires thirdparty merge and build. This will be done when a PR is created."
+
+Meaning, as executed:
+
+- The plan's Task 2 item 2 (operator-dispatched `Release Build CI` matrix on `dev_prioriteroute` with Apple legs toggled off) is **CANCELLED for this phase** — deferred to PR time, together with the thirdparty develop catch-up (the moltenvk layout merge) that lane depends on.
+- **The tag-build lane (`build-release-tags.yml`, thirdparty `test_coldstorage`, run_tests=true) is the accepted phase-end SC#1 arbiter.** This run 49629884517 is that lane's evidence — the operator's own dispatch from `dev_prioriteroute` during the 02-03 checkpoint window, re-read back read-only here.
+- The plan's Task 2 item 4 PR-time decision (from `evidence/sc4-build-legs-verdict.md`: accept red OSX at PR time / time thirdparty develop catch-up / defer the carry) is **answered = (b) time the thirdparty develop catch-up with the PR** — the PR's own Release Build CI runs (on the caught-up develop rolling thirdparty) become the D-18 repeat evidence. Recorded here and in `evidence/sc1-verdict.md`.
+- **D-12 held:** no push, no dispatch, no tag/release creation by the agent. This capture is `gh run view` read-back only (`--json jobs`, `--log`), plus local git/ctest. The run was dispatched by the operator, not by this executor.
+
+## Checkout identity and coverage (state honestly)
+
+- Every job's checkout logs `HEAD is now at 60a2cc1 ci(tag-build): pin runner resolution and fallbacks to self-hosted labels` — the run tested the tag `test_prioriteroute` = **`60a2cc16e`** (02-03's runner-pinning commit).
+- Final branch HEAD is **`02afc635f`** (= origin/dev_prioriteroute, pushed). The two intervening commits `475aa32bd` and `02afc635f` touch ONLY `.github/workflows/` files (`build-release-tags.yml`, `cmake.yml` — the GITHUB_TOKEN release-step fixes; `git diff --name-only 60a2cc16e..02afc635f` verifies). **Test-relevant source at `60a2cc16e` is identical to `02afc635f`** — the ctest evidence below covers the phase's final test state; the only uncovered delta is workflow plumbing that cannot change test outcomes.
+- The lane consumes the `test_coldstorage` thirdparty statics (the moltenvk-layout-carrying release — D-10/D-15: the develop rolling thirdparty the `cmake.yml` matrix would consume predates the moltenvk static migration, which is exactly why the Release Build CI lane is deferred to PR time per the directive above).
+
+## Lane provenance (self-hosted fleet)
+
+| Lane | Runner |
+|---|---|
+| Windows, Release | SG-I9-WIN11 |
+| Windows, Debug | (build-only lane, below) |
+| OSX, Debug | gv-OSX-Large-3 |
+| OSX, Release | gv-OSX-Large-2 |
+| Linux x86_64, Debug | sg-ubuntu-linux3 |
+| Linux x86_64, Release | hp-1-linux-cicd |
+| Linux aarch64, Debug | sg-arm-linux |
+| Linux aarch64, Release | sg-arm-linux |
+
+Windows+Release job step decomposition (from the jobs JSON): Configure CMake for Windows / Build SuperGenius / Install SuperGenius / Pick ctest parallelism (Windows) / **Run tests = success**; the ONLY failed step is "Create or check release" (the PAT 403 class — operator-side infra, fix at `475aa32bd`/`02afc635f` for future dispatches). Linux jobs fail "Run tests (Linux)" (ctest exit 8) and never reach the release step. iOS/Android legs: build+install green, release-step 403 only (per jobs JSON; no test lanes exist — Pitfall 5's structural fact).
+
+---
+
+## Per-lane captures (verbatim ctest lines; "Run tests" = Windows/OSX step, "UNKNOWN STEP" = the "Run tests (Linux)" step as gh labels it)
+
+### Lane: Windows + Release — SCOPED SUITES GREEN
+
+```
+build (Windows, Release)  Run tests  2026-12-15T20:00:38Z 122/146 Test #102: graphsync_dagsyncer_test ........................   Passed   36.91 sec
+build (Windows, Release)  Run tests  2026-12-15T20:01:27Z 124/146 Test  #95: crdt_test .......................................   Passed   52.98 sec
+build (Windows, Release)  Run tests  2026-12-15T20:03:34Z 132/146 Test  #96: globaldb_integration_test .......................   Passed  117.85 sec
+build (Windows, Release)  Run tests  2026-12-15T20:23:51Z 100% tests passed, 0 tests failed out of 146
+```
+
+**Triage: GREEN — full ctest 146/146, all three scoped suites Passed.** The lane's only failed step is the release-create 403 (operator-side infra, above). The develop-matrix baseline expected this lane red with 4 pre-existing failure suites (d11-baseline.md §1, run 44603374199) — against the tag-build's coldstorage thirdparty the lane is fully green, corroborating that the develop-lane baseline failures are environmental to that lane's older thirdparty/runners, not code.
+
+### Lane: Windows + Debug — build-only, NEVER cited as suite evidence (Pitfall 5)
+
+The RUN_TESTS lane gate (cmake.yml:174) excludes Windows+Debug from testing; the job's "Run tests" step is skipped by workflow design. Build+install green; release-step 403 only. **No suite evidence is drawn from this lane.**
+
+### Lane: OSX, Debug — SCOPED SUITES GREEN
+
+```
+build (OSX, Debug)  Run tests  2026-12-15T19:48:42Z 119/148 Test #104: graphsync_dagsyncer_test .............................   Passed   28.42 sec
+build (OSX, Debug)  Run tests  2026-12-15T20:01:15Z 128/148 Test  #97: crdt_test ............................................   Passed   65.16 sec
+build (OSX, Debug)  Run tests  2026-12-15T20:03:59Z 134/148 Test  #98: globaldb_integration_test ............................   Passed  154.84 sec
+build (OSX, Debug)  Run tests  2026-12-15T20:08:24Z 100% tests passed out of 148
+```
+
+**Triage: GREEN — full ctest 148/148, all three scoped suites Passed.** (Same evidence 02-03's verdict recorded for SC#4.)
+
+### Lane: OSX, Release — SCOPED SUITES GREEN
+
+```
+build (OSX, Release)  Run tests  2026-12-15T19:56:36Z 104/148 Test #104: graphsync_dagsyncer_test .............................   Passed   28.86 sec
+build (OSX, Release)  Run tests  2026-12-15T20:00:00Z 109/148 Test  #97: crdt_test ............................................   Passed   46.64 sec
+build (OSX, Release)  Run tests  2026-12-15T20:03:04Z 134/148 Test  #98: globaldb_integration_test ............................   Passed  139.45 sec
+build (OSX, Release)  Run tests  2026-12-15T20:14:55Z 100% tests passed out of 148
+```
+
+**Triage: GREEN — full ctest 148/148, all three scoped suites Passed.**
+
+### Lane: Linux x86_64, Debug — SCOPED SUITES GREEN; 2 out-of-scope environmental failures
+
+```
+build (Linux, x86_64, Debug, linux_x64, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T19:56:55Z 124/146 Test #102: graphsync_dagsyncer_test ........................   Passed   27.50 sec
+build (Linux, x86_64, Debug, linux_x64, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T19:57:25Z 128/146 Test  #95: crdt_test .......................................   Passed   39.56 sec
+build (Linux, x86_64, Debug, linux_x64, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T19:58:14Z 133/146 Test  #96: globaldb_integration_test .......................   Passed  102.23 sec
+build (Linux, x86_64, Debug, linux_x64, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T20:15:13Z 99% tests passed, 2 tests failed out of 146
+    The following tests FAILED:
+    	103 - secure_storage_test (Failed)
+    	105 - multi_account_test (Failed)
+```
+
+**Triage: scoped suites GREEN (crdt_test / globaldb_integration_test / graphsync_dagsyncer_test all Passed).** The two failures are documented environmental families (d11-baseline.md §1 corroboration + sc4-build-legs-verdict.md, out of the scoped set):
+- `secure_storage_test`: `Failed to execute program org.freedesktop.secrets: Operation not permitted` (20 occurrences in the lane log) — no dbus secret service in the AlmaLinux 8 container (`docker-default` enforce).
+- `multi_account_test`: multi-node `assertWaitForCondition` timeout on `GeniusNode` `TIMEOUT_TRANSFER`/`TIMEOUT_MINT` waits (test's wait sites cited in the failure output: lines 218/224/496 — `std::chrono::milliseconds( sgns::GeniusNode::TIMEOUT_MINT/TIMEOUT_TRANSFER )`).
+
+### Lane: Linux x86_64, Release — SCOPED SUITES GREEN; 2 out-of-scope environmental failures
+
+```
+build (Linux, x86_64, Release, linux_x64, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T20:06:16Z 101/146 Test #102: graphsync_dagsyncer_test ........................   Passed   27.58 sec
+build (Linux, x86_64, Release, linux_x64, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T20:06:26Z 110/146 Test  #95: crdt_test .......................................   Passed   39.57 sec
+build (Linux, x86_64, Release, linux_x64, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T20:06:33Z 134/146 Test  #96: globaldb_integration_test .......................   Passed   91.85 sec
+build (Linux, x86_64, Release, linux_x64, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T20:23:07Z 99% tests passed, 2 tests failed out of 146
+    The following tests FAILED:
+    	103 - secure_storage_test (Failed)
+    	114 - price_manager_test (Failed)
+```
+
+**Triage: scoped suites GREEN.** Out-of-scope failures are documented environmental families:
+- `secure_storage_test`: same dbus signature (20 occurrences in the lane log).
+- `price_manager_test`: `[warning][LocalPriceManager] tier 1 (CoinGecko) failed: price fetch blocked: HTTP 403` — live tier-1 fetch blocked against the CI egress IP.
+
+### Lane: Linux aarch64, Debug — ONE SCOPED-SUITE FAILURE: globaldb_integration_test (→ Task 3 triage)
+
+```
+build (Linux, aarch64, Debug, linux_arm, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T20:35:42Z 116/140 Test #102: graphsync_dagsyncer_test ........................   Passed   27.81 sec
+build (Linux, aarch64, Debug, linux_arm, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T20:44:15Z 124/140 Test  #95: crdt_test .......................................   Passed   42.20 sec
+build (Linux, aarch64, Debug, linux_arm, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T20:37:32Z 129/140 Test  #96: globaldb_integration_test .......................***Failed  148.24 sec
+build (Linux, aarch64, Debug, linux_arm, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T20:52:38Z 99% tests passed, 1 tests failed out of 140
+    The following tests FAILED:
+    	96 - globaldb_integration_test (Failed)
+```
+
+**Triage: `crdt_test` and `graphsync_dagsyncer_test` GREEN; `globaldb_integration_test` FAILED — classified "needs Task 3 triage" (the D-11 identical-failure proof loop).** Note: 140 tests ran on this lane (vs 146 elsewhere) because the pre-existing aarch64-Debug exclusion set (below) drops the six whole processing suites. **Honest correction to the continuation brief:** the brief expected `secure_storage_test` on this lane as well; the actual read-back shows it did NOT fail here (its 20 dbus-signature hits appear only on the x86_64 lanes) — the lane's single failure is the scoped one. The suite's gtest detail (from the `--output-on-failure` section):
+
+```
+[==========] 32 tests from 7 test suites ran. (148167 ms total)
+[  PASSED  ] 31 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] GlobalDBErasePrunedMeshTest.FreshNodeBootstrapsPrunedHistoryServedByFullNode
+ 1 FAILED TEST
+[  FAILED  ] GlobalDBErasePrunedMeshTest.FreshNodeBootstrapsPrunedHistoryServedByFullNode (57860 ms)
+```
+
+The failing case's assertion signature (verbatim from the lane's output-on-failure section):
+
+```
+/__w/SuperGenius/SuperGenius/SuperGenius/test/src/crdt/globaldb_erase_test.cpp:1423: Failure
+Timed out waiting for condition: serving head finalized as the fresh node's head (timeout: 25000ms)
+/__w/SuperGenius/SuperGenius/SuperGenius/test/src/crdt/globaldb_erase_test.cpp:1429: Failure
+Expected equality of these values:
+  fresh_store.GetFailedRootRetryCountForTest()
+    Which is: 1
+  ladder_baseline
+    Which is: 0
+/__w/SuperGenius/SuperGenius/SuperGenius/test/src/crdt/globaldb_erase_test.cpp:1447: Failure
+Expected equality of these values:
+  fresh_store.GetFailedRootRetryCountForTest()
+    Which is: 1
+  ladder_baseline
+    Which is: 0
+/__w/SuperGenius/SuperGenius/SuperGenius/test/src/crdt/globaldb_erase_test.cpp:1455: Failure
+Value of: entryApplied( fresh_db, entry_a )
+  Actual: false
+Expected: true
+```
+
+Preceding wait (the first condition the test waits on, same run):
+```
+Timed out waiting for condition: fresh node bootstrapped the pruned-history heads from the full node's broadcast (timeout: 25000ms)
+```
+
+Context lines from the same failure window (the multi-node mesh handshake the 25 s waits cover): `[error][GraphsyncDAGSyncer] All route candidates exhausted for CID QmZc6mqbGiE3CpaMHf4ofvnBceXBbF71bbBJXp5JPWKbY1 (every candidate was skipped or failed)`, `graphsync stream read error, msg=stream is not readable`, `GossipPubSub Address monitoring timer error: Operation canceled` — the multi-node P2P wait-family signature (same family as the baseline's `crdt_test` flake at the exact base commit: `CrdtDatastoreTest.FinalHeadBroadcastFiltersUnseenAncestors`, run 44603374199, `crdt_datastore_test.cpp:783` waitForCondition timeout).
+
+**Facts that bound the triage (verified in the local repo this session):** `test/src/crdt/globaldb_erase_test.cpp` is byte-identical between `f29102810` and HEAD (NOT in the milestone's 22-file surface; `GlobalDBErasePrunedMeshTest.FreshNodeBootstrapsPrunedHistoryServedByFullNode` exists at `f29102810:globaldb_erase_test.cpp:1310`, and the `GetFailedRootRetryCountForTest` seam it asserts on pre-exists at `f29102810:crdt_datastore.hpp:430`) — so the D-11 proof loop runs the exact same test at the base commit. The milestone DID touch the production machinery the test exercises (`src/crdt/impl/crdt_datastore.cpp`, `src/crdt/impl/graphsync_dagsyncer.cpp`, `src/crdt/graphsync_dagsyncer.hpp`, `src/crdt/crdt_datastore.hpp`), which is exactly why the loop is required rather than a file-diff argument.
+
+### Lane: Linux aarch64, Release — SCOPED SUITES GREEN; 2 out-of-scope environmental failures
+
+```
+build (Linux, aarch64, Release, linux_arm, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T19:55:26Z 119/146 Test #102: graphsync_dagsyncer_test ........................   Passed   27.41 sec
+build (Linux, aarch64, Release, linux_arm, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T19:57:59Z 130/146 Test  #95: crdt_test .......................................   Passed   40.22 sec
+build (Linux, aarch64, Release, linux_arm, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T19:58:42Z 133/146 Test  #96: globaldb_integration_test .......................   Passed   95.39 sec
+build (Linux, aarch64, Release, linux_arm, ghcr.io/geniusventures/almalinux-8:latest)  UNKNOWN STEP  2026-12-15T20:10:32Z 99% tests passed, 2 tests failed out of 146
+    The following tests FAILED:
+    	105 - multi_account_test (Failed)
+    	114 - price_manager_test (Failed)
+```
+
+**Triage: scoped suites GREEN** — notably `globaldb_integration_test` Passed on the SAME runner (sg-arm-linux) in the Release config, 95.39 s. Out-of-scope failures: `multi_account_test` (TIMEOUT_MINT/TIMEOUT_TRANSFER multi-node wait family — wait sites 218/224/496 cited in the failure output) and `price_manager_test` (live CoinGecko tier-1 HTTP 403: `[warning][LocalPriceManager] tier 1 (CoinGecko) failed: price fetch blocked: HTTP 403`).
+
+---
+
+## The aarch64-Debug MNN/Vulkan exclusion banner — pre-existing baseline skip, NOT phase-added
+
+The banner appears ONLY as executed output on the aarch64 Debug lane (the other lanes show it only inside the workflow-script echo of the step):
+
+```
+build (Linux, aarch64, Debug, linux_arm, ...)  UNKNOWN STEP  Skipping Vulkan-exposed cases on aarch64 Debug (see comment)
+```
+
+This is the workflow's pre-existing exclusion set (d11-baseline.md §2, quoted verbatim from `cmake.yml`/`build-release-tags.yml` — identical blocks; both predate this phase): `CTEST_EXCLUDE_REGEX="processing_datatypes_test|processing_conformance_cancellation_test|processing_conformance_hashing_test|processing_conformance_migration_test|processing_conformance_regression_test|processing_conformance_security_test"` + `GTEST_FILTER_VALUE="*-AccountManagement.SetPayoutAddress:ProcessingNodesTest.PostProcessing:ProcessingNodesModuleTest.SinglePostProcessing"`, applied only when `matrix.abi == aarch64 && matrix.build-type == Debug` (the MNN `VulkanInstance` ctor assert on the ARM runner's EL8 lavapipe ICD; Debug-only because `NDEBUG` compiles it out). **Cited as documented baseline skip; the scoped suites (crdt/graphsync/globaldb) are NOT excluded on any lane.** This phase's commits added nothing to it (the phase's SuperGenius commits are the 02-01/02-02 test-source commits and the 02-03 carry/workflow-plumbing commits; none touch test-lane configuration — see sc1-verdict.md's zero-added-skips statement).
+
+## Environmental-family signatures (the out-of-scope Linux failures, cited for the triage)
+
+| Family | Signature (verbatim) | Lanes this run | Baseline citation |
+|---|---|---|---|
+| dbus secret service | `Failed to execute program org.freedesktop.secrets: Operation not permitted` | x64 Debug, x64 Release (secure_storage_test) | d11-baseline.md §1 corroboration; sc4-build-legs-verdict.md (both 02-03 runs + run 45504484532 precedent) |
+| multi-node P2P wait | `assertWaitForCondition` timeouts on `GeniusNode TIMEOUT_TRANSFER`/`TIMEOUT_MINT` (wait sites 218/224/496) | x64 Debug (multi_account_test), aarch64 Release (multi_account_test) | same |
+| live CoinGecko tier-1 | `tier 1 (CoinGecko) failed: price fetch blocked: HTTP 403` | x64 Release + aarch64 Release (price_manager_test) | same |
+| scoped multi-node wait | the aarch64-Debug globaldb failure above (25 000 ms waits) | aarch64 Debug only | the baseline's own scoped-suite flake: `CrdtDatastoreTest.FinalHeadBroadcastFiltersUnseenAncestors` at the exact base commit `f29102810` (run 44603374199) — same waitForCondition-timeout family |
+
+## First-pass triage summary
+
+| Lane | ctest summary | Scoped suites | Out-of-scope failures | Classification |
+|---|---|---|---|---|
+| Windows + Release | 100% passed, 0/146 | all 3 Passed | none (release-step 403 only) | **GREEN** |
+| Windows + Debug | (RUN_TESTS gate: no tests) | — | — | build-only; never cited (Pitfall 5) |
+| OSX Debug | 100% passed, /148 | all 3 Passed | none (release-step 403 only) | **GREEN** |
+| OSX Release | 100% passed, /148 | all 3 Passed | none (release-step 403 only) | **GREEN** |
+| Linux x86_64 Debug | 99%, 2/146 | all 3 Passed | secure_storage (dbus), multi_account (multi-node wait) | **GREEN scoped; env-familied elsewhere** |
+| Linux x86_64 Release | 99%, 2/146 | all 3 Passed | secure_storage (dbus), price_manager (CoinGecko 403) | **GREEN scoped; env-familied elsewhere** |
+| Linux aarch64 Debug | 99%, 1/140 | graphsync+crdt Passed; **globaldb_integration_test Failed** (`GlobalDBErasePrunedMeshTest.FreshNodeBootstrapsPrunedHistoryServedByFullNode`) | none | **needs Task 3 triage** (D-11 proof loop) |
+| Linux aarch64 Release | 99%, 2/146 | all 3 Passed | multi_account (multi-node wait), price_manager (CoinGecko 403) | **GREEN scoped; env-familied elsewhere** |
+
+**Routing to Task 3:** the aarch64-Debug `globaldb_integration_test` failure is the only scoped-suite failure on any lane → first the local reproduction attempt (D-14: a Windows-Debug-reproducible failure is milestone-caused), then the `f29102810` identical-failure proof loop (Q7/Pattern 2) for the lane-conditional case.
