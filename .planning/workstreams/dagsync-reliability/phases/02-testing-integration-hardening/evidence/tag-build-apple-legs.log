@@ -1,0 +1,135 @@
+﻿# SC#4 tag-build Apple-leg evidence log - plan 02-03 (D-12/D-13)
+# Workflow: SuperGenius Tag Build (build-release-tags.yml), workflow_dispatch, thirdparty_tag=test_coldstorage, zkllvm_tag=develop, run_tests=true
+# Two runs captured: run 1 (49490546405, hosted - the availability-probe-blind fallback) and run 2 (49629884517, self-hosted fleet - the pinned post-fix dispatch)
+# The moltenvk-carry validation target: every Apple leg configure->build->link->install green in BOTH runs; OSX additionally executes the full ctest suite
+# Trim policy: see the TRIM NOTE at the end of this file
+#
+================ RUN 2: 49629884517 (self-hosted fleet; dispatched from dev_prioriteroute @ 60a2cc16e; checkout tag test_prioriteroute) ================
+URL: https://github.com/GeniusVentures/SuperGenius/actions/runs/49629884517
+--- build (OSX, Release) [job 152847880883, runner gv-OSX-Large-2] ---
+build (OSX, Release)	Set up job	2026-12-15T19:39:45.2245650Z Runner name: 'gv-OSX-Large-2'
+build (OSX, Release)	Checkout SuperGenius repository	2026-12-15T19:39:56.1481440Z HEAD is now at 60a2cc1 ci(tag-build): pin runner resolution and fallbacks to self-hosted labels
+build (OSX, Release)	Configure CMake for Mac	2026-12-15T19:40:34.2674250Z -- Found Vulkan: /Users/gnus-cicd/actions-runner/_work/SuperGenius/SuperGenius/thirdparty/build/OSX/Release/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (OSX, Release)	Run tests	2026-12-15T19:56:36.6165810Z 104/148 Test #104: graphsync_dagsyncer_test .............................   Passed   28.86 sec
+build (OSX, Release)	Run tests	2026-12-15T19:56:43.9973840Z 109/148 Test  #97: crdt_test ............................................   Passed   46.64 sec
+build (OSX, Release)	Run tests	2026-12-15T19:58:23.0102550Z 134/148 Test  #98: globaldb_integration_test ............................   Passed  139.45 sec
+build (OSX, Release)	Run tests	2026-12-15T20:14:55.2532240Z 100% tests passed out of 148
+build (OSX, Release)	Run tests	2026-12-15T20:14:55.2532910Z Total Test time (real) = 1196.07 sec
+build (OSX, Release)	Create or check release	2026-12-15T20:14:56.3632730Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+checkout ref: test_prioriteroute (actions/checkout 'with:' block - 'ref: test_prioriteroute'; resolved HEAD 60a2cc1 above)
+--- build (OSX, Debug) [job 152847880902, runner gv-OSX-Large-3] ---
+build (OSX, Debug)	Set up job	2026-12-15T19:43:38.6454910Z Runner name: 'gv-OSX-Large-3'
+build (OSX, Debug)	Checkout SuperGenius repository	2026-12-15T19:43:47.4121950Z HEAD is now at 60a2cc1 ci(tag-build): pin runner resolution and fallbacks to self-hosted labels
+build (OSX, Debug)	Configure CMake for Mac	2026-12-15T19:45:13.2252950Z -- Found Vulkan: /Users/gnus-cicd/actions-runner/_work/SuperGenius/SuperGenius/thirdparty/build/OSX/Debug/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (OSX, Debug)	Run tests	2026-12-15T19:48:42.1060650Z 119/148 Test #104: graphsync_dagsyncer_test .............................   Passed   28.42 sec
+build (OSX, Debug)	Run tests	2026-12-15T19:49:14.7900570Z 128/148 Test  #97: crdt_test ............................................   Passed   65.16 sec
+build (OSX, Debug)	Run tests	2026-12-15T19:50:45.1484770Z 134/148 Test  #98: globaldb_integration_test ............................   Passed  154.84 sec
+build (OSX, Debug)	Run tests	2026-12-15T20:08:24.1064440Z 100% tests passed out of 148
+build (OSX, Debug)	Run tests	2026-12-15T20:08:24.1066070Z Total Test time (real) = 1231.62 sec
+build (OSX, Debug)	Create or check release	2026-12-15T20:08:25.2687830Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+--- build (iOS, Release) [job 152847880857] ---
+build (iOS, Release)	UNKNOWN STEP	2026-12-15T19:41:48.7256400Z Runner name: 'gv-OSX-Large-3'
+build (iOS, Release)	UNKNOWN STEP	2026-12-15T19:41:55.6982490Z HEAD is now at 60a2cc1 ci(tag-build): pin runner resolution and fallbacks to self-hosted labels
+build (iOS, Release)	UNKNOWN STEP	2026-12-15T19:42:18.2891590Z -- Found Vulkan: /Users/gnus-cicd/actions-runner/_work/SuperGenius/SuperGenius/thirdparty/build/iOS/Release/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (iOS, Release)	UNKNOWN STEP	2026-12-15T19:43:31.1851570Z -- Installing: /Users/gnus-cicd/actions-runner/_work/SuperGenius/SuperGenius/SuperGenius/build/iOS/Release/SuperGenius/lib/cmake/SuperGenius/SuperGeniusConfig.cmake
+build (iOS, Release)	UNKNOWN STEP	2026-12-15T19:43:32.2654220Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+--- build (iOS, Debug) [job 152847880964] ---
+build (iOS, Debug)	UNKNOWN STEP	2026-12-15T19:40:02.4141440Z Runner name: 'gv-OSX-Large'
+build (iOS, Debug)	UNKNOWN STEP	2026-12-15T19:40:13.4198410Z HEAD is now at 60a2cc1 ci(tag-build): pin runner resolution and fallbacks to self-hosted labels
+build (iOS, Debug)	UNKNOWN STEP	2026-12-15T19:41:43.3241460Z -- Found Vulkan: /Users/gnus-cicd/actions-runner/_work/SuperGenius/SuperGenius/thirdparty/build/iOS/Debug/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (iOS, Debug)	UNKNOWN STEP	2026-12-15T19:44:02.9931560Z -- Installing: /Users/gnus-cicd/actions-runner/_work/SuperGenius/SuperGenius/SuperGenius/build/iOS/Debug/SuperGenius/lib/cmake/SuperGenius/SuperGeniusConfig.cmake
+build (iOS, Debug)	UNKNOWN STEP	2026-12-15T19:44:04.1111890Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+--- build (iOS, arm64-simulator, Release, mac) [job 152847880988] ---
+build (iOS, arm64-simulator, Release, mac)	UNKNOWN STEP	2026-12-15T19:39:45.2265610Z Runner name: 'gv-OSX-Large-3'
+build (iOS, arm64-simulator, Release, mac)	UNKNOWN STEP	2026-12-15T19:39:56.0400250Z HEAD is now at 60a2cc1 ci(tag-build): pin runner resolution and fallbacks to self-hosted labels
+build (iOS, arm64-simulator, Release, mac)	UNKNOWN STEP	2026-12-15T19:40:28.4115050Z -- Found Vulkan: /Users/gnus-cicd/actions-runner/_work/SuperGenius/SuperGenius/thirdparty/build/iOS/Release/arm64-simulator/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (iOS, arm64-simulator, Release, mac)	UNKNOWN STEP	2026-12-15T19:41:42.1099330Z -- Installing: /Users/gnus-cicd/actions-runner/_work/SuperGenius/SuperGenius/SuperGenius/build/iOS/Release/arm64-simulator/SuperGenius/lib/cmake/SuperGenius/SuperGeniusConfig.cmake
+build (iOS, arm64-simulator, Release, mac)	UNKNOWN STEP	2026-12-15T19:41:43.3474480Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+--- build (iOS, arm64-simulator, Debug, mac) [job 152847881031] ---
+build (iOS, arm64-simulator, Debug, mac)	UNKNOWN STEP	2026-12-15T19:44:10.7774490Z Runner name: 'gv-OSX-Large'
+build (iOS, arm64-simulator, Debug, mac)	UNKNOWN STEP	2026-12-15T19:44:25.1457810Z HEAD is now at 60a2cc1 ci(tag-build): pin runner resolution and fallbacks to self-hosted labels
+build (iOS, arm64-simulator, Debug, mac)	UNKNOWN STEP	2026-12-15T19:45:22.4772530Z -- Found Vulkan: /Users/gnus-cicd/actions-runner/_work/SuperGenius/SuperGenius/thirdparty/build/iOS/Debug/arm64-simulator/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (iOS, arm64-simulator, Debug, mac)	UNKNOWN STEP	2026-12-15T19:47:41.7895610Z -- Installing: /Users/gnus-cicd/actions-runner/_work/SuperGenius/SuperGenius/SuperGenius/build/iOS/Debug/arm64-simulator/SuperGenius/lib/cmake/SuperGenius/SuperGeniusConfig.cmake
+build (iOS, arm64-simulator, Debug, mac)	UNKNOWN STEP	2026-12-15T19:47:42.8382900Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+--- build (Windows, Release) [run 2 self-hosted; non-Apple non-regression witness] ---
+build (Windows, Release)	Set up job	2026-12-15T19:39:45.4322532Z Runner name: 'SG-I9-WIN11'
+build (Windows, Release)	Create or check release	2026-12-15T20:23:53.7572661Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+scoped suites (Windows Release, run 2):
+build (Windows, Release)	Run tests	2026-12-15T20:00:51.9623897Z 124/146 Test  #95: crdt_test .......................................   Passed   52.98 sec
+build (Windows, Release)	Run tests	2026-12-15T20:01:57.2895875Z 132/146 Test  #96: globaldb_integration_test .......................   Passed  117.85 sec
+build (Windows, Release)	Run tests	2026-12-15T20:00:38.7650857Z 122/146 Test #102: graphsync_dagsyncer_test ........................   Passed   36.91 sec
+build (Windows, Release)        Run tests       2026-12-15T20:23:51.5318607Z 100% tests passed, 0 tests failed out of 146
+
+--- run 2 non-Apple tail notes (from evidence/tag-build-run-jobs.json + spot-verified log lines) ---
+Windows Debug (SG-I9-WIN11 class, 21m23s): build+install green (RUN_TESTS gate excludes Windows Debug); only failed step = Create or check release (403)
+Android all 4 legs: Configure Linux host + build + install green on self-hosted (run 1's hosted apt-404 class is GONE); only failed step = Create or check release (403)
+Linux x64 Debug (sg-ubuntu-linux3): 82/146 secure_storage_test ***Failed 0.05 sec; 137/146 multi_account_test ***Failed 501.17 sec
+Linux x64 Release: 90/146 secure_storage_test ***Failed 0.10 sec; 99/146 price_manager_test ***Failed 4.04 sec
+Linux aarch64 Debug: 129/140 globaldb_integration_test ***Failed 148.24 sec
+Linux aarch64 Release: 95/146 price_manager_test ***Failed 4.02 sec; 137/146 multi_account_test ***Failed 351.95 sec
+secure_storage signature: dbus-daemon[4064]: [session uid=0 pid=4064] Activated service 'org.freedesktop.secrets' failed: Failed to execute program org.freedesktop.secrets: Operation not permitted (comm label 'docker-default (enforce)' - no dbus secret service in the AlmaLinux container)
+price_manager signature: [warning][LocalPriceManager] tier 1 (CoinGecko) failed: price fetch blocked: HTTP 403 (live CoinGecko tier-1 fetch blocked from CI egress)
+multi_account/globaldb class: assertWaitForCondition timeouts on GeniusNode TIMEOUT_TRANSFER/TIMEOUT_MINT multi-node P2P waits
+
+================ RUN 1: 49490546405 (GitHub-hosted runners; dispatched from the tag test_prioriteroute when it pointed at 850e5a14c - pre-runner-pinning workflow) ================
+URL: https://github.com/GeniusVentures/SuperGenius/actions/runs/49490546405
+--- build (OSX, Release) [job 152824455925, GitHub-hosted macOS runner] ---
+build (OSX, Release)	UNKNOWN STEP	2026-12-15T07:43:43.3728680Z ##[group]Runner Image Provisioner
+build (OSX, Release)	UNKNOWN STEP	2026-12-15T07:43:53.7913970Z HEAD is now at 850e5a1 build(cmake): link -ObjC on Apple so MoltenVK ObjC categories load from static archive
+build (OSX, Release)	UNKNOWN STEP	2026-12-15T07:46:26.2358650Z -- Found Vulkan: /Users/runner/work/SuperGenius/SuperGenius/thirdparty/build/OSX/Release/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (OSX, Release)	UNKNOWN STEP	2026-12-15T08:49:02.0008200Z 136/148 Test #107: multi_account_test ...................................***Failed  508.97 sec
+build (OSX, Release)	UNKNOWN STEP	2026-12-15T08:59:50.7670020Z 99% tests passed, 1 tests failed out of 148
+build (OSX, Release)	UNKNOWN STEP	2026-12-15T08:59:50.7672330Z Total Test time (real) = 1291.82 sec
+only failed step = Run tests (the release step was skipped after the test failure - see tag-build-run-jobs.json)
+--- build (OSX, Debug) [job 152824375894, GitHub-hosted macOS runner] ---
+build (OSX, Debug)	UNKNOWN STEP	2026-12-15T07:43:43.3381720Z ##[group]Runner Image Provisioner
+build (OSX, Debug)	UNKNOWN STEP	2026-12-15T07:43:51.8388340Z HEAD is now at 850e5a1 build(cmake): link -ObjC on Apple so MoltenVK ObjC categories load from static archive
+build (OSX, Debug)	UNKNOWN STEP	2026-12-15T07:47:13.6022510Z -- Found Vulkan: /Users/runner/work/SuperGenius/SuperGenius/thirdparty/build/OSX/Debug/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (OSX, Debug)	UNKNOWN STEP	2026-12-15T08:54:00.6145440Z 132/148 Test  #98: globaldb_integration_test ............................***Failed  144.31 sec
+build (OSX, Debug)	UNKNOWN STEP	2026-12-15T09:12:43.2895480Z 99% tests passed, 1 tests failed out of 148
+build (OSX, Debug)	UNKNOWN STEP	2026-12-15T09:12:43.2935760Z Total Test time (real) = 1334.79 sec
+only failed step = Run tests (release step skipped)
+--- build (iOS, Debug) [job 152824374682, GitHub-hosted macOS runner] ---
+build (iOS, Debug)	UNKNOWN STEP	2026-12-15T07:43:54.0282450Z HEAD is now at 850e5a1 build(cmake): link -ObjC on Apple so MoltenVK ObjC categories load from static archive
+build (iOS, Debug)	UNKNOWN STEP	2026-12-15T07:46:38.5636570Z -- Found Vulkan: /Users/runner/work/SuperGenius/SuperGenius/thirdparty/build/iOS/Debug/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (iOS, Debug)	UNKNOWN STEP	2026-12-15T08:15:38.0038210Z -- Installing: /Users/runner/work/SuperGenius/SuperGenius/SuperGenius/build/iOS/Debug/SuperGenius/lib/cmake/SuperGenius/SuperGeniusConfig.cmake
+build (iOS, Debug)	UNKNOWN STEP	2026-12-15T08:15:39.6279710Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+--- build (iOS, Release) [job 152824375290, GitHub-hosted macOS runner] ---
+build (iOS, Release)	UNKNOWN STEP	2026-12-15T08:13:31.2896340Z HEAD is now at 850e5a1 build(cmake): link -ObjC on Apple so MoltenVK ObjC categories load from static archive
+build (iOS, Release)	UNKNOWN STEP	2026-12-15T08:15:57.1616610Z -- Found Vulkan: /Users/runner/work/SuperGenius/SuperGenius/thirdparty/build/iOS/Release/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (iOS, Release)	UNKNOWN STEP	2026-12-15T08:38:15.1297140Z -- Installing: /Users/runner/work/SuperGenius/SuperGenius/SuperGenius/build/iOS/Release/SuperGenius/lib/cmake/SuperGenius/SuperGeniusConfig.cmake
+build (iOS, Release)	UNKNOWN STEP	2026-12-15T08:38:17.2521540Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+--- build (iOS, arm64-simulator, Release, mac) [job 152824377478, GitHub-hosted macOS runner] ---
+build (iOS, arm64-simulator, Release, mac)	UNKNOWN STEP	2026-12-15T07:43:52.5261810Z HEAD is now at 850e5a1 build(cmake): link -ObjC on Apple so MoltenVK ObjC categories load from static archive
+build (iOS, arm64-simulator, Release, mac)	UNKNOWN STEP	2026-12-15T07:46:07.1713840Z -- Found Vulkan: /Users/runner/work/SuperGenius/SuperGenius/thirdparty/build/iOS/Release/arm64-simulator/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (iOS, arm64-simulator, Release, mac)	UNKNOWN STEP	2026-12-15T08:13:02.2647120Z -- Installing: /Users/runner/work/SuperGenius/SuperGenius/SuperGenius/build/iOS/Release/arm64-simulator/SuperGenius/lib/cmake/SuperGenius/SuperGeniusConfig.cmake
+build (iOS, arm64-simulator, Release, mac)	UNKNOWN STEP	2026-12-15T08:13:04.1520270Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+--- build (iOS, arm64-simulator, Debug, mac) [job 152824377803, GitHub-hosted macOS runner] ---
+build (iOS, arm64-simulator, Debug, mac)	UNKNOWN STEP	2026-12-15T07:43:52.7749120Z HEAD is now at 850e5a1 build(cmake): link -ObjC on Apple so MoltenVK ObjC categories load from static archive
+build (iOS, arm64-simulator, Debug, mac)	UNKNOWN STEP	2026-12-15T07:46:51.2474500Z -- Found Vulkan: /Users/runner/work/SuperGenius/SuperGenius/thirdparty/build/iOS/Debug/arm64-simulator/moltenvk/lib/libMoltenVK.a (found version "1.4.357")  missing components: glslc glslangValidator
+build (iOS, arm64-simulator, Debug, mac)	UNKNOWN STEP	2026-12-15T08:26:20.4869150Z -- Installing: /Users/runner/work/SuperGenius/SuperGenius/SuperGenius/build/iOS/Debug/arm64-simulator/SuperGenius/lib/cmake/SuperGenius/SuperGeniusConfig.cmake
+build (iOS, arm64-simulator, Debug, mac)	UNKNOWN STEP	2026-12-15T08:26:22.4691370Z HTTP 403: Resource not accessible by personal access token (https://api.github.com/repos/GeniusVentures/SuperGenius/releases)
+--- build (Android, arm64-v8a, Debug, linux_x64) [job 152824376778, GitHub-hosted ubuntu runner - the hosted-failure class] ---
+failed at 'Configure Linux host' in ~30-90s; signature (stale apt index vs live pool on fresh hosted ubuntu-26.04 images, no apt-get update in the step):
+build (Android, arm64-v8a, Debug, linux_x64)	UNKNOWN STEP	2026-12-15T07:45:13.0699346Z   404  Not Found [IP: 100.48.216.11 80]
+build (Android, arm64-v8a, Debug, linux_x64)	UNKNOWN STEP	2026-12-15T07:45:13.0699612Z   404  Not Found [IP: 185.125.190.82 443]
+build (Android, arm64-v8a, Debug, linux_x64)	UNKNOWN STEP	2026-12-15T07:45:13.0699929Z   404  Not Found [IP: 185.125.190.81 443]
+build (Android, arm64-v8a, Debug, linux_x64)	UNKNOWN STEP	2026-12-15T07:45:12.1596753Z   libgcrypt20-dev      libmount-dev        uuid-dev
+build (Android, arm64-v8a, Debug, linux_x64)	UNKNOWN STEP	2026-12-15T07:45:12.3257048Z Ign:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 uuid-dev amd64 2.41.3-3ubuntu2.2
+build (Android, arm64-v8a, Debug, linux_x64)	UNKNOWN STEP	2026-12-15T07:45:12.7018935Z Ign:13 https://archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 uuid-dev amd64 2.41.3-3ubuntu2.2
+(all 4 Android legs failed identically in run 1 on hosted; the same legs are green on the self-hosted fleet in run 2 - environmental, hosted-image-only)
+
+--- run 1 Linux failures (GitHub-hosted, same environmental families as run 2) ---
+Linux x64 Debug: secure_storage_test ***Failed 0.04 sec
+Linux x64 Release: secure_storage_test ***Failed 0.04 sec; multi_account_test ***Failed 489.39 sec
+Linux aarch64 Debug: secure_storage_test ***Failed 0.05 sec (91/140)
+Linux aarch64 Release: secure_storage_test ***Failed 0.03 sec (90/146)
+secure_storage signature (run 1, identical class): Failed to execute program org.freedesktop.secrets: Operation not permitted (docker-default enforce)
+
+--- run 1 Windows legs ---
+Windows Release: build+install+RUN_TESTS green; only failed step = Create or check release (403). Windows Debug: build+install green (no tests lane); only failed step = Create or check release (403)
+
+================ TRIM NOTE (D-13) ================
+Trimmed per the D-13 discretion: per Apple leg - checkout-resolution line, runner identity, the CMake 'Found Vulkan' moltenvk-static line, the OSX scoped-suite ctest lines + pass summary, the iOS install-tree line, and the terminal release-step line. Non-Apple legs summarized as notes with their failure signatures (the D-11 baseline families). Step-env dumps NOT captured (T-02-08).
+Canonical full logs: run 1 https://github.com/GeniusVentures/SuperGenius/actions/runs/49490546405 ; run 2 https://github.com/GeniusVentures/SuperGenius/actions/runs/49629884517
+Captured 2026-12-15 via read-only gh CLI (D-12). No dispatch, no push, no release creation by the agent.
