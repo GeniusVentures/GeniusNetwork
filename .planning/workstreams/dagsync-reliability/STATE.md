@@ -4,40 +4,40 @@ milestone: v2.4
 milestone_name: DAG Sync Reliability with Undialable Peers
 current_phase: 2
 current_phase_name: Testing & Integration Hardening
-current_plan: 4
+current_plan: 2
 status: executing
-stopped_at: Phase 2 context gathered
-last_updated: "2026-12-15T02:43:02.650Z"
+stopped_at: "Wave 1: 02-01 complete, dispatching 02-03"
+last_updated: "2026-12-15T03:39:54.087Z"
 last_activity: 2026-12-14
-last_activity_desc: Phase 1 complete, transitioned to Phase 2
-state_head: 4966eb05c258f3ece06d62d21bfd5888c357b6c7
+last_activity_desc: Phase 2 execution started
+state_head: 11e911a8d89265044767eda766e5b6f1e228b8c2
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 10
-  completed_plans: 6
+  completed_plans: 7
 ---
 
 # Project State
 
 ## Current Position
 
-Phase: 2 (Testing & Integration Hardening) — READY TO EXECUTE
-Plan: Not started
+Phase: 2 (Testing & Integration Hardening) — EXECUTING
+Plan: 2 of 4
 Status: Ready to execute
-Last activity: 2026-12-14 — Phase 1 complete, transitioned to Phase 2
+Last activity: 2026-12-14 — Phase 2 execution started
 
 ## Progress
 
 **Phases Complete:** 0 / 3
-**Current Plan:** 4
+**Current Plan:** 2
 
 ## Session Continuity
 
-**Last session:** 2026-12-15T01:11:52.540Z
+**Last session:** 2026-12-15T03:39:44.963Z
 
-**Stopped At:** Phase 2 context gathered
-**Resume File:** .planning/workstreams/dagsync-reliability/phases/02-testing-integration-hardening/02-CONTEXT.md
+**Stopped At:** Wave 1: 02-01 complete, dispatching 02-03
+**Resume File:** .planning/workstreams/dagsync-reliability/phases/02-testing-integration-hardening/02-03-PLAN.md
 
 ## Performance Metrics
 
@@ -49,6 +49,7 @@ Last activity: 2026-12-14 — Phase 1 complete, transitioned to Phase 2
 | Phase 1 P01-04 | 50min | - tasks | - files |
 | Phase 1 P01-05 | 24min | - tasks | - files |
 | Phase 1 P01-06 | 23min | - tasks | - files |
+| Phase 2 P01 | 30min | - tasks | - files |
 
 ## Decisions
 
@@ -70,3 +71,6 @@ Last activity: 2026-12-14 — Phase 1 complete, transitioned to Phase 2
 - [Phase 1]: CR-04 fix: getNode sorts over ONE GetPeerStatsSnapshot copy with ONE steady_now read - capture-less value comparator restores strict weak ordering by construction
 - [Phase 1]: CR-03 fix: the give-up transition owns its own cv notify (inside ScheduleFailedRootRetryLocked, after the counter bump) - every path to GIVEN_UP wakes its waiters; the notify line is the only change in that function
 - [Phase 1]: CR-02 fix: one condition widened (FAILED || GIVEN_UP) in the restart branch - given-up roots re-run the exact FAILED recovery sequence; given_up_total is cumulative and never resets
+- [Phase 2]: 02-01: The 4-site steady-clock migration landed as ONE atomic commit with the complete test-side conversion sweep (Pitfall 6 ordering honored); static system-clock helpers retired after a fresh grep confirmed zero remaining callers
+- [Phase 2]: 02-01: OrderingSortConsumesSingleSnapshot counting assertion 1 -> 7 - CR-04 single-sort-read invariant preserved with every post-migration injected-clock read accounted (1 sort snapshot + 5 RecordCIDFailure epoch reads + 1 admission check)
+- [Phase 2]: 02-01: SoleRoute flat-backoff release and 4s CID-suppression elapse both clock-advanced (test now 359 ms); ZombieLateDeliveryCreditsArmingPeer keeps its real ~20 s budget expiry - budget time source deliberately untouched

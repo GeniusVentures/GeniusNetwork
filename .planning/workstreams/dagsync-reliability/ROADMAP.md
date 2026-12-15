@@ -83,10 +83,10 @@ Plans:
   3. The counters are verified to measure what they claim: a controlled scenario with known ground truth (a known number of dials to the dead peer, blocks served by the live peer, no-route failures) produces exactly those numbers on the per-peer counters and the sync-health surface — the measurement itself is validated, not merely present
   4. The build legs the team actually uses plus the legs CI/production use compile and link cleanly against the current thirdparty build — where a moltenvk-linking leg needs the coldstorage adjustment, the adjustment is carried and captured in a build log (proving the develop-side code links against the coldstorage-built statics without regression)
 
-**Plans**: 4 plans
+**Plans**: 1/4 plans executed
 
 Plans:
-- [ ] 02-01-PLAN.md
+- [x] 02-01-PLAN.md
 - [ ] 02-02-PLAN.md
 - [ ] 02-03-PLAN.md
 - [ ] 02-04-PLAN.md
@@ -124,5 +124,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Implementation | 6/6 | Complete    | 2026-12-14 |
-| 2. Testing & Integration Hardening | 0/4 | Not started | - |
+| 2. Testing & Integration Hardening | 1/4 | In Progress|  |
 | 3. Live Validation | 0/TBD | Not started | - |
