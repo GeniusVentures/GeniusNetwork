@@ -1,17 +1,22 @@
-﻿D-19 port-context gate over SuperGenius/test/src
+﻿D-19 port-context gate over SuperGenius/test/src (re-run after 02-02's fabricated addresses)
 files scanned: 193
 matches: 0
 
 sweep command (run from SuperGenius/test/src):
-Select-String -Path (Get-ChildItem -Recurse -Include *.cpp,*.hpp -File).FullName -Pattern '(/ip4/[^"']*/tcp/40[0-9]{3})|(Start\(\s*40[0-9]{3})|(makeAddresses\(\s*40[0-9]{3})|(\bport\b[^;]{0,40}=\s*40[0-9]{3})'
+Select-String -Path (Get-ChildItem -Recurse -Include *.cpp,*.hpp -File).FullName -Pattern '(/ip4/[^"'']*/tcp/40[0-9]{3})|(Start\(\s*40[0-9]{3})|(makeAddresses\(\s*40[0-9]{3})|(\bport\b[^;]{0,40}=\s*40[0-9]{3})'
 
 production band reference: GeniusNode.cpp:375 InitNetwork(40001) expands to [40001, 40301] (GenerateRandomPort base+300;
 documented at network_config_precedence_test.cpp:84 and bridge_race_fixture.hpp:334-336)
 
 provenance: the 193-file enumeration is the COMPLETE tracked test tree - cross-checked against
 'git ls-files 'test/src/*.cpp' 'test/src/*.hpp'' which also returns 193 files across 52 subdirectories.
-The plan's fails_when cited ">300 files" as a planning-time tree-size estimate; the actual tracked
-tree is 193 files. The gate's substantive condition (whole-tree scan, not an empty or partial set,
-zero matches) holds: 193/193 tracked files scanned, 0 matches.
+The plan's fails_when cited '>300 files' as a planning-time tree-size estimate; the actual tracked
+tree is 193 files (02-01 deviation 2, carried forward). The gate's substantive condition (whole-tree
+scan, not an empty or partial set, zero matches) holds: 193/193 tracked files scanned, 0 matches.
 
-run: 2026-12-15 (02-01 Task 2, D-19)
+this re-run gates the post-02-02 tree: 02-02's Tasks 1-2 added fabricated peer addresses
+(graphsync 4481-4483, sync-health 4621-4623 - the existing 440x/460x families, outside the
+production band) and Task 3 tightened fleet assertions without adding addresses; the sweep
+stays zero-match. 02-01's sweep evidence for the same tree is superseded by this file.
+
+run: 2026-12-15 (02-02 Task 3, D-19)
