@@ -20,7 +20,7 @@ The milestone is three phases - implementation, testing & hardening, live valida
 - Integer phases (1–3): Planned milestone work, numbered independently of every other workstream
 - This is the first milestone for the dagsync-reliability workstream — numbering starts at Phase 1
 
-- [ ] **Phase 1: Implementation** - attribution-carry map (SuperGenius-only, on `dev_prioritizeroute`) with per-peer verification counters, reliability stats, advisory-only route ordering, job-level no-route observability — plus the automated tests proving all of it
+- [x] **Phase 1: Implementation** - attribution-carry map (SuperGenius-only, on `dev_prioritizeroute`) with per-peer verification counters, reliability stats, advisory-only route ordering, job-level no-route observability — plus the automated tests proving all of it (completed 2026-12-14)
 - [ ] **Phase 2: Testing & Integration Hardening** - full suites run and repaired, flaky-class pitfalls engineered out (timing-dependent blacklist assertions, port collisions), counters verified to measure what they claim, moltenvk-sensitive build legs validated
 - [ ] **Phase 3: Live Validation** - the real GeniusFunding app against the staging fleet: correct attribution credit, ladder-shaped dead-peer dial cadence, observable sync-health improvement (genesis bootstrap and the request lane out of scope)
 
@@ -38,7 +38,7 @@ The milestone is three phases - implementation, testing & hardening, live valida
   4. Route candidates are ordered by demonstrated reliability before the failover loop — in a route list ordered [dead, alive], the live peer is tried before any dial to the dead peer — while ordering stays advisory-only: the sole-route regression test passes with ordering, connection-blacklisting, and CID-suppression all active (a CID whose sole route is a blacklisted/suppressed peer is still fetched once backoff releases); the existing three-tier blame taxonomy is intact and the cross-layer timing invariants hold under the ordered loop (4s CID-suppression < 5s root-retry base; 20s budget < 120s graphsync sweep; RS_TIMEOUT never connection-blacklists) — pinned by regression tests
   5. Per-peer dial attempts/failures, blocks-served, and no-route resets are visible in a sync session's logs, so attribution correctness is measurable without manual log forensics; and a root nobody advertised fails at job level with a reason distinct from a root whose providers all proved dead — the failure reason is retained in job accounting and queryable, a root given up after max retries lands in an explicit terminal state distinguishable from still-retrying with a monotonic counter and an aggregate sync-health surface, and health reads are pure snapshot reads (polling the health surface never mutates blacklist/backoff state)
 
-**Plans**: 6/6 plans executed total — 4 executed, 2 gap-closure pending (CR-01..CR-04)
+**Plans**: 6/6 plans complete total — 4 executed, 2 gap-closure pending (CR-01..CR-04)
 
 Plans:
 - [x] 01-01-PLAN.md
@@ -62,7 +62,7 @@ Plans:
 
 **Wave 5** *(gap closure — CR-01..CR-04 from 01-VERIFICATION.md; disjoint files, serialized dispatch)*
 - [x] 01-05-PLAN (gap closure) — CR-01 single blacklist admission gate with full recovery-path credit/child-route teardown + CR-04 snapshot-then-sort ordering restoring stable_sort's strict-weak-ordering precondition, with the pre-delivery 150 ms work-around sleeps removed
-- [ ] 01-06-PLAN (gap closure) — CR-03 WaitForJob handles GIVEN_UP promptly (cv-notify on the give-up transition) + CR-02 given-up roots recover via rebroadcast
+- [x] 01-06-PLAN (gap closure) — CR-03 WaitForJob handles GIVEN_UP promptly (cv-notify on the give-up transition) + CR-02 given-up roots recover via rebroadcast
 
 **Task-ordering constraints** (preserved inside this phase as task ordering, not phases):
 - **Attribution carry first**: the per-CID serving-peer map and its safety rules (arm-on-success, unsolicited-store-without-credit, stale-entry teardown) land before any credit/route mutation reads from it
@@ -107,6 +107,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Implementation | 6/6 | In Progress|  |
+| 1. Implementation | 6/6 | Complete    | 2026-12-14 |
 | 2. Testing & Integration Hardening | 0/TBD | Not started | - |
 | 3. Live Validation | 0/TBD | Not started | - |

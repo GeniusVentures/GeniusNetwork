@@ -82,10 +82,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | OBS-01 | Phase 1 | Complete |
 | OBS-02 | Phase 1 | Complete |
 | VAL-01 | Phase 3 | Pending |
+| JOIN-01 | Future milestone | Deferred (v2) |
+| JOIN-02 | Future milestone | Deferred (v2) |
 
 **Coverage:**
 - v1 requirements: 10 total
 - Mapped to phases: 10
+- Deferred v2 requirements in table: 2 (JOIN-01, JOIN-02 — future milestone, tracked above)
 - Unmapped: 0 ✓ (roadmap revised 2026-12-11 — 3 phases, full coverage; Phase 2 is a verification/hardening phase carrying no new requirements — it exercises Phase 1's deliverables; VAL-01 is satisfied in Phase 3 by live validation: the real GeniusFunding app against the staging fleet replaces/augments the synthetic E2E fleet test)
 
 ---
