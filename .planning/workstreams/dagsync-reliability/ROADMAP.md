@@ -83,16 +83,16 @@ Plans:
   3. The counters are verified to measure what they claim: a controlled scenario with known ground truth (a known number of dials to the dead peer, blocks served by the live peer, no-route failures) produces exactly those numbers on the per-peer counters and the sync-health surface — the measurement itself is validated, not merely present
   4. The build legs the team actually uses plus the legs CI/production use compile and link cleanly against the current thirdparty build — where a moltenvk-linking leg needs the coldstorage adjustment, the adjustment is carried and captured in a build log (proving the develop-side code links against the coldstorage-built statics without regression)
 
-**Plans**: 1/4 plans executed
+**Plans**: 2/4 plans executed
 
 Plans:
 - [x] 02-01-PLAN.md
-- [ ] 02-02-PLAN.md
+- [x] 02-02-PLAN.md
 - [ ] 02-03-PLAN.md
 - [ ] 02-04-PLAN.md
 
 **Wave 1** *(disjoint files — dispatch serialized: both plans commit to the SuperGenius submodule branch)*
-- [ ] 02-01-PLAN — SC#2 flaky-class hardening (D-17/D-19): 4-site blacklist/CID-failure timestamp migration to the injected steady clock in its own commit with the complete fake-seam conversion sweep (the three 150 ms margin sleeps removed), the D-17 scoped-suite audit table, and the D-19 whole-tree port gate captured as evidence
+- [x] 02-01-PLAN — SC#2 flaky-class hardening (D-17/D-19): 4-site blacklist/CID-failure timestamp migration to the injected steady clock in its own commit with the complete fake-seam conversion sweep (the three 150 ms margin sleeps removed), the D-17 scoped-suite audit table, and the D-19 whole-tree port gate captured as evidence
 - [ ] 02-03-PLAN — D-15 moltenvk carry (cherry-pick 866cb1e1c → 7ac87cdad → 6888b9ca1 + SGProcessingManager pin dc8a994cb) + SC#4 validation via the operator-dispatched tag-build with thirdparty_tag=test_coldstorage (OSX link+run with ctest, iOS link+install with the documented TESTING OFF evidence ceiling)
 
 **Wave 2** *(depends on 02-01 — shared test files plus the deterministic expiry the ground-truth scenarios rely on)*
@@ -124,5 +124,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Implementation | 6/6 | Complete    | 2026-12-14 |
-| 2. Testing & Integration Hardening | 1/4 | In Progress|  |
+| 2. Testing & Integration Hardening | 2/4 | In Progress|  |
 | 3. Live Validation | 0/TBD | Not started | - |

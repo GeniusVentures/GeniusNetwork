@@ -4,18 +4,18 @@ milestone: v2.4
 milestone_name: DAG Sync Reliability with Undialable Peers
 current_phase: 2
 current_phase_name: Testing & Integration Hardening
-current_plan: 2
+current_plan: 3
 status: executing
-stopped_at: "Wave 1: 02-01 complete, dispatching 02-03"
-last_updated: "2026-12-15T03:39:54.087Z"
+stopped_at: "Wave 2: 02-02 complete; tag-build 49490546405 in flight, dispatching 02-03 continuation"
+last_updated: "2026-12-15T08:15:30.963Z"
 last_activity: 2026-12-14
 last_activity_desc: Phase 2 execution started
-state_head: 11e911a8d89265044767eda766e5b6f1e228b8c2
+state_head: da5ce43595faea2217b5fde9294e0482afa0983b
 progress:
   total_phases: 3
   completed_phases: 1
   total_plans: 10
-  completed_plans: 7
+  completed_plans: 8
 ---
 
 # Project State
@@ -23,20 +23,20 @@ progress:
 ## Current Position
 
 Phase: 2 (Testing & Integration Hardening) — EXECUTING
-Plan: 2 of 4
+Plan: 3 of 4
 Status: Ready to execute
 Last activity: 2026-12-14 — Phase 2 execution started
 
 ## Progress
 
 **Phases Complete:** 0 / 3
-**Current Plan:** 2
+**Current Plan:** 3
 
 ## Session Continuity
 
-**Last session:** 2026-12-15T03:39:44.963Z
+**Last session:** 2026-12-15T08:15:19.853Z
 
-**Stopped At:** Wave 1: 02-01 complete, dispatching 02-03
+**Stopped At:** Wave 2: 02-02 complete; tag-build 49490546405 in flight, dispatching 02-03 continuation
 **Resume File:** .planning/workstreams/dagsync-reliability/phases/02-testing-integration-hardening/02-03-PLAN.md
 
 ## Performance Metrics
@@ -50,6 +50,7 @@ Last activity: 2026-12-14 — Phase 2 execution started
 | Phase 1 P01-05 | 24min | - tasks | - files |
 | Phase 1 P01-06 | 23min | - tasks | - files |
 | Phase 2 P01 | 30min | - tasks | - files |
+| Phase 2 P02 | 17min | - tasks | - files |
 
 ## Decisions
 
@@ -74,3 +75,7 @@ Last activity: 2026-12-14 — Phase 2 execution started
 - [Phase 2]: 02-01: The 4-site steady-clock migration landed as ONE atomic commit with the complete test-side conversion sweep (Pitfall 6 ordering honored); static system-clock helpers retired after a fresh grep confirmed zero remaining callers
 - [Phase 2]: 02-01: OrderingSortConsumesSingleSnapshot counting assertion 1 -> 7 - CR-04 single-sort-read invariant preserved with every post-migration injected-clock read accounted (1 sort snapshot + 5 RecordCIDFailure epoch reads + 1 admission check)
 - [Phase 2]: 02-01: SoleRoute flat-backoff release and 4s CID-suppression elapse both clock-advanced (test now 359 ms); ZombieLateDeliveryCreditsArmingPeer keeps its real ~20 s budget expiry - budget time source deliberately untouched
+- [Phase 2]: 02-02: backoff_attempts == 0 asserted as measured ground truth with full derivation in the << message (emplace constructs failures=1, BlacklistEntry inits backoff_attempts=0, the only increment site is IsOnBlackList's expiry branch - never reached)
+- [Phase 2]: 02-02: R2 give-up driven by EIGHT ScheduleFailedRootRetryForTest calls after the real failure (the binding parenthetical counts ladder attempts; the real failure placed attempt 1; nine literal seam calls would re-arm a live 5 s retry and make retrying/given_up racy)
+- [Phase 2]: 02-02: derived job-scenario counters pinned - skipped_blacklist==0 (seam-driven ladder, no re-fetch observes the blacklisted peer), skipped_cid_suppression==0 (RS_CANNOT_CONNECT is connection-class), budget_exhausted==0, retrying==2/failed==2 (R1+R3 first ladder attempts armed; R2 erased at give-up)
+- [Phase 2]: 02-02: ChildRoutesRealSwarm live-peer counts exact by construction (single DAG worker serializes root jobs; cache-first getNode means each chain block dialed+served exactly once)
