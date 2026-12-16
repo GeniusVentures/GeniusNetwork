@@ -2,42 +2,43 @@
 gsd_state_version: "1.0"
 milestone: v2.4
 milestone_name: DAG Sync Reliability with Undialable Peers
-current_phase: 2
-current_phase_name: Testing & Integration Hardening
-current_plan: 4
-status: executing
-stopped_at: "Wave 3: 02-03 complete (SC#4 verdict recorded: all Apple legs link+install green, OSX 148/148 self-hosted); 02-04 (phase-end CI evidence loop) remains"
-last_updated: "2026-12-15T21:18:38.392Z"
-last_activity: 2026-12-14
-last_activity_desc: Phase 2 execution started
-state_head: 9a11c54d944e99d56f21b75fcdcdcba2ff2e86ff
+current_phase: 3
+current_phase_name: Live Validation
+current_plan: 0
+status: planning
+stopped_at: "Phase 2 complete (SC#1 verdict recorded: 146/146 Win+Release + 148/148 OSX x2 on the tag-build arbiter run 49629884517, scoped suites green on all Linux lanes with the one aarch64-Debug globaldb flake dispositioned as pre-existing family, zero added skips); ready to plan Phase 3"
+last_updated: "2026-12-15T19:19:33.703Z"
+last_activity: 2026-12-15
+last_activity_desc: Phase 2 complete, transitioned to Phase 3
+state_head: e783d96c17a7cd338bffc9fa2d78b3596a91f093
 progress:
   total_phases: 3
-  completed_phases: 1
+  completed_phases: 2
+  percent: 66
   total_plans: 10
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
 
 ## Current Position
 
-Phase: 2 (Testing & Integration Hardening) — EXECUTING
-Plan: 4 of 4
-Status: Ready to execute
-Last activity: 2026-12-14 — Phase 2 execution started
+Phase: 3 (Live Validation) — READY TO PLAN
+Plan: Not started (phase 3 planning pending)
+Status: Phase 2 complete — ready to plan Phase 3
+Last activity: 2026-12-15 — Phase 2 complete, transitioned to Phase 3
 
 ## Progress
 
-**Phases Complete:** 0 / 3
-**Current Plan:** 4
+**Phases Complete:** 2 / 3
+**Current Plan:** — (Phase 3 not yet planned)
 
 ## Session Continuity
 
 **Last session:** 2026-12-15T21:18:38.392Z
 
-**Stopped At:** Wave 3: 02-03 complete (SC#4 verdict recorded: all Apple legs link+install green, OSX 148/148 self-hosted); 02-04 (phase-end CI evidence loop) remains
-**Resume File:** .planning/workstreams/dagsync-reliability/phases/02-testing-integration-hardening/02-04-PLAN.md
+**Stopped At:** Phase 2 complete (SC#1 verdict recorded: 146/146 Win+Release + 148/148 OSX x2 on the tag-build arbiter run 49629884517, scoped suites green on all Linux lanes with the one aarch64-Debug globaldb flake dispositioned as pre-existing family, zero added skips); ready to plan Phase 3
+**Resume File:** None
 
 ## Performance Metrics
 
@@ -51,7 +52,8 @@ Last activity: 2026-12-14 — Phase 2 execution started
 | Phase 1 P01-06 | 23min | - tasks | - files |
 | Phase 2 P01 | 30min | - tasks | - files |
 | Phase 2 P02 | 17min | - tasks | - files |
-| Phase 2 P03 | 45min | - tasks | - files |
+| Phase 2 P03 | 45min | 3 tasks | 4 files |
+| Phase 2 P04 | 80min | 3 tasks | 8 files |
 
 ## Decisions
 
@@ -85,3 +87,8 @@ Last activity: 2026-12-14 — Phase 2 execution started
 - [Phase 2]: 02-03: Linux test failures classified D-11 pre-existing environmental families identical in both runs (dbus secure_storage 'org.freedesktop.secrets: Operation not permitted' under docker-default enforce; multi_node TIMEOUT_TRANSFER/TIMEOUT_MINT assertWaitForCondition timeouts; live CoinGecko 403) - not plausibly related to an Apple-only linking diff
 - [Phase 2]: 02-03: tag test_prioriteroute moved 850e5a14c -> 60a2cc16e between dispatches (run 1 checkout = the carried HEAD 850e5a14c; run 2 checkout = its workflow-only descendant 60a2cc16e) - both satisfy the plan's acceptance criterion
 - [Phase 2]: 02-03: iOS supplementary runtime smoke NOT performed (operator choice) - the link+install ceiling (build/iOS set(TESTING OFF), no automated iOS runtime lane) is the complete iOS answer; arm64-simulator legs built+linked+installed green in both runs, resolving the no-precedent caveat
+- [Phase 2]: 02-04: operator revised the arbiter route - 'Release Build CI is not needed for this leg, a tag build is good enough' (deferred to PR time with the thirdparty develop catch-up); tag-build run 49629884517 (checkout 60a2cc16e = test-source-identical to final HEAD 02afc635f, the two intervening commits are workflow-only) accepted as the phase-end SC#1 arbiter; PR-time OSX-lane decision answered (b) - the PR's own Release Build CI runs are the D-18 repeat evidence
+- [Phase 2]: 02-04: the aarch64-Debug globaldb_integration_test failure (GlobalDBErasePrunedMeshTest.FreshNodeBootstrapsPrunedHistoryServedByFullNode, two 25 s multi-node wait timeouts) classified lane-conditional flakiness in the pre-existing multi-node waitForCondition-timeout family - NOT reproducible locally at f29102810 or 02afc635f (the f29102810 in-tree proof loop executed and restored), the test file byte-identical at both commits, the same suite green on the same runner in Release config; precedent anchored at the exact base commit (run 44603374199's crdt_test flake, d11-baseline.md section 5); no fix engineered (D-11/D-18)
+- [Phase 2]: 02-04: the plan's rigid 'absent at f29102810 = milestone-caused' fork does not fit a non-reproducible lane flake (absent at BOTH commits, present on one CI lane only) - the reasoned reclassification is surfaced in the repro log and verdict, never silently applied
+- [Phase 2]: 02-04: SC#1 verdict: 146/146 Windows+Release + 148/148 OSX Debug/Release full ctest green, scoped suites green on all four Linux lanes (out-of-scope failures are the documented dbus/CoinGecko/multi-node environmental families), zero skips or suppressions added by the phase's 22-file surface - the phase's commits touch no test-lane configuration
+- [Phase 2]: 02-04: erratum recorded - the SuperGenius branch is actually dev_prioritizeroute (with a z; the plan documents consistently misspell it dev_prioriteroute); the restore's first attempt was safely rejected by git and the correctly-spelled checkout followed - no state lost
