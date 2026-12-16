@@ -112,7 +112,17 @@ Plans:
   3. Sync health observably improves relative to the investigation baseline: job-level failure accounting is visible (no-route distinct from all-peers-exhausted), and sync converges as far as the known out-of-scope blockers allow — the genesis chicken-and-egg (JOIN-01) and the pubsub request lane (JOIN-02) are explicitly out of scope, so the criterion is the quantified sync-health improvement, not full READY
   4. The live session's evidence is captured and compared against the investigation baseline (86 dials/hour to the dead peer, 3,584 per-CID "No route" log lines vs. ~6 visible job failures) — the improvement is quantified from the app's logs and the new counters
 
-**Plans**: TBD
+**Plans**: 2/2 plans total — 0 executed, 2 planned
+
+Plans:
+- [ ] 03-01-PLAN.md
+- [ ] 03-02-PLAN.md
+
+**Wave 1** *(the evidence pipeline end-to-end at minimal depth — the tracer: baseline measurement, Release build, the operator live session)*
+- [ ] 03-01-PLAN — Tracer: D-26 baseline measurement re-derived from the committed copies, the local Release build lane (SuperGenius Release INSTALL + the GeniusSDK_shared DLL with build provenance and the ABI probe), and the operator live-session checkpoint (session-config proposal, app rebuild, DLL drop, fresh-joiner verification, open-ended session, evidence staging with the headline dial-cadence numbers)
+
+**Wave 2** *(depends on 03-01 — the staged live log is the input)*
+- [ ] 03-02-PLAN — The per-SC one-off analysis (SC#1 credit via the peer-key bridge, SC#2 ladder gap sequences, SC#3/SC#4 rollup accounting), the quantified verdict against the D-26 baseline with the derived acceptance thresholds, and the D-30 fix-at-cause contingency
 
 **Note**: The staging fleet is itself the undialable-provider environment VAL-01 describes — real dead peers, a reachable hub, the GeniusFunding app as the fresh joiner — so the live run replaces/augments the synthetic multi-node E2E fleet test as the milestone's validation (the automated multi-node tests landed in Phase 1). Full convergence to READY is not the criterion: the two known blockers (genesis bootstrap ordering, the off-host request lane) are deferred as JOIN-01/JOIN-02 and are explicitly out of scope.
 
@@ -125,4 +135,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Implementation | 6/6 | Complete    | 2026-12-14 |
 | 2. Testing & Integration Hardening | 4/4 | Complete | 2026-12-15 |
-| 3. Live Validation | 0/TBD | Not started | - |
+| 3. Live Validation | 0/2 | Not started | - |
