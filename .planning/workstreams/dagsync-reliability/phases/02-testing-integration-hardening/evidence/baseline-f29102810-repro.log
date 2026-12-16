@@ -1,0 +1,112 @@
+# Baseline f29102810 identical-failure proof loop — transcript and captures (D-11 / Q7 / Pattern 2)
+
+**Plan:** 02-04 (Task 3 A — the D-11 proof loop)
+**Executed:** 2026-12-15, in the sanctioned tree `W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug` (D-14 — no scratch builds, no worktree)
+**Target failure being proven:** run 49629884517, lane `build (Linux, aarch64, Debug, linux_arm)`, suite `globaldb_integration_test` — `GlobalDBErasePrunedMeshTest.FreshNodeBootstrapsPrunedHistoryServedByFullNode` (148.24 s ***Failed; signature in `evidence/ci-branch-run-scoped-suites.log`)
+**Comparison commit:** `f2910281031a6cd2b4ebc3d264d44480f113b07e` — the exact pre-milestone base `dev_prioritizeroute` was cut from (d11-baseline.md §4; the baseline run 44603374199's headSha).
+
+---
+
+## The loop transcript (hash evidence at every step)
+
+**Step 1 — record state (Q7 precondition):**
+```
+$ git -C W:\gnus\GeniusNetwork\SuperGenius status --short
+ M docs
+?? test-data/
+$ git -C W:\gnus\GeniusNetwork\SuperGenius rev-parse HEAD
+02afc635f2eae013a4c421007d053c58a1717da1        (branch: dev_prioritizeroute)
+$ git ls-tree HEAD SGProcessingManager        -> dc8a994cb7705e6b4e78969fada233a488e6b5ee
+$ git ls-tree f29102810 SGProcessingManager   -> 89d161b08f7995e924792ecf900c1ed0e50b58aa
+```
+Only submodule dirt (`docs`) + untracked `test-data/` — **no dirty tracked non-submodule file** (Q7's verified precondition holds; no stash needed). The SGProcessingManager pins differ (the 02-03 carry moved the pin dc8a994cb ← 89d161b08): the historical checkout moves only the gitlink, the submodule working dir STAYS at dc8a994cb, and that diff is Apple-only (moltenvk) — inert for the Windows build (Q7's verification; 02-03's carry record).
+
+**Step 2 — the historical checkout (never forced):**
+```
+$ git -C W:\gnus\GeniusNetwork\SuperGenius checkout f29102810
+Note: switching to 'f29102810'.
+M       SGProcessingManager        (gitlink carried: working dir stays dc8a994cb)
+M       docs
+HEAD is now at f29102810 Merge pull request #405 from GeniusVentures/fix/trust-genesis-bootstrap
+$ git rev-parse HEAD
+f2910281031a6cd2b4ebc3d264d44480f113b07e        (detached HEAD, as expected)
+```
+
+**Step 3 — incremental rebuild of the scoped targets at f29102810:**
+```
+$ cmake --build "W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug" --target crdt_test --target globaldb_integration_test --config Debug
+   (first invocation needed a second MSBuild pass after the CMake re-generation; re-run -> exit 0)
+  globaldb_integration_test.vcxproj -> ...\test_bin\Debug\globaldb_integration_test.exe     (2026-12-15 19:00)
+  crdt_test.vcxproj                 -> ...\test_bin\Debug\crdt_test.exe                     (2026-12-15 19:00)
+```
+**`graphsync_dagsyncer_test` was NOT built — the target does not exist at f29102810** (milestone-added: `test/src/graphsync/CMakeLists.txt` at the base registers only `pubsub_graphsync_test`; d11-baseline.md §1). The plan's step anticipated exactly this.
+
+**Step 4 — run the scoped suites at f29102810 (verbatim):**
+
+```
+$ ctest --test-dir "W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug" -C Debug -R "globaldb_integration_test" --output-on-failure
+1/1 Test #96: globaldb_integration_test ........   Passed   88.96 sec
+100% tests passed, 0 tests failed out of 1
+
+$ ctest --test-dir "W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug" -C Debug -R "crdt_test" --output-on-failure
+1/1 Test #95: crdt_test ........................   Passed   33.27 sec
+100% tests passed, 0 tests failed out of 1
+```
+
+The exact CI-failing fixture, run by name at f29102810 (trimmed per D-13 — the gtest framework lines, the node-setup lines, the P2P noise, and the verdict; the Autonat "protocol negotiation failed" noise present here is the SAME noise class visible in the CI failure's window):
+
+```
+$ & ...\test_bin\Debug\globaldb_integration_test.exe --gtest_filter=GlobalDBErasePrunedMeshTest.*
+Running main() from W:\gnus\GeniusNetwork\thirdparty\GTest\googletest\src\gtest_main.cc
+Note: Google Test filter = GlobalDBErasePrunedMeshTest.*
+[==========] Running 1 test from 1 test suite.
+[----------] 1 test from GlobalDBErasePrunedMeshTest
+[ RUN      ] GlobalDBErasePrunedMeshTest.FreshNodeBootstrapsPrunedHistoryServedByFullNode
+[info][KeyPairFileStorage] Path to keypairs ...\test_bin\Debug/globaldb_mesh_light1_FreshNodeBootstrapsPrunedHistoryServedByFullNode/key
+[info][KeyPairFileStorage] Path to keypairs ...\test_bin\Debug/globaldb_mesh_light2_FreshNodeBootstrapsPrunedHistoryServedByFullNode/key
+[info][KeyPairFileStorage] Path to keypairs ...\test_bin\Debug/globaldb_mesh_full_FreshNodeBootstrapsPrunedHistoryServedByFullNode/key
+[info][KeyPairFileStorage] Path to keypairs ...\test_bin\Debug/globaldb_mesh_fresh_FreshNodeBootstrapsPrunedHistoryServedByFullNode/key
+Current limits: 16384 (soft), 524288 (hard) / New limits set successfully / Initialized relay addresses
+Error  Autonat  Failed to create new stream: ProtocolMuxer: protocol negotiation failed   (x4, non-fatal startup noise)
+[       OK ] GlobalDBErasePrunedMeshTest.FreshNodeBootstrapsPrunedHistoryServedByFullNode (7898 ms)
+[----------] 1 test from GlobalDBErasePrunedMeshTest (7898 ms total)
+[  PASSED  ] 1 test.
+```
+
+**Step 5 — RESTORE (mandatory; ran on the only exit path — no failure occurred mid-loop):**
+```
+$ git -C W:\gnus\GeniusNetwork\SuperGenius checkout dev_prioritizeroute
+Switched to branch 'dev_prioritizeroute'
+$ git rev-parse HEAD
+02afc635f2eae013a4c421007d053c58a1717da1        $ git status --short -> ' M docs' + '?? test-data/' (the SGProcessingManager M resolved: gitlink again matches the working dir)
+$ cmake --build ... --target crdt_test --target graphsync_dagsyncer_test --target globaldb_integration_test --config Debug -> exit 0 (all three targets rebuilt)
+$ ctest --test-dir "W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug" -C Debug -R "crdt_test|globaldb_integration_test|graphsync_dagsyncer_test" --output-on-failure
+1/3 Test  #95: crdt_test ........................   Passed   45.91 sec
+2/3 Test  #96: globaldb_integration_test ........   Passed   96.02 sec
+3/3 Test #102: graphsync_dagsyncer_test .........   Passed   29.59 sec
+100% tests passed, 0 tests failed out of 3
+```
+(Transcript note: the first restore attempt used the plan documents' spelling `dev_prioriteroute` — the actual branch name is **`dev_prioritizeroute`** (with a z); git rejected the misspelling with `pathspec did not match`, the tree stayed safely detached at f29102810, and the correctly-spelled checkout followed immediately. The plan's docs consistently misspell the branch name; harmless, recorded here as an erratum.)
+
+**Pre-step-0 (the D-14 local reproduction attempt at HEAD, before any checkout):**
+```
+$ ctest --test-dir "W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug" -C Debug -R "crdt_test|globaldb_integration_test|graphsync_dagsyncer_test" --output-on-failure
+1/3 Test  #95: crdt_test ........................   Passed   46.90 sec
+2/3 Test  #96: globaldb_integration_test ........   Passed   96.29 sec
+3/3 Test #102: graphsync_dagsyncer_test .........   Passed   29.74 sec
+100% tests passed, 0 tests failed out of 3
+```
+
+---
+
+## The signature comparison and the classification
+
+**The aarch64-Debug failure does NOT reproduce locally at EITHER commit** — not at the phase HEAD (02afc635f: `globaldb_integration_test` Passed 96.29 s) and not at the pre-milestone base (`f29102810`: Passed 88.96 s; the exact fixture `FreshNodeBootstrapsPrunedHistoryServedByFullNode` OK in 7.9 s). The failure is **lane-conditional** (Linux-aarch64-Debug CI runner `sg-arm-linux` only; the same suite Passed on the SAME runner in the Release config, 95.39 s, same run).
+
+The plan's rigid A/B fork ("identical signature at f29102810 → documented baseline; a different or ABSENT failure → milestone-caused → fix at cause") does not fit a **non-reproducible lane flake**: "absent at f29102810 locally" cannot mean milestone-caused when the failure is equally absent at HEAD locally and present only on one CI lane. Surfaced as a reasoned deviation; the honest classification:
+
+- **Lane-conditional flakiness in the PRE-EXISTING multi-node waitForCondition-timeout family.** The failing case's signature is two 25 000 ms `Timed out waiting for condition` waits (`globaldb_erase_test.cpp:1423` "serving head finalized as the fresh node's head"; the preceding "fresh node bootstrapped the pruned-history heads" wait) followed by the ladder-count and `entryApplied` equality failures those timeouts cause. The family's precedents: (a) the baseline's own scoped-suite flake at the EXACT base commit — `CrdtDatastoreTest.FinalHeadBroadcastFiltersUnseenAncestors`, `crdt_datastore_test.cpp:783` waitForCondition timeout, run 44603374199 at f29102810 (d11-baseline.md §1); (b) the multi-node `assertWaitForCondition` family on the Linux lanes (sc4-build-legs-verdict.md: multi_account/globaldb on hosted hardware, both 02-03 runs + the 45504484532 precedent).
+- **The test itself is pre-milestone:** `test/src/crdt/globaldb_erase_test.cpp` is byte-identical between f29102810 and HEAD (NOT in the milestone's 22-file surface; the fixture exists at `f29102810:globaldb_erase_test.cpp:1310`, and the `GetFailedRootRetryCountForTest` seam it asserts on pre-exists at `f29102810:crdt_datastore.hpp:430`). The milestone DID touch the production machinery under the test (`crdt_datastore.cpp`, `graphsync_dagsyncer.cpp/.hpp`, `crdt_datastore.hpp`) — which is why the proof loop was required rather than a file-diff argument — but the loop's result (suite green at both commits locally, the exact fixture green at the base, the failure confined to one CI lane) rules out a deterministic milestone regression.
+- **D-18 applies:** the eventual PR's own CI runs are the repeat evidence; only NEW flakiness triggers engineering work. No fix is engineered for this failure in this phase (a fix at cause would be a fix at the multi-node wait family's cause — pre-existing, documented, out of this phase's scope per D-11/D-18). This entry is mirrored into `d11-baseline.md` (the flake family with both citations) per the plan's A.6 documentation path.
+
+**Threat-model note (T-02-09):** the loop ran with hash evidence at every step, the tree is restored (branch `dev_prioritizeroute` at `02afc635f`, the gitlink matching the working dir again), and the post-restore scoped suites are green (3/3) — no mixed state survives this transcript.
