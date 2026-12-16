@@ -1,0 +1,74 @@
+[start 2026-12-16 18:38:24] cmake --build W:\gnus\GeniusNetwork\GeniusSDK\build\Windows\Release --config Release --target GeniusSDK_shared
+CMake is re-running because W:/gnus/GeniusNetwork/GeniusSDK/build/Windows/Release/CMakeFiles/generate.stamp is out-of-date.
+  the file 'W:/gnus/GeniusNetwork/GeniusSDK/cmake/CommonBuildParameters.cmake'
+  is newer than 'W:/gnus/GeniusNetwork/GeniusSDK/build/Windows/Release/CMakeFiles/generate.stamp.depend'
+  result='-1'
+cmake : Default Project name is GeniusSDK
+At line:1 char:353
++ ... ePath $log; cmake --build W:\gnus\GeniusNetwork\GeniusSDK\build\Windo ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Default Project name is GeniusSDK 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 6.2.9200.
+-- [GeniusSDK] add compile option: W:/gnus/GeniusNetwork/GeniusSDK/build/cmake/compile_option_by_platform/Windows.cmake
+-- Building with /wd4146
+-- Building with /wd4267
+-- Building with /wd4244
+-- Building with /wd4722
+-- Building with /WX-
+-- Building with /O2
+-- Building with /D_CRT_SECURE_NO_WARNINGS
+-- Building with /D_SCL_SECURE_NO_WARNINGS
+-- Building with /D_ENABLE_EXTENDED_ALIGNED_STORAGE
+-- Building with /D_CRT_NONSTDC_NO_DEPRECATE
+-- Building with /UNDEBUG
+-- Linking with /STACK:8388608
+-- Found thirdparty: W:/gnus/GeniusNetwork/thirdparty
+-- [GeniusSDK] Project root is GeniusSDK
+-- [GeniusSDK] thirdparty root is W:/gnus/GeniusNetwork/thirdparty
+-- [GeniusSDK] Project super root is W:/gnus/GeniusNetwork
+-- [GeniusSDK] Using zkLLVM at W:/gnus/GeniusNetwork/zkLLVM/build/Windows/Release
+-- [GeniusSDK] Found third party directory under super root
+-- [GeniusSDK] THIRDPARTY BUILD DIR: W:/gnus/GeniusNetwork/thirdparty/build/Windows/Release
+-- [GeniusSDK] THIRDPARTY SRC DIR: W:/gnus/GeniusNetwork/thirdparty
+-- Could NOT find Vulkan (missing: Vulkan_INCLUDE_DIR) (found version "")
+-- [GeniusSDK] PROTOC_LOCATION: W:/gnus/GeniusNetwork/thirdparty/build/Windows/Release/protobuf/bin/protoc.exe
+-- Protobuf version : 34.0.0
+-- Protobuf compiler : W:/gnus/GeniusNetwork/thirdparty/build/Windows/Release/protobuf/bin/protoc.exe
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+CMAKE_CURRENT_LIST_DIRW:/gnus/GeniusNetwork/thirdparty/build/Windows/Release/ip
+fs-pubsub/lib/cmake/ipfs-pubsub
+CMAKE_CURRENT_LIST_DIRW:/gnus/GeniusNetwork/thirdparty/build/Windows/Release/ip
+fs-bitswap-cpp/lib/cmake/ipfs-bitswap-cpp
+-- RapidJSON found. Headers: W:/gnus/GeniusNetwork/thirdparty/build/Windows/Release/rapidjson/lib/cmake/RapidJSON/../../../include
+-- [GeniusSDK] SuperGenius_DIR: W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Release/SuperGenius/lib/cmake/SuperGenius/
+-- Configuring done (1.1s)
+-- Generating done (0.5s)
+-- Build files have been written to: W:/gnus/GeniusNetwork/GeniusSDK/build/Windows/Release
+MSBuild version 17.14.10+8b8e13593 for .NET Framework
+
+  1>Checking Build System
+  GeniusSDK.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+     Creating library W:/gnus/GeniusNetwork/GeniusSDK/build/Windows/Release/src/Release/GeniusSDK_shared.lib and object W:/gnus/GeniusNetwork/GeniusSDK/build/Windows/Release/src/Release/GeniusSDK_shared.exp
+  GeniusSDK_shared.vcxproj -> W:\gnus\GeniusNetwork\GeniusSDK\build\Windows\Release\src\Release\GeniusSDK_shared.dll
+[end 2026-12-16 18:38:41] exit code: 0; duration: 17 s
