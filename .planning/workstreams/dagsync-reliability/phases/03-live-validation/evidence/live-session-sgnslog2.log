@@ -1,0 +1,203 @@
+=== TRIMMED EVIDENCE EXTRACT (D-25/D-27; operator directive 2026-12-18: no wholesale copies) ===
+source: C:\Users\Fuu\AppData\Roaming\ai.gnus\geniusfunding\genius_sdk\sgnslog2.log
+generation size at extraction: 335,743,664 bytes
+extracted: 2026-12-18 20:30:13; app running: YES
+full untrimmed generation preserved at: W:\gnus\GeniusNetwork\.planning\tmp\03-early-analysis (copied at extraction: final-session-gen-20261218.log) (uncommitted staging area, NOT part of evidence)
+
+=== SESSION START (first 12 lines verbatim) ===
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: SuperGeniusNode -> info
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: GeniusNode -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: GlobalDB -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: GraphsyncDAGSyncer -> debug
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: graphsync -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: PubSubBroadcasterExt -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: CrdtDatastore -> info
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: CrdtHeads -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: TransactionManager -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: MigrationManager -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: MigrationStep -> err
+[2026-12-18 19:30:37][warning][SuperGeniusNode] log_config.json: logger 'ProcessingTaskQueueImpl' not found, skipping
+
+=== MATCHED FAMILIES (kept in full) ===
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: SuperGeniusNode -> info
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: GeniusNode -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: GlobalDB -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: GraphsyncDAGSyncer -> debug
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: graphsync -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: PubSubBroadcasterExt -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: CrdtDatastore -> info
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: CrdtHeads -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: TransactionManager -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: MigrationManager -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: MigrationStep -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: rocksdb -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: Kademlia -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: Noise -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: ProcessingEngine -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: ProcessingSubTaskQueueAccessorImpl -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: ProcessingService -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: ProcessingSubTaskQueueManager -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: UPNP -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: ProcessingNode -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: GossipPubSub -> info
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: AccountMessenger -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: GeniusAccount -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: GeniusSigner -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: KeyPairFileStorage -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: Blockchain -> info
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: ValidatorRegistry -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: SGProcessingManager -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: SGProcessor -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: CRDTCallbackManager -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: FILECommon -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: FileManager -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: HTTPCommon -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: IPFSCommon -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: IPFSLoader -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: MNNLoader -> err
+[2026-12-18 19:30:37][info][SuperGeniusNode] log_config override: WSCommon -> err
+[2026-12-18 19:30:37][info][Blockchain] Setting authorized full node address from 8a33bdf1 to 9798e85e
+[2026-12-18 19:30:37][info][Blockchain] [85e08b21] Starting blockchain with authorized full node: 9798e85e
+[2026-12-18 19:30:37][info][Blockchain] [85e08b21] Account creation block found locally, sanity checking if Genesis is also present
+[2026-12-18 19:30:37][info][Blockchain] [85e08b21] Genesis block also found locally, verifying account creation block
+[2026-12-18 19:30:37][info][Blockchain] [85e08b21] Genesis block verification completed successfully
+[2026-12-18 19:30:37][info][Blockchain] [85e08b21] Account creation block verification completed successfully
+[2026-12-18 19:30:37][error][Blockchain] [85e08b21] Creation CID key same as OWN: /gnus-account-creation-85e08b21ce9ddf53cdd4c9324a66e7718e7d8ca6d65ff8f3dd2b7c2288a2d09598b2201ca25c65b360b19e1403af7954226cf847f4272037e050338a8f8f687e
+[2026-12-18 19:30:37][info][Blockchain] [85e08b21] Account creation block verification completed successfully
+[2026-12-18 19:30:37][info][SuperGeniusNode] Subscribed to disconnect events for 0 bootstrap fullnode(s) + 1 peer(s)
+[2026-12-18 19:30:39][debug][GraphsyncDAGSyncer] Registered new peer 12D3KooWMvXKGwt2mDcgusWrjALbLMwfYCgTvWJxMSmwLi633txx with key 0
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Registered new peer 12D3KooWBqj1Vbm4zzUspVvsLP4634V6ZGyrVAUYhhr8mfbAWqvZ with key 1
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Registered new peer 12D3KooWMxZEsQFYnbTCTRu63n7kPJ4z77ZHBtqrNg1KHHQojaZa with key 2
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Registered new peer 12D3KooWPW2VQaFwDCaHyXA3VHMRf52Z1BeoTxUpyky7bET6TXd2 with key 3
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Registered new peer 12D3KooWD6BmUEMTws9oto4sJavrwwvopZZYUYXEGaw5r2pT1EUJ with key 4
+[2026-12-18 19:31:16][info][SuperGeniusNode] Transaction Manager state changed from INITIALIZING to READY
+[2026-12-18 19:31:16][info][SuperGeniusNode] GeniusNode READY
+[2026-12-18 19:31:37][warning][CrdtDatastore] CRDT sync health rollup #1: jobs pending=28125 completed=9 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:32:37][warning][CrdtDatastore] CRDT sync health rollup #2: jobs pending=28151 completed=24 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:33:38][warning][CrdtDatastore] CRDT sync health rollup #3: jobs pending=28682 completed=40 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:34:38][warning][CrdtDatastore] CRDT sync health rollup #4: jobs pending=28670 completed=59 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:35:38][warning][CrdtDatastore] CRDT sync health rollup #5: jobs pending=28657 completed=79 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:36:38][warning][CrdtDatastore] CRDT sync health rollup #6: jobs pending=28680 completed=98 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:37:38][warning][CrdtDatastore] CRDT sync health rollup #7: jobs pending=28665 completed=115 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:38:38][warning][CrdtDatastore] CRDT sync health rollup #8: jobs pending=28651 completed=132 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:39:38][warning][CrdtDatastore] CRDT sync health rollup #9: jobs pending=28636 completed=149 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:40:38][warning][CrdtDatastore] CRDT sync health rollup #10: jobs pending=28622 completed=165 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:41:38][warning][CrdtDatastore] CRDT sync health rollup #11: jobs pending=28607 completed=182 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:42:39][warning][CrdtDatastore] CRDT sync health rollup #12: jobs pending=28590 completed=202 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:43:39][warning][CrdtDatastore] CRDT sync health rollup #13: jobs pending=28575 completed=219 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:44:39][warning][CrdtDatastore] CRDT sync health rollup #14: jobs pending=28559 completed=236 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:45:39][warning][CrdtDatastore] CRDT sync health rollup #15: jobs pending=28543 completed=254 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:46:39][warning][CrdtDatastore] CRDT sync health rollup #16: jobs pending=28527 completed=272 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:47:39][warning][CrdtDatastore] CRDT sync health rollup #17: jobs pending=28512 completed=288 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:48:39][warning][CrdtDatastore] CRDT sync health rollup #18: jobs pending=28495 completed=305 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:49:39][warning][CrdtDatastore] CRDT sync health rollup #19: jobs pending=28478 completed=323 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:50:39][warning][CrdtDatastore] CRDT sync health rollup #20: jobs pending=28462 completed=340 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:51:39][warning][CrdtDatastore] CRDT sync health rollup #21: jobs pending=28445 completed=359 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:52:39][warning][CrdtDatastore] CRDT sync health rollup #22: jobs pending=28428 completed=378 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:53:39][warning][CrdtDatastore] CRDT sync health rollup #23: jobs pending=28410 completed=399 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:54:39][warning][CrdtDatastore] CRDT sync health rollup #24: jobs pending=28392 completed=418 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:55:39][warning][CrdtDatastore] CRDT sync health rollup #25: jobs pending=28376 completed=435 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:56:39][warning][CrdtDatastore] CRDT sync health rollup #26: jobs pending=28358 completed=456 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:57:39][warning][CrdtDatastore] CRDT sync health rollup #27: jobs pending=28341 completed=473 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:58:39][warning][CrdtDatastore] CRDT sync health rollup #28: jobs pending=28324 completed=491 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 19:59:39][warning][CrdtDatastore] CRDT sync health rollup #29: jobs pending=28307 completed=510 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:00:40][warning][CrdtDatastore] CRDT sync health rollup #30: jobs pending=28291 completed=526 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:01:40][warning][CrdtDatastore] CRDT sync health rollup #31: jobs pending=28274 completed=546 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:02:40][warning][CrdtDatastore] CRDT sync health rollup #32: jobs pending=28257 completed=563 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:03:40][warning][CrdtDatastore] CRDT sync health rollup #33: jobs pending=28240 completed=580 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:04:40][warning][CrdtDatastore] CRDT sync health rollup #34: jobs pending=28222 completed=598 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:05:40][warning][CrdtDatastore] CRDT sync health rollup #35: jobs pending=28204 completed=616 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:06:40][warning][CrdtDatastore] CRDT sync health rollup #36: jobs pending=28185 completed=636 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:07:40][warning][CrdtDatastore] CRDT sync health rollup #37: jobs pending=28167 completed=656 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:08:40][warning][CrdtDatastore] CRDT sync health rollup #38: jobs pending=28150 completed=673 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:09:40][warning][CrdtDatastore] CRDT sync health rollup #39: jobs pending=28130 completed=693 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:10:40][warning][CrdtDatastore] CRDT sync health rollup #40: jobs pending=28112 completed=712 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:11:40][warning][CrdtDatastore] CRDT sync health rollup #41: jobs pending=28093 completed=732 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:12:40][warning][CrdtDatastore] CRDT sync health rollup #42: jobs pending=28077 completed=749 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:13:40][warning][CrdtDatastore] CRDT sync health rollup #43: jobs pending=28060 completed=769 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:14:40][warning][CrdtDatastore] CRDT sync health rollup #44: jobs pending=28041 completed=788 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:15:40][warning][CrdtDatastore] CRDT sync health rollup #45: jobs pending=28025 completed=805 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:16:40][warning][CrdtDatastore] CRDT sync health rollup #46: jobs pending=28007 completed=824 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:17:40][warning][CrdtDatastore] CRDT sync health rollup #47: jobs pending=27990 completed=841 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:18:40][warning][CrdtDatastore] CRDT sync health rollup #48: jobs pending=27971 completed=860 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:19:40][warning][CrdtDatastore] CRDT sync health rollup #49: jobs pending=27952 completed=879 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:20:41][warning][CrdtDatastore] CRDT sync health rollup #50: jobs pending=27935 completed=897 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:21:41][warning][CrdtDatastore] CRDT sync health rollup #51: jobs pending=27917 completed=916 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:22:41][warning][CrdtDatastore] CRDT sync health rollup #52: jobs pending=27899 completed=934 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:23:41][warning][CrdtDatastore] CRDT sync health rollup #53: jobs pending=27879 completed=956 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:24:41][warning][CrdtDatastore] CRDT sync health rollup #54: jobs pending=27860 completed=979 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:25:41][warning][CrdtDatastore] CRDT sync health rollup #55: jobs pending=27841 completed=999 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:26:41][warning][CrdtDatastore] CRDT sync health rollup #56: jobs pending=27823 completed=1017 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:27:41][warning][CrdtDatastore] CRDT sync health rollup #57: jobs pending=27804 completed=1036 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:28:41][warning][CrdtDatastore] CRDT sync health rollup #58: jobs pending=27785 completed=1055 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:29:41][warning][CrdtDatastore] CRDT sync health rollup #59: jobs pending=27765 completed=1078 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+[2026-12-18 20:30:42][warning][CrdtDatastore] CRDT sync health rollup #60: jobs pending=27748 completed=1099 failed=0 retrying=0 given_up=0 (given_up_total=0) | skip counters: no_route=0 skipped_blacklist=0 skipped_cid_suppression=0 budget_exhausted=0 in_flight_blocked=0 | failure_records=0 | peer stats entries=1
+
+=== Peer stats counter lines: TRIMMED (first 20 + last 20 of 63901 total) ===
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 1)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 1)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 2)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 2)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 3)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 3)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 4)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 4)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 5)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 5)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 6)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 6)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 7)
+[2026-12-18 19:30:40][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 7)
+[2026-12-18 19:30:41][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 8)
+[2026-12-18 19:30:41][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 8)
+[2026-12-18 19:30:41][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 9)
+[2026-12-18 19:30:41][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 9)
+[2026-12-18 19:30:41][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 10)
+[2026-12-18 19:30:41][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 10)
+... [ 63901 total - see staging doc for measured counts ] ...
+[2026-12-18 20:31:13][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 31942)
+[2026-12-18 20:31:13][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31943)
+[2026-12-18 20:31:13][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 31943)
+[2026-12-18 20:31:13][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31944)
+[2026-12-18 20:31:13][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 31944)
+[2026-12-18 20:31:13][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31945)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 31945)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31946)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 31946)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31947)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 31947)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31948)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 31948)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31949)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 31949)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31950)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 31950)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31951)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: block served (peer_key 0, blocks_served 31951)
+[2026-12-18 20:31:14][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31952)
+=== Connected-to metronome: TRIMMED (first 5 + last 5 of 121 total) ===
+[2026-12-18 19:31:07][info][GossipPubSub]   -> Connected to: 633txx at /ip4/208.113.209.106/tcp/41273
+[2026-12-18 19:31:37][info][GossipPubSub]   -> Connected to: 633txx at /ip4/208.113.209.106/tcp/41273
+[2026-12-18 19:32:07][info][GossipPubSub]   -> Connected to: 633txx at /ip4/208.113.209.106/tcp/41273
+[2026-12-18 19:32:37][info][GossipPubSub]   -> Connected to: 633txx at /ip4/208.113.209.106/tcp/41273
+[2026-12-18 19:33:07][info][GossipPubSub]   -> Connected to: 633txx at /ip4/208.113.209.106/tcp/41273
+... [ 121 total ] ...
+[2026-12-18 20:29:10][info][GossipPubSub]   -> Connected to: 633txx at /ip4/208.113.209.106/tcp/41273
+[2026-12-18 20:29:40][info][GossipPubSub]   -> Connected to: 633txx at /ip4/208.113.209.106/tcp/41273
+[2026-12-18 20:30:10][info][GossipPubSub]   -> Connected to: 633txx at /ip4/208.113.209.106/tcp/41273
+[2026-12-18 20:30:40][info][GossipPubSub]   -> Connected to: 633txx at /ip4/208.113.209.106/tcp/41273
+[2026-12-18 20:31:10][info][GossipPubSub]   -> Connected to: 633txx at /ip4/208.113.209.106/tcp/41273
+
+=== SESSION TAIL (last 12 lines verbatim) ===
+[2026-12-18 20:31:15][debug][GraphsyncDAGSyncer] TraverseCIDsLinks: Missing block QmdL312mkx5iPPmu2e8QY38YdcNnHqAetb1vjjsAdjKYkw, adding as link to be fetched
+[2026-12-18 20:31:15][info][GraphsyncDAGSyncer] TraverseCIDsLinks: Completed traversal. Links to fetch: 1, Visited: 1
+[2026-12-18 20:31:15][debug][GraphsyncDAGSyncer] Return node for CID QmYL3EyUNhgr7oVpHNXWzrE9HQ4VvHt4iAM25ZwAYyFywj instance=2361594405584
+[2026-12-18 20:31:15][debug][GraphsyncDAGSyncer] addNode: Added node QmYL3EyUNhgr7oVpHNXWzrE9HQ4VvHt4iAM25ZwAYyFywj on dagService 
+[2026-12-18 20:31:15][debug][GraphsyncDAGSyncer] Block removed from LRU cache: CID QmYL3EyUNhgr7oVpHNXWzrE9HQ4VvHt4iAM25ZwAYyFywj
+[2026-12-18 20:31:15][info][GraphsyncDAGSyncer] TraverseCIDsLinks: Checking links on { cid="QmYL3EyUNhgr7oVpHNXWzrE9HQ4VvHt4iAM25ZwAYyFywj", name="SGNUS.Processing.Channel" }
+[2026-12-18 20:31:15][info][GraphsyncDAGSyncer] TraverseCIDsLinks: Found link { cid="QmdL312mkx5iPPmu2e8QY38YdcNnHqAetb1vjjsAdjKYkw", name="SGNUS.Processing.Channel", size=34 }
+[2026-12-18 20:31:15][debug][GraphsyncDAGSyncer] TraverseCIDsLinks: Missing block QmdL312mkx5iPPmu2e8QY38YdcNnHqAetb1vjjsAdjKYkw, adding as link to be fetched
+[2026-12-18 20:31:15][info][GraphsyncDAGSyncer] TraverseCIDsLinks: Completed traversal. Links to fetch: 1, Visited: 1
+[2026-12-18 20:31:15][debug][GraphsyncDAGSyncer] Block initialized without content to LRU cache: CID QmdL312mkx5iPPmu2e8QY38YdcNnHqAetb1vjjsAdjKYkw, cache size: 2
+[2026-12-18 20:31:15][debug][GraphsyncDAGSyncer] Peer stats: dial attempt (peer_key 0, dial_attempts 31959)
+[2026-12-18 20:31:15][debug][GraphsyncDAGSyncer] Requesting Node QmdL312mkx5iPPmu2e8QY38YdcNnHqAetb1vjjsAdjKYkw on this 2361594405584

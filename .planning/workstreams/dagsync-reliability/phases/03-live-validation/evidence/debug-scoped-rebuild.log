@@ -1,0 +1,665 @@
+[start 2026-12-18 20:29:31] scoped Debug rebuild at SuperGenius HEAD (targets: crdt_test, globaldb_integration_test, graphsync_dagsyncer_test)
+CMake is re-running because W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug/test/src/crdt/CMakeFiles/generate.stamp is out-of-date.
+  the file 'W:/gnus/GeniusNetwork/SuperGenius/test/src/crdt/CMakeLists.txt'
+  is newer than 'W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug/test/src/crdt/CMakeFiles/generate.stamp.depend'
+  result='-1'
+-- PROJECT_VERSION: 3.7.0
+-- SUPERGENIUS_PROCESSING_VERSION: 1
+-- GIT_COMMIT_HASH: ec513b851
+-- GIT_BRANCH: dev_prioritizeroute
+-- BUILD_DATE: 20261218
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 6.2.9200.
+-- MSBuild MultiProcMaxCount=31
+-- Using ccache as compiler launcher: C:/Strawberry/c/bin/ccache.exe
+-- Setting default thirdparty directory to same as build type
+-- THIRDPARTY_BUILD_DIR: W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug
+cmake : Gtest dir: 
+W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/GTest/lib/cmake/GTest
+At line:1 char:390
++ ... ePath $log; cmake --build W:\gnus\GeniusNetwork\SuperGenius\build\Win ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Gtest dir: W:/g...lib/cmake/GTest 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+-- [SuperGenius] PROTOC_LOCATION: W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/protobuf/bin/protoc.exe
+-- Protobuf version : 34.0.0
+-- Protobuf compiler : W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/protobuf/bin/protoc.exe
+-- INCLUDE DIR W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/MNN/include
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Boost toolset is unknown (compiler MSVC 19.44.35209.0)
+-- Found Boost: W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/boost/build/lib/cmake/Boost-1.85.0/BoostConfig.cmake (found version "1.85.0") found components: container date_time filesystem random regex system thread log log_setup program_options unit_test_framework json context coroutine
+-- Could NOT find Vulkan (missing: Vulkan_INCLUDE_DIR) (found version "")
+CMAKE_CURRENT_LIST_DIRW:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/ipfs
+-pubsub/lib/cmake/ipfs-pubsub
+CMAKE_CURRENT_LIST_DIRW:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/ipfs
+-bitswap-cpp/lib/cmake/ipfs-bitswap-cpp
+-- RapidJSON found. Headers: W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/rapidjson/lib/cmake/RapidJSON/../../../include
+-- [SuperGenius] CMAKE_HOST_SYSTEM_NAME: Windows
+-- [SuperGenius] CMAKE_SYSTEM_NAME: Windows
+-- [SuperGenius] CMAKE_CXX_STANDARD: 17
+-- [SuperGenius] CMAKE_CXX_STANDARD_REQUIRED: ON
+-- [SuperGenius] C flags: /DWIN32 /D_WINDOWS -D_WIN32_WINNT=0x0A00 -DNOMINMAX
+-- [SuperGenius] CXX flags: /DWIN32 /D_WINDOWS /EHsc -D_WIN32_WINNT=0x0A00 -DNOMINMAX
+-- [SuperGenius] C Debug flags: /Z7 /Ob0 /Od /RTC1
+-- [SuperGenius] CXX Debug flags: /Z7 /Ob0 /Od /RTC1
+-- [SuperGenius] C Release flags: /O2 /Ob2 /DNDEBUG
+-- [SuperGenius] CXX Release flags: /O2 /Ob2 /DNDEBUG
+-- Found Boost: W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/boost/build/lib/cmake/Boost-1.85.0/BoostConfig.cmake (found version "1.85.0") found components: random
+-- [SuperGenius] *** Current cmake current list dir: W:/gnus/GeniusNetwork/SuperGenius/ProofSystem/src
+-- LIBP2P DIR W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/libp2p/include
+-- MNN LLM engine headers found (W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/MNN/include/llm) -- building MNN_Llm processor (PROC-01)
+-- Vulkan validation layers: ENABLED (best-effort)
+-- Found Boost: W:/gnus/GeniusNetwork/thirdparty/build/Windows/Debug/boost/build/lib/cmake/Boost-1.85.0/BoostConfig.cmake (found version "1.85.0") found components: date_time filesystem random regex system thread log log_setup program_options json context coroutine
+-- Generating sgnsv.h from sgnsv.h.in
+-- Phase 12 real-socket battery skipped on this platform (requires macOS + CMake 3.29+): multi_node_finality_fault_compatibility_smoke_test, multi_node_finality_fault_test, multi_node_finality_fault_process_ownership_test
+-- Configuring done (1.7s)
+-- Generating done (20.0s)
+-- Build files have been written to: W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug
+MSBuild version 17.14.10+8b8e13593 for .NET Framework
+
+  hexutil.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\hexutil.lib
+  blob.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\blob.lib
+  buffer.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\buffer.lib
+  crdt_bcast.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_bcast.lib
+  logger.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\logger.lib
+  crdt_callback_manager.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_callback_manager.lib
+  crdt_delta.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_delta.lib
+  crdt_data_filter.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_data_filter.lib
+  graphsync_dagsyncer.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  crdt_graphsync_dagsyncer.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_graphsync_dagsyncer.lib
+  database_error.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\storage\Debug\database_error.lib
+  hierarchical_key.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\hierarchical_key.lib
+  rocksdb.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\storage\rocksdb\Debug\rocksdb.lib
+  crdt_heads.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_heads.lib
+  keccak.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\keccak\Debug\keccak.lib
+  sha.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\sha\Debug\sha.lib
+  twox.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\twox\Debug\twox.lib
+  hasher.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\Debug\hasher.lib
+  crdt_set.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_set.lib
+  crdt_datastore.cpp
+  atomic_transaction.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  crdt_datastore.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_datastore.lib
+  crdt_globaldb_proto.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\globaldb\Debug\crdt_globaldb_proto.lib
+  sgns_version.cpp
+  sgns_version.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\sgns_version.lib
+  unity_0_cxx.cxx
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  crdt_globaldb.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\globaldb\Debug\crdt_globaldb.lib
+  crdt_atomic_transaction_test.cpp
+  crdt_datastore_test.cpp
+  crdt_custom_dagsyncer.cpp
+  crdt_priority_delta_keys_test.cpp
+  crdt_datastore_sync_health_test.cpp
+  crdt_erase_test.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+W:\gnus\GeniusNetwork\SuperGenius\test\testutil\outcome.hpp(7,9): warning C4005: 'PP_CAT': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\crdt_test.vcxproj]
+  (compiling source file '../../../../../../test/src/crdt/crdt_atomic_transaction_test.cpp')
+      W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\ipfs-lite-cpp\include\common\outcome.hpp(7,9):
+      see previous definition of 'PP_CAT'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\testutil\outcome.hpp(8,9): warning C4005: 'PP_CAT_I': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\crdt_test.vcxproj]
+  (compiling source file '../../../../../../test/src/crdt/crdt_atomic_transaction_test.cpp')
+      W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\ipfs-lite-cpp\include\common\outcome.hpp(8,9):
+      see previous definition of 'PP_CAT_I'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\testutil\outcome.hpp(7,9): warning C4005: 'PP_CAT': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\crdt_test.vcxproj]
+  (compiling source file '../../../../../../test/src/crdt/crdt_datastore_test.cpp')
+      W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\ipfs-lite-cpp\include\common\outcome.hpp(7,9):
+      see previous definition of 'PP_CAT'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\testutil\outcome.hpp(8,9): warning C4005: 'PP_CAT_I': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\crdt_test.vcxproj]
+  (compiling source file '../../../../../../test/src/crdt/crdt_datastore_test.cpp')
+      W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\ipfs-lite-cpp\include\common\outcome.hpp(8,9):
+      see previous definition of 'PP_CAT_I'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\testutil\outcome.hpp(7,9): warning C4005: 'PP_CAT': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\crdt_test.vcxproj]
+  (compiling source file '../../../../../../test/src/crdt/crdt_priority_delta_keys_test.cpp')
+      W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\ipfs-lite-cpp\include\common\outcome.hpp(7,9):
+      see previous definition of 'PP_CAT'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\testutil\outcome.hpp(8,9): warning C4005: 'PP_CAT_I': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\crdt_test.vcxproj]
+  (compiling source file '../../../../../../test/src/crdt/crdt_priority_delta_keys_test.cpp')
+      W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\ipfs-lite-cpp\include\common\outcome.hpp(8,9):
+      see previous definition of 'PP_CAT_I'
+  
+     Creating library W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug/test/src/crdt/Debug/crdt_test.lib and object W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug/test/src/crdt/Debug/crdt_test.exp
+  crdt_test.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\crdt_test.exe
+MSBuild version 17.14.10+8b8e13593 for .NET Framework
+
+  hexutil.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\hexutil.lib
+  blob.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\blob.lib
+  buffer.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\buffer.lib
+  crdt_bcast.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_bcast.lib
+  logger.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\logger.lib
+  crdt_callback_manager.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_callback_manager.lib
+  crdt_delta.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_delta.lib
+  crdt_data_filter.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_data_filter.lib
+  crdt_graphsync_dagsyncer.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_graphsync_dagsyncer.lib
+  database_error.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\storage\Debug\database_error.lib
+  hierarchical_key.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\hierarchical_key.lib
+  rocksdb.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\storage\rocksdb\Debug\rocksdb.lib
+  crdt_heads.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_heads.lib
+  keccak.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\keccak\Debug\keccak.lib
+  sha.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\sha\Debug\sha.lib
+  twox.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\twox\Debug\twox.lib
+  hasher.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\Debug\hasher.lib
+  crdt_set.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_set.lib
+  crdt_datastore.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_datastore.lib
+  crdt_globaldb_proto.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\globaldb\Debug\crdt_globaldb_proto.lib
+  sgns_version.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\sgns_version.lib
+  crdt_globaldb.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\globaldb\Debug\crdt_globaldb.lib
+  globaldb_reliability_test.cpp
+  globaldb_erase_test.cpp
+  globaldb_integration.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+W:\gnus\GeniusNetwork\SuperGenius\test\testutil\outcome.hpp(7,9): warning C4005: 'PP_CAT': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\globaldb_integration_test.vcxproj]
+  (compiling source file '../../../../../../test/src/crdt/globaldb_erase_test.cpp')
+      W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\ipfs-lite-cpp\include\common\outcome.hpp(7,9):
+      see previous definition of 'PP_CAT'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\testutil\outcome.hpp(8,9): warning C4005: 'PP_CAT_I': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\globaldb_integration_test.vcxproj]
+  (compiling source file '../../../../../../test/src/crdt/globaldb_erase_test.cpp')
+      W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\ipfs-lite-cpp\include\common\outcome.hpp(8,9):
+      see previous definition of 'PP_CAT_I'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\testutil\outcome.hpp(7,9): warning C4005: 'PP_CAT': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\globaldb_integration_test.vcxproj]
+  (compiling source file '../../../../../../test/src/crdt/globaldb_reliability_test.cpp')
+      W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\ipfs-lite-cpp\include\common\outcome.hpp(7,9):
+      see previous definition of 'PP_CAT'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\testutil\outcome.hpp(8,9): warning C4005: 'PP_CAT_I': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\globaldb_integration_test.vcxproj]
+  (compiling source file '../../../../../../test/src/crdt/globaldb_reliability_test.cpp')
+      W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\ipfs-lite-cpp\include\common\outcome.hpp(8,9):
+      see previous definition of 'PP_CAT_I'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\src\crdt\globaldb_erase_test.cpp(72,9): warning C4005: 'WAIT_TIMEOUT': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\globaldb_integration_test.vcxproj]
+      C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\winerror.h(1917,9):
+      see previous definition of 'WAIT_TIMEOUT'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\src\crdt\globaldb_reliability_test.cpp(87,9): warning C4005: 'WAIT_TIMEOUT': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\globaldb_integration_test.vcxproj]
+      C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\winerror.h(1917,9):
+      see previous definition of 'WAIT_TIMEOUT'
+  
+W:\gnus\GeniusNetwork\SuperGenius\test\src\crdt\globaldb_integration.cpp(67,9): warning C4005: 'WAIT_TIMEOUT': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\crdt\globaldb_integration_test.vcxproj]
+      C:\Program Files (x86)\Windows Kits\10\Include\10.0.26100.0\shared\winerror.h(1917,9):
+      see previous definition of 'WAIT_TIMEOUT'
+  
+     Creating library W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug/test/src/crdt/Debug/globaldb_integration_test.lib and object W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug/test/src/crdt/Debug/globaldb_integration_test.exp
+  globaldb_integration_test.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\globaldb_integration_test.exe
+MSBuild version 17.14.10+8b8e13593 for .NET Framework
+
+  SGTransactionProto.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\account\Debug\SGTransactionProto.lib
+  ConsensusProto.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\Debug\ConsensusProto.lib
+  sgprocmanagerlogger.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\util\Debug\sgprocmanagerlogger.lib
+  DataSplitter.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\datasplitter\Debug\DataSplitter.lib
+  sgprocmanagersha.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\util\Debug\sgprocmanagersha.lib
+  SGArtifacts.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\artifacts\Debug\SGArtifacts.lib
+  sgprocmanagertypes.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\util\Debug\sgprocmanagertypes.lib
+  SGCapability.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\capability\Debug\SGCapability.lib
+  sgprocmanagerdiff.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\util\Debug\sgprocmanagerdiff.lib
+  sgprocmanagerquant.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\util\Debug\sgprocmanagerquant.lib
+  SGProcessors.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\processors\Debug\SGProcessors.lib
+  SGShaderCompiler.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\shaders\Debug\SGShaderCompiler.lib
+  ProcessingBase.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\SGProcessingManager\src\processingbase\Debug\ProcessingBase.lib
+  ProofSystem.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\ProofSystem\src\Debug\ProofSystem.lib
+  SGAccountCommProto.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\account\Debug\SGAccountCommProto.lib
+  SGBlockchainProto.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\Debug\SGBlockchainProto.lib
+  SGProcessingProto.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\processing\Debug\SGProcessingProto.lib
+  SGProofProto.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\proof\Debug\SGProofProto.lib
+  ScaledInteger.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\ScaledInteger.lib
+  ValidatorRegistryProto.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\Debug\ValidatorRegistryProto.lib
+  logger.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\logger.lib
+  api_transport.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\api\transport\Debug\api_transport.lib
+  genius_prover.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\proof\Debug\genius_prover.lib
+  basic_proof.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\proof\Debug\basic_proof.lib
+  hexutil.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\hexutil.lib
+  blob.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\blob.lib
+  buffer.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\buffer.lib
+  component_factory.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\singleton\Debug\component_factory.lib
+  crdt_bcast.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_bcast.lib
+  crdt_callback_manager.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_callback_manager.lib
+  crdt_delta.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_delta.lib
+  crdt_data_filter.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_data_filter.lib
+  crdt_graphsync_dagsyncer.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_graphsync_dagsyncer.lib
+  database_error.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\storage\Debug\database_error.lib
+  hierarchical_key.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\hierarchical_key.lib
+  rocksdb.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\storage\rocksdb\Debug\rocksdb.lib
+  crdt_heads.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_heads.lib
+  keccak.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\keccak\Debug\keccak.lib
+  sha.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\sha\Debug\sha.lib
+  twox.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\twox\Debug\twox.lib
+  hasher.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crypto\Debug\hasher.lib
+  crdt_set.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_set.lib
+  crdt_datastore.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\Debug\crdt_datastore.lib
+  crdt_globaldb_proto.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\globaldb\Debug\crdt_globaldb_proto.lib
+  sgns_version.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\base\Debug\sgns_version.lib
+  crdt_globaldb.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\crdt\globaldb\Debug\crdt_globaldb.lib
+  json_secure_storage.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\local_secure_storage\Debug\json_secure_storage.lib
+  secure_storage.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\local_secure_storage\Debug\secure_storage.lib
+  UTXOManager.cpp
+  GeniusAccount.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  sgns_genius_account.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\account\Debug\sgns_genius_account.lib
+  MultiSig.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  multisig.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\multisig\Debug\multisig.lib
+  ValidatorRegistry.cpp
+  Consensus.cpp
+  Blockchain.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+W:\gnus\GeniusNetwork\SuperGenius\src\blockchain\impl\Blockchain.cpp(676,31): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\blockchain_genesis.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\blockchain\impl\Blockchain.cpp(700,27): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\blockchain_genesis.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\blockchain\impl\Blockchain.cpp(979,35): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\blockchain_genesis.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\blockchain\impl\Blockchain.cpp(1008,27): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\blockchain_genesis.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\blockchain\impl\Blockchain.cpp(1097,24): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\blockchain_genesis.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\blockchain\Consensus.cpp(4659,20): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\blockchain_genesis.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\blockchain\impl\Blockchain.cpp(301,1): warning C4715: '<lambda_6a5ba139a30f22fd762cbfba7ffad317>::operator()': not all control paths return a value [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\blockchain_genesis.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\blockchain\impl\Blockchain.cpp(280,1): warning C4715: '<lambda_2d3e96b727b4ef2c4ab76bd9961cd960>::operator()': not all control paths return a value [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\blockchain_genesis.vcxproj]
+  blockchain_genesis.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\blockchain\impl\Debug\blockchain_genesis.lib
+  SecureCrdt.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  securecrdt.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\securecrdt\Debug\securecrdt.lib
+  GenesisCeremonyPlatformWindows.cpp
+  GenesisManifest.cpp
+  TrustedPeerRegistry.cpp
+  GenesisCeremony.cpp
+  QuorumPolicy.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+W:\gnus\GeniusNetwork\SuperGenius\src\trustedpeer\genesis_tool\GenesisCeremonyPlatformWindows.cpp(3,9): warning C4005: 'NOMINMAX': macro redefinition [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\trustedpeer\trustedpeer.vcxproj]
+      W:\gnus\GeniusNetwork\SuperGenius\src\trustedpeer\genesis_tool\GenesisCeremonyPlatformWindows.cpp(3,9):
+      'NOMINMAX' previously declared on the command line
+  
+  trustedpeer.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\trustedpeer\Debug\trustedpeer.lib
+  BurnConfig.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  burnconfig.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\account\Debug\burnconfig.lib
+  coinprices.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\coinprices\Debug\coinprices.lib
+  discv4.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\evmrelay\src\discv4\discv4.dir\Debug\discv4.lib
+  discv5.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\evmrelay\src\discv5\discv5.dir\Debug\discv5.lib
+  eth.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\evmrelay\src\eth\eth.dir\Debug\eth.lib
+  rlp.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\evmrelay\src\rlp\rlp.dir\Debug\rlp.lib
+  rlp_logger.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\evmrelay\src\base\rlp_logger.dir\Debug\rlp_logger.lib
+  rlpx.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\evmrelay\src\rlpx\rlpx.dir\Debug\rlpx.lib
+  evmrelay.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\evmrelay\src\Debug\evmrelay.lib
+  watcher_service.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\watcher\Debug\watcher_service.lib
+  evm_watcher_service.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\watcher\impl\Debug\evm_watcher_service.lib
+  MigrationManager.cpp
+  Migration3_6_0To3_7_0.cpp
+  Migration3_4_0To3_5_0.cpp
+  Migration0_2_0To1_0_0.cpp
+  Migration3_5_0To3_6_0.cpp
+  Migration1_0_0To3_4_0.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  migration.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\migration\Debug\migration.lib
+  NetworkRegistry.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  networkregistry.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\networkregistry\Debug\networkregistry.lib
+  processing_proof.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\proof\Debug\processing_proof.lib
+  unity_0_cxx.cxx
+  unity_1_cxx.cxx
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+W:\gnus\GeniusNetwork\SuperGenius\src\processing\processing_subtask_queue_channel_pubsub.cpp(126,38): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\processing\processing_service.vcxproj]
+  (compiling source file 'CMakeFiles/processing_service.dir/Unity/unity_1_cxx.cxx')
+  
+W:\gnus\GeniusNetwork\SuperGenius\src\processing\impl\processing_subtask_result_storage_impl.cpp(32,15): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\processing\processing_service.vcxproj]
+  (compiling source file 'CMakeFiles/processing_service.dir/Unity/unity_1_cxx.cxx')
+  
+  W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\boost\build\include\boost-1_85\boost/bind.hpp(41): note: The practice of declaring the Bind placeholders (_1, _2, ...) in the global namespace is deprecated. Please use <boost/bind/bind.hpp> + using namespace boost::placeholders, or define BOOST_BIND_GLOBAL_PLACEHOLDERS to retain the current behavior.
+  processing_service.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\processing\Debug\processing_service.lib
+  transfer_proof.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\proof\Debug\transfer_proof.lib
+  GeniusTransaction.cpp
+  RevokeTransaction.cpp
+  MintTransaction.cpp
+  MigrationTransaction.cpp
+  TransferTransaction.cpp
+  TrustStartupController.cpp
+  BridgeRelayer.cpp
+  GeniusInputValidator.cpp
+  MigrationInputValidator.cpp
+  MintTransactionV2.cpp
+  RegistrationTransaction.cpp
+  EscrowTransaction.cpp
+  PublicChainInputValidator.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  genius_node_objs.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\account\genius_node_objs.dir\Debug\genius_node_objs.lib
+  TransactionConsensusHandler.cpp
+  PruneEligibility.cpp
+  TxPruner.cpp
+  TransactionManager.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionConsensusHandler.cpp(421,24): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionConsensusHandler.cpp(467,32): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionManager.cpp(1054,41): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionManager.cpp(2369,54): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionManager.cpp(2376,53): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionManager.cpp(2383,50): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionManager.cpp(2390,55): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionManager.cpp(2397,52): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionManager.cpp(2404,60): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionManager.cpp(2411,58): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\transaction\TransactionManager.cpp(2418,52): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.vcxproj]
+  genius_transaction_objs.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\transaction\genius_transaction_objs.dir\Debug\genius_transaction_objs.lib
+  GeniusNode.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+W:\gnus\GeniusNetwork\thirdparty\build\Windows\Debug\boost\build\include\boost-1_85\boost/bind.hpp(41): message : The practice of declaring the Bind placeholders (_1, _2, ...) in the global namespace is deprecated. Please use <boost/bind/bind.hpp> + using namespace boost::placeholders, or define BOOST_BIND_GLOBAL_PLACEHOLDERS to retain the current behavior. [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\account\genius_node_test.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\account\GeniusNode.cpp(933,34): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\account\genius_node_test.vcxproj]
+W:\gnus\GeniusNetwork\SuperGenius\src\account\GeniusNode.cpp(4993,26): warning C4834: discarding return value of function with [[nodiscard]] attribute [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\account\genius_node_test.vcxproj]
+  genius_node_test.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\src\account\Debug\genius_node_test.lib
+  graphsync_dagsyncer_test.cpp
+  Function setThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+  Function getThreadName() is not implemented for current platform; An auto-generated name will be used instead
+LLVMIRReader.lib(IRReader.obj) : warning LNK4099: PDB 'LLVMIRReader.pdb' was not found with 'LLVMIRReader.lib(IRReader.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMIRReader.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMAsmParser.lib(Parser.obj) : warning LNK4099: PDB 'LLVMAsmParser.pdb' was not found with 'LLVMAsmParser.lib(Parser.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMAsmParser.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMAsmParser.lib(LLLexer.obj) : warning LNK4099: PDB 'LLVMAsmParser.pdb' was not found with 'LLVMAsmParser.lib(LLLexer.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMAsmParser.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMAsmParser.lib(LLParser.obj) : warning LNK4099: PDB 'LLVMAsmParser.pdb' was not found with 'LLVMAsmParser.lib(LLParser.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMAsmParser.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMBitReader.lib(BitcodeReader.obj) : warning LNK4099: PDB 'LLVMBitReader.pdb' was not found with 'LLVMBitReader.lib(BitcodeReader.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMBitReader.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMBitReader.lib(MetadataLoader.obj) : warning LNK4099: PDB 'LLVMBitReader.pdb' was not found with 'LLVMBitReader.lib(MetadataLoader.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMBitReader.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMBitReader.lib(ValueList.obj) : warning LNK4099: PDB 'LLVMBitReader.pdb' was not found with 'LLVMBitReader.lib(ValueList.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMBitReader.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(LLVMContext.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(LLVMContext.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Module.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Module.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(AsmWriter.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(AsmWriter.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Value.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Value.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Constants.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Constants.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Type.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Type.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Globals.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Globals.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Attributes.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Attributes.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(DataLayout.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(DataLayout.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Function.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Function.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Metadata.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Metadata.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Instruction.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Instruction.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Operator.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Operator.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(PassTimingInfo.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(PassTimingInfo.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(User.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(User.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(BasicBlock.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(BasicBlock.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Instructions.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Instructions.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(ConstantRange.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(ConstantRange.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(ModuleSummaryIndex.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(ModuleSummaryIndex.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(AutoUpgrade.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(AutoUpgrade.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(DebugInfoMetadata.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(DebugInfoMetadata.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(InlineAsm.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(InlineAsm.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(DebugLoc.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(DebugLoc.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(DebugInfo.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(DebugInfo.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(GVMaterializer.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(GVMaterializer.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Verifier.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Verifier.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(IntrinsicInst.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(IntrinsicInst.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(LLVMContextImpl.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(LLVMContextImpl.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(DiagnosticInfo.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(DiagnosticInfo.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(DiagnosticPrinter.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(DiagnosticPrinter.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(LLVMRemarkStreamer.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(LLVMRemarkStreamer.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Comdat.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Comdat.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(ProfileSummary.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(ProfileSummary.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(ValueSymbolTable.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(ValueSymbolTable.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(TypeFinder.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(TypeFinder.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Use.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Use.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(ConstantFold.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(ConstantFold.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(AbstractCallSite.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(AbstractCallSite.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(MDBuilder.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(MDBuilder.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(ProfDataUtils.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(ProfDataUtils.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(PassInstrumentation.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(PassInstrumentation.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Pass.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Pass.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(IRBuilder.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(IRBuilder.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(DIBuilder.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(DIBuilder.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(PassManager.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(PassManager.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(SSAContext.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(SSAContext.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(CycleInfo.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(CycleInfo.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(FPEnv.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(FPEnv.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(LegacyPassManager.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(LegacyPassManager.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(PassRegistry.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(PassRegistry.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(Dominators.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(Dominators.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(EHPersonalities.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(EHPersonalities.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(GCStrategy.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(GCStrategy.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(DiagnosticHandler.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(DiagnosticHandler.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(OptBisect.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(OptBisect.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(IRPrintingPasses.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(IRPrintingPasses.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(PrintPasses.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(PrintPasses.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMCore.lib(BuiltinGCs.obj) : warning LNK4099: PDB 'LLVMCore.pdb' was not found with 'LLVMCore.lib(BuiltinGCs.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMCore.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMBinaryFormat.lib(Dwarf.obj) : warning LNK4099: PDB 'LLVMBinaryFormat.pdb' was not found with 'LLVMBinaryFormat.lib(Dwarf.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMBinaryFormat.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMRemarks.lib(RemarkFormat.obj) : warning LNK4099: PDB 'LLVMRemarks.pdb' was not found with 'LLVMRemarks.lib(RemarkFormat.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMRemarks.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMRemarks.lib(RemarkSerializer.obj) : warning LNK4099: PDB 'LLVMRemarks.pdb' was not found with 'LLVMRemarks.lib(RemarkSerializer.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMRemarks.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMRemarks.lib(RemarkStreamer.obj) : warning LNK4099: PDB 'LLVMRemarks.pdb' was not found with 'LLVMRemarks.lib(RemarkStreamer.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMRemarks.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMRemarks.lib(BitstreamRemarkSerializer.obj) : warning LNK4099: PDB 'LLVMRemarks.pdb' was not found with 'LLVMRemarks.lib(BitstreamRemarkSerializer.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMRemarks.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMRemarks.lib(YAMLRemarkSerializer.obj) : warning LNK4099: PDB 'LLVMRemarks.pdb' was not found with 'LLVMRemarks.lib(YAMLRemarkSerializer.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMRemarks.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMRemarks.lib(RemarkStringTable.obj) : warning LNK4099: PDB 'LLVMRemarks.pdb' was not found with 'LLVMRemarks.lib(RemarkStringTable.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMRemarks.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMRemarks.lib(RemarkParser.obj) : warning LNK4099: PDB 'LLVMRemarks.pdb' was not found with 'LLVMRemarks.lib(RemarkParser.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMRemarks.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMRemarks.lib(BitstreamRemarkParser.obj) : warning LNK4099: PDB 'LLVMRemarks.pdb' was not found with 'LLVMRemarks.lib(BitstreamRemarkParser.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMRemarks.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMRemarks.lib(YAMLRemarkParser.obj) : warning LNK4099: PDB 'LLVMRemarks.pdb' was not found with 'LLVMRemarks.lib(YAMLRemarkParser.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMRemarks.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMBitstreamReader.lib(BitstreamReader.obj) : warning LNK4099: PDB 'LLVMBitstreamReader.pdb' was not found with 'LLVMBitstreamReader.lib(BitstreamReader.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMBitstreamReader.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMTargetParser.lib(Triple.obj) : warning LNK4099: PDB 'LLVMTargetParser.pdb' was not found with 'LLVMTargetParser.lib(Triple.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMTargetParser.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMTargetParser.lib(ARMTargetParserCommon.obj) : warning LNK4099: PDB 'LLVMTargetParser.pdb' was not found with 'LLVMTargetParser.lib(ARMTargetParserCommon.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMTargetParser.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMTargetParser.lib(ARMTargetParser.obj) : warning LNK4099: PDB 'LLVMTargetParser.pdb' was not found with 'LLVMTargetParser.lib(ARMTargetParser.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMTargetParser.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMZK.lib(FieldArithmetics.obj) : warning LNK4099: PDB 'LLVMZK.pdb' was not found with 'LLVMZK.lib(FieldArithmetics.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMZK.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(ErrorHandling.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(ErrorHandling.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(raw_ostream.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(raw_ostream.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(TypeSize.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(TypeSize.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(MemoryBuffer.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(MemoryBuffer.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(SourceMgr.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(SourceMgr.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(APInt.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(APInt.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(SmallVector.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(SmallVector.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Debug.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Debug.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Error.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Error.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Timer.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Timer.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(APFloat.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(APFloat.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(MemAlloc.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(MemAlloc.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(APSInt.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(APSInt.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(StringRef.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(StringRef.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(StringMap.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(StringMap.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(MD5.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(MD5.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(SmallPtrSet.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(SmallPtrSet.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(StringSaver.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(StringSaver.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Twine.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Twine.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(MemoryBufferRef.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(MemoryBufferRef.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(CommandLine.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(CommandLine.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Statistic.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Statistic.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Regex.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Regex.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Path.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Path.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(RandomNumberGenerator.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(RandomNumberGenerator.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(StringExtras.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(StringExtras.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(FormattedStream.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(FormattedStream.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Hashing.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Hashing.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(FoldingSet.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(FoldingSet.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(FloatingPointMode.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(FloatingPointMode.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(ManagedStatic.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(ManagedStatic.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(FormatVariadic.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(FormatVariadic.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(NativeFormatting.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(NativeFormatting.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(KnownBits.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(KnownBits.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(InstructionCost.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(InstructionCost.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(ToolOutputFile.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(ToolOutputFile.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(PrettyStackTrace.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(PrettyStackTrace.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Chrono.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Chrono.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(TimeProfiler.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(TimeProfiler.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Program.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Program.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(YAMLTraits.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(YAMLTraits.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(YAMLParser.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(YAMLParser.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(VersionTuple.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(VersionTuple.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Signals.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Signals.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Process.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Process.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(WithColor.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(WithColor.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Locale.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Locale.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(circular_raw_ostream.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(circular_raw_ostream.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Signposts.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Signposts.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(xxhash.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(xxhash.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(DebugCounter.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(DebugCounter.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(GraphWriter.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(GraphWriter.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(ConvertUTFWrapper.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(ConvertUTFWrapper.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(VirtualFileSystem.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(VirtualFileSystem.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(regcomp.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(regcomp.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(regerror.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(regerror.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(regexec.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(regexec.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(regfree.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(regfree.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(ConvertUTF.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(ConvertUTF.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Unicode.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Unicode.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Watchdog.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Watchdog.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(JSON.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(JSON.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(Threading.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(Threading.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(LineIterator.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(LineIterator.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(CrashRecoveryContext.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(CrashRecoveryContext.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMSupport.lib(regstrlcpy.obj) : warning LNK4099: PDB 'LLVMSupport.pdb' was not found with 'LLVMSupport.lib(regstrlcpy.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMSupport.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMDemangle.lib(Demangle.obj) : warning LNK4099: PDB 'LLVMDemangle.pdb' was not found with 'LLVMDemangle.lib(Demangle.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMDemangle.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMDemangle.lib(ItaniumDemangle.obj) : warning LNK4099: PDB 'LLVMDemangle.pdb' was not found with 'LLVMDemangle.lib(ItaniumDemangle.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMDemangle.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMDemangle.lib(MicrosoftDemangle.obj) : warning LNK4099: PDB 'LLVMDemangle.pdb' was not found with 'LLVMDemangle.lib(MicrosoftDemangle.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMDemangle.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMDemangle.lib(RustDemangle.obj) : warning LNK4099: PDB 'LLVMDemangle.pdb' was not found with 'LLVMDemangle.lib(RustDemangle.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMDemangle.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMDemangle.lib(DLangDemangle.obj) : warning LNK4099: PDB 'LLVMDemangle.pdb' was not found with 'LLVMDemangle.lib(DLangDemangle.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMDemangle.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+LLVMDemangle.lib(MicrosoftDemangleNodes.obj) : warning LNK4099: PDB 'LLVMDemangle.pdb' was not found with 'LLVMDemangle.lib(MicrosoftDemangleNodes.obj)' or at 'W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\LLVMDemangle.pdb'; linking object as if no debug info [W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test\src\graphsync\graphsync_dagsyncer_test.vcxproj]
+     Creating library W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug/test/src/graphsync/Debug/graphsync_dagsyncer_test.lib and object W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug/test/src/graphsync/Debug/graphsync_dagsyncer_test.exp
+  graphsync_dagsyncer_test.vcxproj -> W:\gnus\GeniusNetwork\SuperGenius\build\Windows\Debug\test_bin\Debug\graphsync_dagsyncer_test.exe
+[end 2026-12-18 20:32:47] exit code: 0; duration: 196 s

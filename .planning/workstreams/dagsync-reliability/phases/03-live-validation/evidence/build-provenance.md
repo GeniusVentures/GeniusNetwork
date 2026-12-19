@@ -77,3 +77,14 @@ Non-empty — the export table carries `GeniusSDKInit` and `GeniusSDKRegisterChi
 ## 6. Conclusion
 
 The evidence binary is provably the milestone code: built from SuperGenius `02afc635f` / GeniusSDK `421293d` in the existing Release trees (exit 0 both, real compile/link output in the transcripts, export package refreshed at 18:36), the fresh DLL (2026-12-16 18:38:40, 64,329,216 bytes) embeds the new-code string literals, the thirdparty statics it links are the still-valid 2026-12-04 build (currency check recorded, the one benign deviation analyzed above), and the ABI the app probes is exported. The build-output DLL at `GeniusSDK\build\Windows\Release\src\Release\GeniusSDK_shared.dll` is the artifact the operator drops beside the runner exe (Task 3).
+
+## Post-evidence-binary refresh (2026-12-17/18, operator-paced live debugging)
+
+- SuperGenius branch dev_prioriteroute advanced 02afc635f -> ec513b851 during the live session:
+  - 222506cf6 chore: AddRoute no-op re-add logging demoted to trace (6.6 MB/s echo firehose; operator direction)
+  - fd65bdf40 feat: staged subscriptions - FullNode listen at DB init, processing deferred post-blockchain (operator direction; unblocked genesis against the old flooding fleet)
+  - 60d46ed41 perf: head-broadcast change gate (operator commit; fleet memory fix)
+  - ec513b851 fix: rate-limited forced head broadcast for joiner pulls (completes the gate; verified live 12/18 19:30 run, READY in 39 s)
+- Client evidence binary: GeniusFunding Debug exe + GeniusSDK_shared.dll rebuilt 12/17 14:35 (fd65bdf40 era; ec513b851 is server-response-side and rides the operator-rebuilt 12/18 fleet binaries)
+- Scoped Debug suite rebuild at ec513b851: exit 0, 196 s (crdt_test, globaldb_integration_test, graphsync_dagsyncer_test) - see debug-scoped-rebuild.log
+- Fleet (operator-owned): is_processor disabled 12/17 (16 GB OOM resolved); RAM OOM-class -> ~1 GB/node -> ~500 MB total after the change gate
