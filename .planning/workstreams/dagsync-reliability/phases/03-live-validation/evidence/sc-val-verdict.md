@@ -396,4 +396,29 @@ The A-SC* bars applied in §5 are this plan's flagged assumptions made concrete 
 5. **Optional:** a cold-joiner re-session (wiped `ai.gnus` data dir) on the rebuilt fleet to re-prove the cold-genesis + heads-pull path end-to-end in a single window — the final session was a warm rejoin (§0.2).
 6. **Optional (D-29-class):** a hub-side journal capture only if a future session leaves a client-side open question — not needed for this verdict (§6.3).
 
-<!-- gsd: task-2 judgment layer complete; Task 3 appends the final-state verification below -->
+## 9. Final-state verification (Task 3 — the D-30 loop's closing record)
+
+**The D-30 fix loop did NOT trigger.** The classification pass over every finding (§6.2) produced zero milestone-caused items: attribution is correct (§1), the ladder engages (§2), the accounting is exact and reconciled (§3), and every anomaly carries a non-milestone disposition with evidence. Accordingly no SuperGenius source change, no DLL rebuild, and no operator re-session were required to finalize this verdict — the contingency's "not triggered" state is this section's record. The three live-session fix commits (`222506cf6`, `fd65bdf40`, `ec513b851`) were 03-01's operator-directed deviations, dispositioned in §6 rows 1–3; no SuperGenius commit originates from THIS plan (the JOIN-family prohibition held — genesis-bootstrap and pubsub request-lane behavior untouched).
+
+**Scoped suites green at the final HEAD** (the gate, run 2026-12-18):
+
+```
+$ ctest --test-dir "W:/gnus/GeniusNetwork/SuperGenius/build/Windows/Debug" -C Debug -R "crdt_test|globaldb_integration_test|graphsync_dagsyncer_test" --output-on-failure
+1/3 Test  #95: crdt_test ........................   Passed   46.04 sec
+2/3 Test  #96: globaldb_integration_test ........   Passed   96.71 sec
+3/3 Test #102: graphsync_dagsyncer_test .........   Passed   29.67 sec
+100% tests passed, 0 tests failed out of 3
+Total Test time (real) = 172.48 sec
+```
+
+**Branch check:** `git -C W:\gnus\GeniusNetwork\SuperGenius rev-parse --abbrev-ref HEAD` → `dev_prioriteroute` (HEAD `ec513b851`, with `60d46ed41` and the merge visible in the log) — the phase's final state, no pushes made by the agent (pushes remain operator-owned, the standing rule).
+
+**Prohibition checks (automated):**
+- D-27 (no analysis script committed): `git -C W:\gnus\GeniusNetwork ls-files .planning/workstreams/dagsync-reliability/phases/03-live-validation` lists extensions `.json / .log / .md` only; the script-pattern probe (`.ps1|.py|.js|.ts|.sh|.bat`) returns **0**. Every method in this doc is a quoted inline command.
+- Context guard: the live logs were never read wholesale — every extraction in §0–§3 is a bounded `Select-String`/`Get-Content -TotalCount/-Tail` probe (the full generations probed read-only, never committed).
+- Staging discipline: the preserved full generations remain uncommitted under `.planning\tmp\03-early-analysis\` (the staging record's directive).
+
+**Evidence-chain closure (the D-26/D-27/D-28 chain, all committed by exact path):**
+`d26-baseline-measurement.md` (the measured comparator, 03-01) → staged live logs + `session-log_config.json` + `live-session-staging.md` (03-01) → `build-provenance.md` incl. the post-evidence refresh section (03-01) → **this verdict** (`sc-val-verdict.md`, 03-02). Every number the verdict asserts is re-derivable by re-running the quoted commands against the committed evidence; the raw totals reconcile with the staging record's snapshot (§0.3) and the serve-credit footers (§1.4).
+
+**VAL-01's live-form answer:** the fresh joiner — the real GeniusFunding app on the real staging fleet — shows the measured pathology gone: attribution exact (hub 31,959 served / dead peers 0 credit everywhere), cadence collapsed (142/h flat-21 s → 0/h final, 2.7/h parked committed, escalating rungs recorded), accounting complete (60 rollups, zero unaccounted volume, counter↔line reconciliations exact), with the convergence ceiling (JOIN-01/JOIN-02) explicitly recorded as out-of-scope. The child-wallet registration milestone goal the live session served — blockchain init resolved, `GeniusNode READY`, the registration path open — is quantified here against the baseline it was measured from.
