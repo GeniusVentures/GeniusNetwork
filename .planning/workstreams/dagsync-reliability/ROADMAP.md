@@ -112,10 +112,10 @@ Plans:
   3. Sync health observably improves relative to the investigation baseline: job-level failure accounting is visible (no-route distinct from all-peers-exhausted), and sync converges as far as the known out-of-scope blockers allow — the genesis chicken-and-egg (JOIN-01) and the pubsub request lane (JOIN-02) are explicitly out of scope, so the criterion is the quantified sync-health improvement, not full READY
   4. The live session's evidence is captured and compared against the investigation baseline (86 dials/hour to the dead peer, 3,584 per-CID "No route" log lines vs. ~6 visible job failures) — the improvement is quantified from the app's logs and the new counters
 
-**Plans**: 2/2 plans total — 0 executed, 2 planned
+**Plans**: 1/2 plans executed total — 0 executed, 2 planned
 
 Plans:
-- [ ] 03-01-PLAN.md
+- [x] 03-01-PLAN.md
 - [ ] 03-02-PLAN.md
 
 **Wave 1** *(the evidence pipeline end-to-end at minimal depth — the tracer: baseline measurement, Release build, the operator live session)*
@@ -135,4 +135,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Implementation | 6/6 | Complete    | 2026-12-14 |
 | 2. Testing & Integration Hardening | 4/4 | Complete | 2026-12-15 |
-| 3. Live Validation | 0/2 | Not started | - |
+| 3. Live Validation | 1/2 | In Progress|  |
