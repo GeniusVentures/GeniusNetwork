@@ -87,4 +87,5 @@ The evidence binary is provably the milestone code: built from SuperGenius `02af
   - ec513b851 fix: rate-limited forced head broadcast for joiner pulls (completes the gate; verified live 12/18 19:30 run, READY in 39 s)
 - Client evidence binary: GeniusFunding Debug exe + GeniusSDK_shared.dll rebuilt 12/17 14:35 (fd65bdf40 era; ec513b851 is server-response-side and rides the operator-rebuilt 12/18 fleet binaries)
 - Scoped Debug suite rebuild at ec513b851: exit 0, 196 s (crdt_test, globaldb_integration_test, graphsync_dagsyncer_test) - see debug-scoped-rebuild.log
+- Review remediation (2026-12-18, operator-directed): CR-01 `1fe1e71d7` (broadcaster no-address branch returns failure) + CR-02 `1440813ae` (processing-channel head backfill retries until accepted). Scoped Debug suites rebuilt at 1440813ae (56 s) and ctest re-run green: 3/3 Passed (45.21/96.45/29.47 s). SuperGenius final phase state: dev_prioriteroute @ 1440813ae.
 - Fleet (operator-owned): is_processor disabled 12/17 (16 GB OOM resolved); RAM OOM-class -> ~1 GB/node -> ~500 MB total after the change gate
