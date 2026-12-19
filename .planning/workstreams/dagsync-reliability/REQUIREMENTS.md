@@ -41,7 +41,7 @@ Requirements for milestone v2.4. Each maps to roadmap phases.
 
 ### Validation
 
-- [ ] **VAL-01**: An E2E multi-node test with deliberately undialable providers proves a fresh joiner converges through the reachable peer — head equality plus a bounded dial count to the dead peers
+- [x] **VAL-01**: An E2E multi-node test with deliberately undialable providers proves a fresh joiner converges through the reachable peer — head equality plus a bounded dial count to the dead peers
 
 ## v2 Requirements
 
@@ -81,7 +81,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | REL-02 | Phase 1 | Complete |
 | OBS-01 | Phase 1 | Complete |
 | OBS-02 | Phase 1 | Complete |
-| VAL-01 | Phase 3 | Pending |
+| VAL-01 | Phase 3 | Complete |
 | JOIN-01 | Future milestone | Deferred (v2) |
 | JOIN-02 | Future milestone | Deferred (v2) |
 
