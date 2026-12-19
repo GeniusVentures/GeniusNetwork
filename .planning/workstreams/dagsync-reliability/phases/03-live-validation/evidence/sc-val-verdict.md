@@ -1,4 +1,4 @@
-# SC Verdict: [one-line verdict statement — completed by Task 2] (VAL-01, live form)
+# SC Verdict: the measured live pathology is gone — exact hub attribution with zero dead-peer credit, the 142/h flat-21 s treadmill collapsed to 0–2.7/h parked/escalating rungs, and the ~340:1 visibility gap closed by exact rollup accounting (VAL-01, live form)
 
 **Plan:** 03-02 (Task 1 — the per-SC one-off extraction; Tasks 2–3 complete the judgment and disposition layers)
 **Verdict date:** 2026-12-18
@@ -274,4 +274,126 @@ Rollups #1→#4: `failure_records=10` throughout (10 root failures retried: `fai
 
 Baseline (measured session 2): **4,086 per-CID no-route lines + 1,003 no-usable lines against ~12 visible budget-terminal lines** — a ~340:1 invisible-to-visible ratio; no job-level accounting existed. Live (final session): **zero unaccounted volume** — every job-level event (completed/failed/retrying/given_up), every skip class, and every failure record is counted in the 60-second rollups, and the counter↔line reconciliations are exact wherever conditions arose (3↔3, 105↔105). The observability surface the milestone built IS the measurement (D-28: zero new instrumentation ran in this phase).
 
-<!-- gsd: task-1 core complete; Tasks 2-3 append the judgment, disposition, and final-state layers below -->
+---
+
+## 4. The verdict table — baseline (measured session 2, Pitfall 6 primary) vs live vs delta
+
+| SC | Baseline (measured session 2) | Live (final session + committed legs) | Delta (quantified, direction explicit) | Evidence |
+|---|---|---|---|---|
+| **SC#1 attribution credit** | No per-peer serve accounting existed; the dead peer bAWqvZ held fabricated `ever_connected` connectivity credit while being dialed 86×/h | Hub key 0 (633txx, Connected-to anchor): **blocks_served 31,959 = all serve credit**; dead peers keys 1–4: **0 serve credit** (`.old` leg: 1–2 attempts, 1 failure each, 0 served; hub 8,064) | Attribution now exact per key: 31,959 credited blocks on the one peer that served; **zero fabricated credit on any dead peer in any generation** | §1 tables; `Peer stats:` counter lines + `Registered new peer` bridge |
+| **SC#2 ladder cadence** | bAWqvZ **86 dials / 142.2 per-hour / 21 s median flat** (session 1 consistency: 106 / 136.9 / 21 s) | Final: **0 dials** (0.0/h, route set hub-only); `.old`: **2.7/h per peer parked** (4 dials, 13-min family spacing); 1654: rungs **20→30→50→111 s** engaging, then blacklist admission (35→105) ends the burst; recorded 12/16: 8–12/h, medians 114–204 s, max 417–594 s | Rate **142/h → 0/h** (no dials at all) and **2.7/h** parked (11.1× under the 30/h bar); median 21 s flat → **114–204 s** recorded (5.4–9.7×); observed rungs escalating — the treadmill exists nowhere in the live evidence | §2 tables; vendored `cannot connect` lines (same line family both sides) |
+| **SC#3 sync-health visibility** | **4,086 no-route lines vs ~12 visible budget lines** — the ~340:1 visibility gap; no job-level accounting | 60 rollups @ 60.6 s cadence; failed/retrying/given_up = **0 throughout**; counter↔lines **exact** wherever conditions arose (`.old` failure_records 3 ↔ 3 lines; 1654 skipped_blacklist 105 ↔ 105 lines) | The gap closed by construction: every job/skip/failure event counted in the terminal rollups; **zero unaccounted volume** | §3.1 trajectory; §3.3/§3.4 reconciliations |
+| **SC#4 job-level accounting delta** | no-usable 1,003 lines (987 CIDs) + no-route 4,086 (4,079 CIDs) surfacing as ~12 budget-terminal lines; nothing rollup-accounted | no-route **0 / 0 distinct**; job-level no-route **0**; all-exhausted **0**; budget **0** (final); `.old`: 3 budget lines = failure_records 3, skipped_blacklist 1, budget_exhausted 1; terminal **completed 1,099 / failed 0 / given_up 0** | Thousands of per-CID lines with ~nothing visible → **zero lines and every terminal event counted**; A-SC4 order-of-magnitude check 0 == 0 (condition absent live; reconciliations nontrivial on the other legs) | §3.2 family table; full-gen raw totals |
+
+## 5. Threshold application (each A-SC* bar quoted verbatim from 03-02-PLAN.md, judged with margin)
+
+### A-SC1-CREDIT — PASS (with one recorded threshold-letter deviation, dispositioned)
+> "the hub-family peer accumulates blocks_served >= 5 over the session while every never-reachable peer shows blocks_served == 0 and dial_failures > 0 (a smaller hub figure surfaces a JOIN-01-limited convergence deviation - recorded and surfaced, never silently passed)"
+
+- Hub serve: **31,959 ≥ 5 → PASS, margin 6,392×** (`.old` leg: 8,064, margin 1,613×). No JOIN-01-limited convergence deviation — the hub figure is enormous.
+- Never-reachable peers `blocks_served == 0`: **PASS in every generation** (zero serve lines for dead-peer keys anywhere; §1.1–§1.3).
+- `dial_failures > 0`: in the **final session the clause is unsatisfiable by construction** — zero dial attempts to dead peers (they were never route candidates; the pathology's precondition is itself gone). On the dialed legs: QojaZa / T6TXd2 / bAWqvZ `dial_failures = 1` each in `.old` (bAWqvZ 5 in 1654) → **PASS**; **pT1EUJ shows `dial_attempts = 1` with `dial_failures = 0`** — its single failure surfaced as a request-level timeout recorded in the CID-failure ledger (`Recorded CID failure: peer ...pT1EUJ` 20:01:37 + vendored line 20:01:38), the documented OBS-01 exclusion (RS_TIMEOUT stays out of the connection-class counter by construction — code-cited §1.2). **Recorded as a threshold-letter deviation, never silently passed**; dispositioned §6 row 12. The directional claim the counters actually promise (zero fabricated credit; every failure recorded in the ledger its classification owns) holds on every leg.
+
+### A-SC2-RATE — PASS (session windows); the 1654 fragment exceeds the letter and is classified, not hidden
+> "dials/hour to each never-reachable peer <= 30 over the session window (the measured baseline is 142/h session 2 and 137/h session 1 - the bound sits at least 4.7x below the treadmill)"
+
+- Final session: **0.0/h for all four peers → PASS** (margin unbounded — zero dials; the 142/h treadmill the bound derives from is absent entirely).
+- `.old` session: **2.7/h per peer → PASS, 11.1× below the bar**.
+- Recorded 12/16 windows: **~8–12/h → PASS, 2.5–3.75× below** (recorded measurements, generation not preserved — §7).
+- 1654 diagnostic fragment: **65.7/h over the 4.57-min settling fragment — exceeds the letter as a fragment rate**. Judged per A-EDGE-BOUNDARY (below): this is a settling-fleet diagnostic fragment, not the session window; the rungs were escalating mid-flight (20→111 s) and the burst **self-terminated** via blacklist admission (last dial 16:57:46, zero after through window end, zero in the 150×-longer final session). Classified §6 row 11 — the sustained treadmill the threshold protects against exists nowhere in the live evidence.
+
+### A-SC2-GAP — PASS on the recorded legs; fragment/letter exceptions recorded
+> "per never-reachable peer the median inter-dial gap >= 60 s (baseline 21 s) and the maximum observed gap >= 300 s (>= 120 s when the session ran under 2 h - recorded as reduced evidence depth)"
+
+- Recorded 12/16 (the primary GAP evidence): medians **bAWqvZ 204 s, T6TXd2 114 s, pT1EUJ 170 s → PASS ≥ 60 s** (margins 1.9–3.4×); maxima **417 / 492 / 594 s → PASS ≥ 300 s** (margins 1.4–2.0×). **QojaZa: recorded-prefix median 34 s / max 50 s — FAIL on the recorded prefix**: the prefix is the early-rungs segment of a full sequence that was not preserved; classified per A-EDGE-BOUNDARY (record too short — QojaZa escalated properly even at baseline, median 201 s; it is not a treadmill case by construction). Reduced depth, §6 row 11.
+- Committed fragments (sessions under 2 h — the ≥ 120 s reduced-depth bar): `.old` single in-window dials → no in-window gaps (the 13-min family-level spacing evidences the parked state); 1654 max gap 111 s at fragment cut — mid-escalation, admission cut the window (classified row 11).
+- Final session: no dials → no gaps (vacuous, noted).
+
+### A-SC2-SHAPE — PASS on the recorded legs (bounded estimates); fragments at cut classified
+> "per never-reachable peer the mean inter-dial gap over the last quarter of the session window is >= 5x the mean over the first quarter (the flat 15-40 s treadmill measures ~1x)"
+
+- Recorded 12/16, quarter/quarter means computed as bounded estimates from the recorded gap prefixes (full sequences not preserved — stated): **T6TXd2 67.5 s → 379.5 s = 5.6× → PASS**; **pT1EUJ 20 s → 382 s = 19.1× → PASS**; bAWqvZ 79 s → 360.5 s = **4.6×** (bounded below the bar on the recorded prefix; the trend 45→417 s is monotone — recorded reduced-depth, row 11); QojaZa 27 s → 41.5 s = 1.5× on the recorded prefix (classification question per A-EDGE-BOUNDARY — row 11).
+- 1654 fragment at cut: bAWqvZ 25 → 80.5 s = 3.2× (escalation onset), T6TXd2 1.6× — admission cut the window before 5× could develop; not judged as the session-window SHAPE (row 11).
+- Comparator: the baseline treadmill measures **~1× flat (21 s)** — the live shape is 5.6–19.1× on the recorded legs, with the escalation onset observed in committed evidence (1654 rungs).
+
+### A-SC3-VISIBILITY — PASS
+> "the final rollup number N satisfies N >= floor(window_minutes/60) - 2 (the 60 s cadence held); the rollup's skip counters are populated wherever the corresponding log lines exist; and the job-level failure-reason families appear as distinct lines wherever the session produced their conditions (no-route vs all-peers-exhausted never conflated)"
+
+- **N = 60 vs floor(60.63/60) − 2 = −1 → PASS**; the stronger form: 60 rollups / 60.63 min = a 60.6 s cadence vs the 60 s design — **held within 1%**.
+- Skip counters populated wherever lines exist: **PASS** — `.old` skipped_blacklist 1 ↔ 1 line, budget_exhausted 1 ↔ budget lines, failure_records 3 ↔ 3 lines; 1654 skipped_blacklist 105 ↔ 105 lines; final all-zero ↔ zero lines.
+- Failure-reason distinctness: **the no-route and all-exhausted conditions did not arise in any live session** (post-rebuild announcement coverage — §3.2); the families that did arise (budget exceeded/abandoned, connection-class, CID-suppression) each appear as distinct lines AND distinct counters, never conflated. The no-route-vs-all-exhausted distinction itself is unit-validated (Phase-2 D-16) and was simply not exercised live — stated honestly; zero conflation observed anywhere.
+
+### A-SC4-DELTA — PASS
+> "the verdict's delta table quantifies all four SC rows against measured session 2 (the Pitfall 6 primary comparator) and both headline deltas hold: dead-peer dial rate <= 30/h, and the rollup's no_route skip counter within the same order of magnitude (<= 10x divergence) of the live log's no-route line count - the previously invisible volume is now counted"
+
+- All four rows quantified against measured session 2 (the primary comparator; session 1 cited as consistency) — **§4**.
+- Dial rate: **0.0/h final (2.7/h `.old`) ≤ 30/h → PASS**.
+- no_route counter vs no-route line count: final **0 vs 0 → no divergence → PASS**. The condition was absent live; the "previously invisible volume is now counted" claim rests on the nontrivial reconciliations (105 ↔ 105, 3 ↔ 3) plus the baseline's 4,086-line flood having **zero live analog**.
+
+### A-EDGE-BOUNDARY (the observed-rung record, quoted verbatim from the plan's flagged assumption)
+> "the ladder's designed rung progression (10 s base escalating to the 1800 s cap; the exact multiplier is not pinned in the phase documents) is an ASSUMPTION - the verdict records the OBSERVED rung sequence and the at-cap behavior (repeating ~1800 s gaps) instead of asserting designed values; a peer whose gaps plateau under 600 s without at-cap repetition is a D-30 classification question (ladder not engaging vs window too short), never an automatic fail"
+
+- **Observed rungs (committed evidence):** bAWqvZ `20 → 30 → 50 → 111 s` and T6TXd2 `20 → 30 → 30 → 50 s` (1654 window); recorded 12/16 prefixes escalate 10–45 s → 170–594 s. Roughly ×1.5–2 per observed rung. **No at-cap (~1800 s) repetition was observed in any committed window** — no captured window ran long enough after parking to show it; the `.old` single dials imply multi-minute parked spacing but the at-cap state is unobserved. Recorded honestly.
+- Peers whose gaps plateau under 600 s without at-cap repetition: QojaZa (recorded prefix) and both 1654 peers at fragment cut — **classified** (§6 row 11): window/record too short, the ladder demonstrably engaging (monotone escalation + admission), not absent.
+
+### A-EDGE-PRECISION (the measurement contract, applied)
+> "rates normalize over the session window (first-to-last log timestamp per D-24), timestamps quantize at 1 s resolution (rungs are >= 10 s, immaterial), medians and means run over the per-peer time-ordered gap sequence, distinct-CID counts dedupe by CID string, and same-second consecutive dials (0 s gaps) are recorded as deviations (they violate the 10 s minimum rung) rather than silently averaged in"
+
+- Applied as stated throughout §2/§3. **Zero same-second dial pairs occurred in any committed generation** (the minimum observed inter-dial gap is 10 s — pT1EUJ's recorded first gap; the 1654/.old gaps are all ≥ 10 s) — the 0 s clause has no deviations to record. The tail anomalies actually observed are recorded in §7 instead.
+
+## 6. Policy statements
+
+### 6.1 The acceptance-threshold statement
+
+The A-SC* bars applied in §5 are this plan's flagged assumptions made concrete (the planner's discretion per 03-CONTEXT, derived from the ROADMAP criteria and the D-26 measured baseline): the 30/h dial bound sits ≥ 4.7× below the measured 142/h treadmill; the 60 s median / 300 s max gap bars sit 2.9× / 14.3× above the measured flat 21 s baseline median; the 5× quarter-mean shape bar separates escalation from the measured ~1× flat; A-SC1's bar of 5 serves is the minimal-credit floor; A-SC3's cadence bound operationalizes the 60 s rollup design (`kSyncHealthRollupInterval`). Every bar was quoted verbatim, judged, and margined in §5; failed letters were routed to D-30 classification (§6.2), never quietly reinterpreted.
+
+### 6.2 The D-30 disposition statement
+
+**Milestone-caused findings: NONE — the D-30 fix loop did NOT trigger.** Every finding the analysis surfaced is classed below (operator-directed in-phase fixes / JOIN-family out-of-scope / pre-existing-or-environmental), each with its evidence. No SuperGenius commit from this phase touches genesis-bootstrap or pubsub request-lane behavior; the three live-session fix commits were operator-directed during 03-01's live debugging, fix pre-existing broadcast-lane problems the live session surfaced, and none regress the milestone's own phase-1/2 code (scoped suites rebuilt green at the final HEAD — §9).
+
+| # | Finding | Evidence | Class | Disposition |
+|---|---|---|---|---|
+| 1 | AddRoute echo firehose — announcement re-processing ~9 passes/s, 99.7% of the 1.62 GB 12/16 gen | staging record; `newdll-gen-1958-sgnslog2.log` (preserved, uncommitted) | pre-existing (`e2280b6b0` era), **fixed at cause in-phase (operator-directed)** | `222506cf6` trace demotion; routing logic untouched; 0 Added-route lines at debug in all later sessions |
+| 2 | No FullNode-topic listen pre-blockchain → genesis stall | `.old` gen: 14 `Genesis block was not received` retries; fleet flooding | pre-existing wiring gap, **fixed at cause in-phase (operator-directed)** | `fd65bdf40` staged subscription listen; the `.old` gen itself is the fixed-state evidence: READY 19:51:23 against the OLD flooding fleet |
+| 3 | The operator's `60d46ed41` change gate swallowed the `RequestHeads`→`RequestHeadBroadcast` pull path (the gate/pull interaction finding); gossip mcache TTL 2 min left late joiners no recovery | staging record deviations #2/#8; final-session READY chain | pre-existing gate/pull interaction, **fixed at cause in-phase (operator-directed)** | `ec513b851` rate-limited forced-broadcast escape hatch on the pull path only; verified live: final session READY in 39 s with the fleet deliberately idle-past-TTL; zero steady-state overhead |
+| 4 | Genesis bootstrap ordering chicken-and-egg (JOIN-01) — cold-joiner convergence ceiling | `.old` 14 retries; the final session's warm-DB basis (§0.2) | **JOIN-family — out-of-scope** | documented; pointed at the JOIN-01/JOIN-02 future-milestone track; never engineered here |
+| 5 | Off-host pubsub request lane / shared-head vocabulary coupling (JOIN-02) | 03-CONTEXT D-30; the pending-root structure | **JOIN-family — out-of-scope** | documented; future-milestone track |
+| 6 | 28,125 → 27,748 pending processing-root backlog; single-active-root DAG lane drains ~19 roots/min; session still draining at capture | rollup trajectory §3.1; `pending` column | **JOIN-family (convergence ceiling) — out-of-scope** | recorded as reduced convergence depth; the real levers (need-based admission for processing-channel roots, within-root parallel fetch) are fleet/producer-side and flagged as follow-ups |
+| 7 | Fleet processor-mode flood — the dominant sync-time term; 16 GB OOM | staging deviation #1 ("the entire crdt synced in a couple minutes" after disable) | **environmental (ops-fixed)** | is_processor disabled fleet-side; producer-side fixes flagged in the operator's eval (follow-up §8) |
+| 8 | Echo-lane announcement re-processing volume itself (independent of its logging) | row 1 evidence | **pre-existing (`e2280b6b0` era)** | documented; logging demoted (row 1); the re-processing volume is the producer-side follow-up |
+| 9 | Gossip mcache hard TTL 2 min; app seen_cache 10 entries | vendored `gossip.hpp` Config (staging deviation #8) | **pre-existing (vendored design)** | documented; independently justified the operator's broadcast gate |
+| 10 | Benign `[85e08b21] Creation CID key same as OWN` err line | final trim, count 1 (§0.1) | **pre-existing (benign)** | documented; run proceeded to READY |
+| 11 | The 1654 settling-fragment burst: 65.7/h fragment rate; medians 40–50 s and SHAPE ratios 1.6–3.2× at fragment cut; QojaZa's recorded-prefix median 34 s | §2.3/§2.4 tables | **environmental transient + A-EDGE-BOUNDARY classification question** (window/record too short — the ladder demonstrably engaging: rungs 20→111 s monotone; blacklist admission 35→105 self-terminated the burst; zero dials in the final session) | measured honestly, classified, never auto-failed; the session-window rates (0/h final, 2.7/h `.old`) are the threshold judgments |
+| 12 | pT1EUJ `.old` `dial_failures = 0` with its vendored timeout line (and the 1654 T6TXd2 16:55:15 instance) | `Recorded CID failure: peer ...pT1EUJ` 20:01:37; `BlackListPeer` comment `graphsync_dagsyncer.cpp:1377-1387` | **documented OBS-01 counter semantics — not a defect** | code-cited in §1.2: `dial_failures` counts connection-class failures only (RS_CANNOT_CONNECT / RS_CONNECTION_ERROR / RS_NO_PEERS); RS_TIMEOUT routes to the CID-failure ledger by construction; both ledgers exist and the event is recorded in exactly the one its classification owns |
+| 13 | 12/16 ladder-evidence generations rotated away before staging | staging deviation #4 | **environmental (evidence loss)** | numbers survive as recorded measurements (§2.4) — reduced evidence depth recorded (§7); the committed `.old`/1654 legs carry the re-runnable cadence evidence |
+| 14 | Live-capture tail anomalies: final gen dial-attempt `31952 → 31959` value jump and 31,957 lines vs the counter's final 31,959; `.old` duplicated `dial_attempts 8066` line at 20:10:16 | §1.1 footnote slices; §7 | **environmental (capture/concurrency artifact)** | recorded per A-EDGE-PRECISION (§7); immaterial — blocks_served reconciles exactly (31,959 lines = final value), dead-peer zeros exact, rollups and dial lines unaffected |
+| 15 | Doubled `log_config override` prefix (11 entries printed twice at init; 47 total) | §0.1 | **pre-existing (benign startup quirk)** | documented; the load-bearing override lines (`GraphsyncDAGSyncer -> debug`, `CrdtDatastore -> info`) present and effective |
+| 16 | Session ongoing at extraction — no shutdown marker in the final gen; the 60th rollup mid-drain | §0.1 count 0 | **environmental (operator-decided duration, D-24)** | recorded as reduced convergence depth (row 6); the goal events (READY + 59 min of green rollups) complete within the window |
+| 17 | No head-request/broadcast lines pass the session's level gates (`PubSubBroadcasterExt`/`CrdtHeads` at `err`) | §3.1 counts 0 | **config-gate artifact** | stated honestly; convergence evidence carried by the completed-jobs trajectory + READY chain + info-level traversal lines; the pull-path live verification is the staging record's `ec513b851` note |
+
+### 6.3 The D-29 contingency status
+
+**Not needed — client-side evidence stands alone** (the documented default). The hub's identity and sole-candidate role are fully established client-side (the `Connected to: 633txx` anchor + the peer-key bridge + 31,959/31,959 attempt/serve counters on key 0); no serving peer was unidentifiable; no credit question demanded a hub journal. D-29's trigger condition ("captured solely if client-side evidence leaves an open question") never fired.
+
+## 7. The deviation record (surfaced, never silent)
+
+1. **Committed-trim extent vs the staging record's snapshot:** the staging record quotes 20:29:46 / 59 rollups / 62,420 Peer-stats lines / 333,333,660 B; the committed trim and preserved full generation both carry the 20:31:15 cut (60 rollups / 63,916 Peer-stats lines / 342,459,148 B). Reconciled in §0.3 — the staging figures are its mid-extraction reading of the same generation; its rollup quote (#59: pending 27,765 / completed 1,078) reproduces byte-for-byte in both artifacts.
+2. **Reduced evidence depth — the 12/16 ladder generations rotated away** before staging (server-memory debugging restarts). The A-SC2-GAP/SHAPE judgments on those legs cite **recorded measurements** (§2.4), marked as such; the re-runnable committed cadence evidence is the `.old` and 1654 material.
+3. **A-SC1 threshold-letter deviation (pT1EUJ):** `dial_failures = 0` in the `.old` generation despite one dialed attempt and its vendored timeout — the OBS-01 RS_TIMEOUT exclusion (code-cited §1.2, dispositioned §6 row 12). Recorded here and in §5; never silently passed.
+4. **A-SC1 clause unsatisfiable by construction in the final session:** zero dead-peer dial attempts (never route candidates) → the `dial_failures > 0` letter cannot arise there; the judgment moved to the dialed legs (`.old`, 1654) where it is testable and holds for the connection-class family.
+5. **A-SC2 fragment letters at cut:** the 1654 fragment's rate (65.7/h), medians (40–50 s), and SHAPE ratios (1.6–3.2×) fail their letters as fragment measurements — classified per A-EDGE-BOUNDARY (§5, §6 row 11) with the mechanism evidence (escalating rungs + admission self-termination), not averaged away and not silently passed.
+6. **Baseline/live no-usable asymmetry (documented in both method statements):** the baseline greps `No usable route candidates left for CID` (1,003 lines / 987 CIDs, session 2), the live side greps the REPLACED `All route candidates exhausted for CID` (0) — the old string no longer exists in the new code. The unchanged `No route for the requested CID  ` family (two spaces) is the apples-to-apples counter: 4,086 / 4,079 → **0 / 0**.
+7. **Parse anomalies (A-EDGE-PRECISION):** zero same-second dial pairs occurred anywhere (minimum observed gap 10 s). The anomalies actually observed, all recorded: the final gen's dial-attempt **value jump** (31952 → 31959 between adjacent lines, 20:31:14→15) and **2-line deficit** (31,957 attempt lines vs the counter's final 31,959 — multi-threaded counter increments vs post-increment value logging at a ~17 line/s capture-tail burst; `blocks_served` reconciles exactly at 31,959 = 31,959); the `.old` gen's **duplicated** `dial_attempts 8066` line (20:10:16). All immaterial to every SC conclusion.
+8. **Session/config variance:** the 47 override lines include the doubled 11-entry prefix (benign quirk, §6 row 15); `graphsync` stayed at `err` (Pitfall 5 respected — the vendored dial lines passed the gate and were counted); the final session's warm-DB basis (§0.2) vs the plan's fresh-joiner framing — measured and stated rather than assumed; the app ran the Debug flutter-assets config flow (staging record).
+9. **Trimmed-evidence measurement basis (the adapted gate):** the committed evidence logs are bounded extracts; per-SC slice numbers come from the trims, exact raw totals and per-key final counters from the preserved full generations (header "Extraction basis"). The plan's original serve-credit gate (trimmed-log line count) and the full-generation reconciliation are BOTH stated in §1.4.
+
+## 8. Operator-owned follow-ups (surfaced, never executed — D-20/D-30)
+
+1. **PR-time:** the deferred Release Build CI matrix on `dev_prioriteroute` rides the PR, together with the thirdparty develop catch-up it depends on (the 02-04 sc1-verdict directive, answer (b)); the PR's own runs are the D-18 repeat evidence.
+2. **Push the unpushed GITHUB_TOKEN fixes:** thirdparty `bfcec3f` (`dev_db_storage`) and GeniusSDK `421293d` (`develop`) — the standing 02-04 follow-up.
+3. **JOIN-01/JOIN-02 future-milestone track:** genesis bootstrap ordering, the off-host request lane, need-based admission for processing-channel roots (68% of announced roots are content this app cannot earn from pre-registration), and the within-root parallel fetch / `numWorkers` levers — the convergence ceiling this verdict records (§6 rows 4–6).
+4. **Fleet-side:** producer-side processing-channel flood fixes (the OOM driver — the operator's eval already flags them as necessary); fleet RAM watch post-gate.
+5. **Optional:** a cold-joiner re-session (wiped `ai.gnus` data dir) on the rebuilt fleet to re-prove the cold-genesis + heads-pull path end-to-end in a single window — the final session was a warm rejoin (§0.2).
+6. **Optional (D-29-class):** a hub-side journal capture only if a future session leaves a client-side open question — not needed for this verdict (§6.3).
+
+<!-- gsd: task-2 judgment layer complete; Task 3 appends the final-state verification below -->
