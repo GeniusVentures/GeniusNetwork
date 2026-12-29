@@ -27,6 +27,7 @@ Genius Ventures™ and the Genius Ventures logo are a trademark of Genius Ventur
 - **Git clone the full system**  
   ```bash
   git clone --recurse-submodules git@github.com:GeniusVentures/GeniusNetwork.git
+  ```
 
 This is the parent repo of all the code for Genius and SuperGenius Token system.
 
@@ -34,6 +35,19 @@ Requirements:
 - Python3 (3.7+)
 - pip install tqdm
 - pip install aiohttp
+
+### Ubuntu and WSL (Ubuntu)
+
+Before running CMake for GeniusCognitiveSystem, GeniusSDK, or SuperGenius, install the Linux keyring development headers. On WSL, run these commands in the Ubuntu shell.
+
+```bash
+sudo apt update
+sudo apt install -y libsecret-1-dev
+```
+
+The Linux secure storage code uses libsecret in addition to the OpenSSL libraries supplied by ThirdParty.
+
+### ThirdParty setup
 
 This is done on a case-sensitive system (OSX)
 
